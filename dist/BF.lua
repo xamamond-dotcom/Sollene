@@ -1015,6 +1015,7 @@ M.config = {
     fast = false,
     auraRange = 60, losCheck = true,
     aimSmooth = 0.15, aimTarget = "Players", aimRange = 200,
+    aimMode = "Auto", selectedPlayer = "", stickyAim = true,
     clickInterval = 0.25,
     keys = { Z = true, X = true, C = false, V = false, F = false },
     followDist = 6, attack1v1 = false,
@@ -1183,19 +1184,37 @@ end
 function M.aimTarget()
     local h = M.hrp()
     if not h then return end
+    if M.config.aimMode == "Selected" then
+        local p = Players:FindFirstChild(M.config.selectedPlayer or "")
+        local ch = p and p.Character
+        local ph = ch and ch:FindFirstChild("HumanoidRootPart")
+        local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+        if ph and hum and hum.Health > 0 and (ph.Position - h.Position).Magnitude <= M.config.aimRange then return ch end
+        return nil
+    end
+    if M.config.stickyAim and M._aimLockedTarget then
+        local locked = M._aimLockedTarget
+        local hum = locked:FindFirstChildOfClass("Humanoid")
+        local part = locked:FindFirstChild("HumanoidRootPart") or locked.PrimaryPart
+        if hum and hum.Health > 0 and part and (part.Position - h.Position).Magnitude <= M.config.aimRange then return locked end
+        M._aimLockedTarget = nil
+    end
     local mode = M.config.aimTarget or "Players"
     local player = (mode == "Mobs") and nil or M.nearestPlayer(M.config.aimRange)
     local mob = (mode == "Players") and nil or M.nearest(M.config.aimRange)
-    if mode == "Players" then return player end
-    if mode == "Mobs" then return mob end
+    if mode == "Players" then M._aimLockedTarget = player; return player end
+    if mode == "Mobs" then M._aimLockedTarget = mob; return mob end
     if player and mob then
         local pp = player:FindFirstChild("HumanoidRootPart")
         local mp = mob:FindFirstChild("HumanoidRootPart") or mob.PrimaryPart
         if pp and mp then
-            return (pp.Position - h.Position).Magnitude <= (mp.Position - h.Position).Magnitude and player or mob
+            local target = (pp.Position - h.Position).Magnitude <= (mp.Position - h.Position).Magnitude and player or mob
+            M._aimLockedTarget = target
+            return target
         end
     end
-    return player or mob
+    M._aimLockedTarget = player or mob
+    return M._aimLockedTarget
 end
 
 -- Detect the equipped weapon category from the game's exposed ToolTip/attributes.
@@ -1217,6 +1236,14 @@ end
 function M.aimWeaponAllowed()
     local kind = equippedWeaponKind()
     return kind == nil or M.config.aimWeapons[kind] == true
+end
+
+local function playerOptions()
+    local out = { "อัตโนมัติ" }
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LP then out[#out + 1] = p.Name end
+    end
+    return out
 end
 
 function M.attackOnce(enemy)
@@ -1456,6 +1483,7 @@ function M.stop()
     M._mobAuto, M._playerAuto, M._aura, M._autoClick, M._follow, M._capturing = false, false, false, false, false, false
     M._bountyOn, M._noStunOn = false, false
     M.config.aim, M.config.spectate = false, false
+    M._aimLockedTarget = nil
     local cam = workspace.CurrentCamera
     local myHum = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
     if cam and myHum then cam.CameraSubject = myHum end
@@ -1498,7 +1526,22 @@ function M.init(Core, UI)
     UI.toggle(page, "ตรวจแนวสายตา", "โจมตีเฉพาะเป้าหมายที่มองเห็น", M.config.losCheck, function(s) M.config.losCheck = s end)
 
     UI.section(page, "ระบบเล็งเป้าอัตโนมัติ")
-    UI.toggle(page, "เล็งเป้าอัตโนมัติ", "ล็อกกล้องไปยังเป้าหมายที่เลือก", false, function(s) M.config.aim = s end)
+    UI.toggle(page, "เล็งเป้าอัตโนมัติ", "เปิดแล้วล็อกเป้าเองทันที ไม่ต้องหันกล้องไปก่อน", false, function(s)
+        M.config.aim = s
+        if not s then M._aimLockedTarget = nil end
+    end)
+    UI.dropdown(page, "เลือกผู้เล่น", "เลือกผู้เล่นที่ต้องการล็อก หรือใช้อัตโนมัติ", playerOptions(), function(s)
+        if s == "อัตโนมัติ" then
+            M.config.aimMode, M.config.selectedPlayer = "Auto", ""
+        else
+            M.config.aimMode, M.config.selectedPlayer = "Selected", s
+            M._aimLockedTarget = nil
+        end
+    end)
+    UI.toggle(page, "ล็อกเป้าหมายค้าง", "ไม่เปลี่ยนเป้าหมายจนกว่าเป้าหมายจะตายหรือออกนอกระยะ", M.config.stickyAim, function(s)
+        M.config.stickyAim = s
+        if not s then M._aimLockedTarget = nil end
+    end)
     UI.dropdown(page, "เป้าหมายที่เล็ง", "เลือกสิ่งที่กล้องจะติดตาม", { "ผู้เล่น", "ม็อบ", "ใกล้สุด" }, function(s)
         M.config.aimTarget = ({ ["ผู้เล่น"] = "Players", ["ม็อบ"] = "Mobs", ["ใกล้สุด"] = "Nearest" })[s] or "Players"
     end)
