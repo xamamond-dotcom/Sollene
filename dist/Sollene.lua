@@ -2,7 +2,7 @@
 
 local genv = (getgenv and getgenv()) or _G
 
-genv.__BF_CORE = (function()
+genv.__SOLLENE_CORE = (function()
 -- Core: config, in-memory logs, and lifecycle (connections/threads/modules) cleaned up on unload.
 local Core = {}
 Core.config = {}
@@ -17,7 +17,7 @@ local spawn = (task and task.spawn) or function(f, ...) return coroutine.wrap(f)
 local cancel = task and task.cancel
 
 Core.config = {
-    prefix = "[BF]",
+    prefix = "[Sollene]",
     verbose = true,
     logToFile = false,
 }
@@ -66,7 +66,7 @@ function Core.register(name, mod)
 end
 
 local HttpService = game:GetService("HttpService")
-local CONFIG_FILE = "BF_config.json"
+local CONFIG_FILE = "Sollene_config.json"
 function Core.gatherConfig()
     local t = {}
     local ui = Core.modules.ui
@@ -103,8 +103,8 @@ function Core.loadConfig(file)
     return false, "decode failed"
 end
 
-local LAST_FILE = "BF_lastcfg.txt"
-local function cfgFile(name) return "BF_cfg_" .. name .. ".json" end
+local LAST_FILE = "Sollene_lastcfg.txt"
+local function cfgFile(name) return "Sollene_cfg_" .. name .. ".json" end
 function Core.listConfigs()
     local names = {}
     if not listfiles then return names end
@@ -112,7 +112,7 @@ function Core.listConfigs()
     if not ok or not files then ok, files = pcall(listfiles, ".") end
     if files then
         for _, f in ipairs(files) do
-            local n = tostring(f):match("BF_cfg_(.+)%.json$")
+            local n = tostring(f):match("Sollene_cfg_(.+)%.json$")
             if n then names[#names + 1] = n end
         end
     end
@@ -179,7 +179,7 @@ end
 return Core
 end)()
 
-genv.__BF_UI = (function()
+genv.__SOLLENE_UI = (function()
 -- UI: Dark/Red "Blox Fruits Script" window, tabs, toggles/sliders/dropdowns, config registry.
 -- Tabs/sections carry a sea tag so Sea-2/Sea-3-only features stay hidden in other seas.
 local UIS = game:GetService("UserInputService")
@@ -244,12 +244,12 @@ end
 function UI.build(Core)
     local host = (gethui and gethui()) or game:GetService("CoreGui")
     local gui = new("ScreenGui", {
-        Name = "BloxFruitsScript", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "Sollene", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     UI.gui, UI._core = gui, Core
     local quickGui = new("ScreenGui", {
-        Name = "BloxFruitsScriptToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "SolleneToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     Core.onCleanup(function()
@@ -331,7 +331,7 @@ function UI.build(Core)
         Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
     }, logoWrap)
     new("TextLabel", {
-        Text = "NBHUB", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
+        Text = "Sollene", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
         Size = UDim2.new(1, -160, 0, 22), Position = UDim2.fromOffset(58, 10),
     }, header)
@@ -722,7 +722,7 @@ end
 return UI
 end)()
 
-genv.__BF_TELEPORT = (function()
+genv.__SOLLENE_TELEPORT = (function()
 -- Teleport: CFrame-tween fly, island/boss lists per sea, waypoints, auto sea travel.
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -999,7 +999,7 @@ end
 return M
 end)()
 
-genv.__BF_COMBAT = (function()
+genv.__SOLLENE_COMBAT = (function()
 -- Combat: auto-attack, kill aura, aimbot, bounty hunt.
 -- Hits = RegisterAttack + RegisterHit, both need a server-validated hitId (see installCapture).
 local Players = game:GetService("Players")
@@ -1592,7 +1592,7 @@ end
 return M
 end)()
 
-genv.__BF_FARM = (function()
+genv.__SOLLENE_FARM = (function()
 -- Farm: level auto-farm. Flies to the quest mob's spawn (not just the nearest enemy) and
 -- attacks through Combat. Mob/quest lists are per-sea (currentList picks by the detected sea).
 local Players = game:GetService("Players")
@@ -2305,7 +2305,7 @@ end
 return M
 end)()
 
-genv.__BF_PLAYER = (function()
+genv.__SOLLENE_PLAYER = (function()
 -- Player: ESP, mobility (ทะลุกำแพง / เดินบนน้ำ / Speed / Jump), Haki keep-on, ป้องกัน AFK.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -2510,7 +2510,7 @@ end
 return M
 end)()
 
-genv.__BF_FRUITS = (function()
+genv.__SOLLENE_FRUITS = (function()
 -- ผลไม้s: devil-fruit finder/teleport + gacha rolls.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -2879,7 +2879,7 @@ end
 return M
 end)()
 
-genv.__BF_SHOP = (function()
+genv.__SOLLENE_SHOP = (function()
 -- Shop: per-sea dealers, auto-buy legendary swords (Rengoku/Oroshi/Shizu).
 local RS = game:GetService("ReplicatedStorage")
 
@@ -3076,7 +3076,7 @@ end
 return M
 end)()
 
-genv.__BF_EVENTS = (function()
+genv.__SOLLENE_EVENTS = (function()
 -- Events: raid automation + sea events (Sea 2 / Sea 3).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -3340,7 +3340,7 @@ end
 return M
 end)()
 
-genv.__BF_EXTRAS = (function()
+genv.__SOLLENE_EXTRAS = (function()
 -- Extras: Sea 3 misc (Race V4, Cake Prince, Rip Indra).
 local RS = game:GetService("ReplicatedStorage")
 
@@ -3407,7 +3407,7 @@ end
 return M
 end)()
 
-genv.__BF_INFO = (function()
+genv.__SOLLENE_INFO = (function()
 -- Info: status tab (executor, sea, player, logs).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -3508,15 +3508,15 @@ end)()
 -- Entry point: wires Core + modules, builds the UI, restores the last saved config.
 local genv = (getgenv and getgenv()) or _G
 
-if genv.BF then genv.BF.unload() end
+if genv.Sollene then genv.Sollene.unload() end
 
-local Core = genv.__BF_CORE or require(script.Parent.core)
-genv.BF = Core
+local Core = genv.__SOLLENE_CORE or require(script.Parent.core)
+genv.Sollene = Core
 
 Core.configure({ verbose = true })
 Core.info("core loaded")
 
-local UI = genv.__BF_UI or require(script.Parent.ui)
+local UI = genv.__SOLLENE_UI or require(script.Parent.ui)
 Core.register("ui", UI)
 UI.build(Core)
 local TABS = {
@@ -3539,23 +3539,23 @@ local TABS = {
 }
 for _, t in ipairs(TABS) do UI.addTab(t[1], t[2], t[3]) end
 
-local Teleport = genv.__BF_TELEPORT or require(script.Parent.teleport)
+local Teleport = genv.__SOLLENE_TELEPORT or require(script.Parent.teleport)
 Teleport.init(Core, UI)
-local Combat = genv.__BF_COMBAT or require(script.Parent.combat)
+local Combat = genv.__SOLLENE_COMBAT or require(script.Parent.combat)
 Combat.init(Core, UI)
-local Farm = genv.__BF_FARM or require(script.Parent.farm)
+local Farm = genv.__SOLLENE_FARM or require(script.Parent.farm)
 Farm.init(Core, UI)
-local Player = genv.__BF_PLAYER or require(script.Parent.player)
+local Player = genv.__SOLLENE_PLAYER or require(script.Parent.player)
 Player.init(Core, UI)
-local Fruits = genv.__BF_FRUITS or require(script.Parent.fruits)
+local Fruits = genv.__SOLLENE_FRUITS or require(script.Parent.fruits)
 Fruits.init(Core, UI)
-local Shop = genv.__BF_SHOP or require(script.Parent.shop)
+local Shop = genv.__SOLLENE_SHOP or require(script.Parent.shop)
 Shop.init(Core, UI)
-local Events = genv.__BF_EVENTS or require(script.Parent.events)
+local Events = genv.__SOLLENE_EVENTS or require(script.Parent.events)
 Events.init(Core, UI)
-local Extras = genv.__BF_EXTRAS or require(script.Parent.extras)
+local Extras = genv.__SOLLENE_EXTRAS or require(script.Parent.extras)
 Extras.init(Core, UI)
-local Info = genv.__BF_INFO or require(script.Parent.info)
+local Info = genv.__SOLLENE_INFO or require(script.Parent.info)
 Info.init(Core, UI)
 
 do

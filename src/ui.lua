@@ -62,12 +62,12 @@ end
 function UI.build(Core)
     local host = (gethui and gethui()) or game:GetService("CoreGui")
     local gui = new("ScreenGui", {
-        Name = "BloxFruitsScript", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "Sollene", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     UI.gui, UI._core = gui, Core
     local quickGui = new("ScreenGui", {
-        Name = "BloxFruitsScriptToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "SolleneToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     Core.onCleanup(function()
@@ -149,7 +149,7 @@ function UI.build(Core)
         Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
     }, logoWrap)
     new("TextLabel", {
-        Text = "NBHUB", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
+        Text = "Sollene", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
         Size = UDim2.new(1, -160, 0, 22), Position = UDim2.fromOffset(58, 10),
     }, header)

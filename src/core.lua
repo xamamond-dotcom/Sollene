@@ -12,7 +12,7 @@ local spawn = (task and task.spawn) or function(f, ...) return coroutine.wrap(f)
 local cancel = task and task.cancel
 
 Core.config = {
-    prefix = "[BF]",
+    prefix = "[Sollene]",
     verbose = true,
     logToFile = false,
 }
@@ -61,7 +61,7 @@ function Core.register(name, mod)
 end
 
 local HttpService = game:GetService("HttpService")
-local CONFIG_FILE = "BF_config.json"
+local CONFIG_FILE = "Sollene_config.json"
 function Core.gatherConfig()
     local t = {}
     local ui = Core.modules.ui
@@ -98,8 +98,8 @@ function Core.loadConfig(file)
     return false, "decode failed"
 end
 
-local LAST_FILE = "BF_lastcfg.txt"
-local function cfgFile(name) return "BF_cfg_" .. name .. ".json" end
+local LAST_FILE = "Sollene_lastcfg.txt"
+local function cfgFile(name) return "Sollene_cfg_" .. name .. ".json" end
 function Core.listConfigs()
     local names = {}
     if not listfiles then return names end
@@ -107,7 +107,7 @@ function Core.listConfigs()
     if not ok or not files then ok, files = pcall(listfiles, ".") end
     if files then
         for _, f in ipairs(files) do
-            local n = tostring(f):match("BF_cfg_(.+)%.json$")
+            local n = tostring(f):match("Sollene_cfg_(.+)%.json$")
             if n then names[#names + 1] = n end
         end
     end
