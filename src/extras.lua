@@ -27,6 +27,13 @@ function M.init(Core, UI)
     local page = UI.page("Extras")
     if not page then return M end
 
+    UI.section(page, "ทั่วไป (Misc)")
+    local tp = Core.modules.teleport
+    UI.slider(page, "ความเร็วการบิน (Tween Speed)", "เพิ่มความเร็วการบิน/วาร์ป (studs/วินาที) — สูงเกินอาจโดนแอนตี้ชีท",
+        50, 1500, (tp and tp.config.speed) or 200, function(v)
+            if tp then tp.config.speed = v end
+        end)
+
     UI.section(page, "เผ่า V4")
     UI.button(page, "ตรวจความคืบหน้า V4", "แสดงความคืบหน้าเผ่า V4", function()
         local ok, v = call("RaceV4Progress", "Check")
