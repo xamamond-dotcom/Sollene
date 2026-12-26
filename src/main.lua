@@ -1,15 +1,15 @@
 -- Entry point: wires Core + modules, builds the UI, restores the last saved config.
 local genv = (getgenv and getgenv()) or _G
 
-if genv.Sollene then genv.Sollene.unload() end
+if genv.GekkoHub then genv.GekkoHub.unload() end
 
-local Core = genv.__SOLLENE_CORE or require(script.Parent.core)
-genv.Sollene = Core
+local Core = genv.__GECKOHUB_CORE or require(script.Parent.core)
+genv.GekkoHub = Core
 
 Core.configure({ verbose = true })
 Core.info("core loaded")
 
-local UI = genv.__SOLLENE_UI or require(script.Parent.ui)
+local UI = genv.__GECKOHUB_UI or require(script.Parent.ui)
 Core.register("ui", UI)
 UI.build(Core)
 local TABS = {
@@ -32,23 +32,23 @@ local TABS = {
 }
 for _, t in ipairs(TABS) do UI.addTab(t[1], t[2], t[3]) end
 
-local Teleport = genv.__SOLLENE_TELEPORT or require(script.Parent.teleport)
+local Teleport = genv.__GECKOHUB_TELEPORT or require(script.Parent.teleport)
 Teleport.init(Core, UI)
-local Combat = genv.__SOLLENE_COMBAT or require(script.Parent.combat)
+local Combat = genv.__GECKOHUB_COMBAT or require(script.Parent.combat)
 Combat.init(Core, UI)
-local Farm = genv.__SOLLENE_FARM or require(script.Parent.farm)
+local Farm = genv.__GECKOHUB_FARM or require(script.Parent.farm)
 Farm.init(Core, UI)
-local Player = genv.__SOLLENE_PLAYER or require(script.Parent.player)
+local Player = genv.__GECKOHUB_PLAYER or require(script.Parent.player)
 Player.init(Core, UI)
-local Fruits = genv.__SOLLENE_FRUITS or require(script.Parent.fruits)
+local Fruits = genv.__GECKOHUB_FRUITS or require(script.Parent.fruits)
 Fruits.init(Core, UI)
-local Shop = genv.__SOLLENE_SHOP or require(script.Parent.shop)
+local Shop = genv.__GECKOHUB_SHOP or require(script.Parent.shop)
 Shop.init(Core, UI)
-local Events = genv.__SOLLENE_EVENTS or require(script.Parent.events)
+local Events = genv.__GECKOHUB_EVENTS or require(script.Parent.events)
 Events.init(Core, UI)
-local Extras = genv.__SOLLENE_EXTRAS or require(script.Parent.extras)
+local Extras = genv.__GECKOHUB_EXTRAS or require(script.Parent.extras)
 Extras.init(Core, UI)
-local Info = genv.__SOLLENE_INFO or require(script.Parent.info)
+local Info = genv.__GECKOHUB_INFO or require(script.Parent.info)
 Info.init(Core, UI)
 
 do

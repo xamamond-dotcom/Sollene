@@ -40,7 +40,7 @@ local C = {
     white    = Color3.fromRGB(255, 255, 255),
 }
 local TOGGLE_KEY = Enum.KeyCode.RightShift
-local ICON_URL = "https://raw.githubusercontent.com/xamamond-dotcom/Sollene/main/assets/icon.jpg"
+local ICON_URL = "https://raw.githubusercontent.com/xamamond-dotcom/GekkoHub/main/assets/icon.jpg"
 local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
 
 -- Load the custom Gecko Hub icon through the executor's local asset bridge.
@@ -48,14 +48,14 @@ local function resolveIcon()
     local url = ICON_URL .. "?v=1"
     if type(writecustomasset) == "function" then
         local ok, res = pcall(function()
-            return writecustomasset("sollene_icon.jpg", game:HttpGet(url))
+            return writecustomasset("gekkohub_icon.jpg", game:HttpGet(url))
         end)
         if ok and type(res) == "string" and res ~= "" then return res end
     end
     if type(writefile) == "function" and type(getcustomasset) == "function" then
         local ok, res = pcall(function()
-            writefile("sollene_icon.jpg", game:HttpGet(url))
-            return getcustomasset("sollene_icon.jpg")
+            writefile("gekkohub_icon.jpg", game:HttpGet(url))
+            return getcustomasset("gekkohub_icon.jpg")
         end)
         if ok and type(res) == "string" and res ~= "" then return res end
     end
@@ -112,7 +112,7 @@ function UI.build(Core)
     pcall(function()
         local Lighting = game:GetService("Lighting")
         for _, d in ipairs(Lighting:GetChildren()) do
-            if d:IsA("BlurEffect") and tostring(d.Name):find("Sollene", 1, true) then
+            if d:IsA("BlurEffect") and tostring(d.Name):find("GekkoHub", 1, true) then
                 d:Destroy()
             end
         end
@@ -120,12 +120,12 @@ function UI.build(Core)
 
     local host = (gethui and gethui()) or game:GetService("CoreGui")
     local gui = new("ScreenGui", {
-        Name = "Sollene", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "GekkoHub", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     UI.gui, UI._core = gui, Core
     local quickGui = new("ScreenGui", {
-        Name = "SolleneToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "GekkoHubToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
 
@@ -181,7 +181,7 @@ function UI.build(Core)
         Size = UDim2.new(1, -28, 0, 1), Position = UDim2.new(0, 14, 1, -1),
     }, header)
     local titleLbl = new("TextLabel", {
-        Text = "Sollene : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text,
+        Text = "GekkoHub : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
         Size = UDim2.new(1, -120, 0, 20), Position = UDim2.fromOffset(16, 8),
     }, header)
@@ -274,7 +274,7 @@ function UI.build(Core)
     -- Illustration-only key gate: shown when the script runs, submit opens the menu.
     gui.Enabled, quickGui.Enabled = false, false
     local keyGui = new("ScreenGui", {
-        Name = "SolleneKey", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "GekkoHubKey", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     UI._keyGui = keyGui
@@ -289,7 +289,7 @@ function UI.build(Core)
     stroke(keyCard, C.line, 1.2, 0.3)
 
     local keyTitle = new("TextLabel", {
-        Text = "Sollene : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.text,
+        Text = "GekkoHub : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Center, BackgroundTransparency = 1,
         Size = UDim2.new(1, -36, 0, 24), Position = UDim2.fromOffset(18, 14), ZIndex = 1,
     }, keyCard)

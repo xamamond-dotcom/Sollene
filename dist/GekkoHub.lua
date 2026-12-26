@@ -2,7 +2,7 @@
 
 local genv = (getgenv and getgenv()) or _G
 
-genv.__SOLLENE_CORE = (function()
+genv.__GECKOHUB_CORE = (function()
 -- Core: config, in-memory logs, and lifecycle (connections/threads/modules) cleaned up on unload.
 local Core = {}
 Core.config = {}
@@ -17,7 +17,7 @@ local spawn = (task and task.spawn) or function(f, ...) return coroutine.wrap(f)
 local cancel = task and task.cancel
 
 Core.config = {
-    prefix = "[Sollene]",
+    prefix = "[GekkoHub]",
     verbose = true,
     logToFile = false,
 }
@@ -66,7 +66,7 @@ function Core.register(name, mod)
 end
 
 local HttpService = game:GetService("HttpService")
-local CONFIG_FILE = "Sollene_config.json"
+local CONFIG_FILE = "GekkoHub_config.json"
 function Core.gatherConfig()
     local t = {}
     local ui = Core.modules.ui
@@ -103,8 +103,8 @@ function Core.loadConfig(file)
     return false, "decode failed"
 end
 
-local LAST_FILE = "Sollene_lastcfg.txt"
-local function cfgFile(name) return "Sollene_cfg_" .. name .. ".json" end
+local LAST_FILE = "GekkoHub_lastcfg.txt"
+local function cfgFile(name) return "GekkoHub_cfg_" .. name .. ".json" end
 function Core.listConfigs()
     local names = {}
     if not listfiles then return names end
@@ -112,7 +112,7 @@ function Core.listConfigs()
     if not ok or not files then ok, files = pcall(listfiles, ".") end
     if files then
         for _, f in ipairs(files) do
-            local n = tostring(f):match("Sollene_cfg_(.+)%.json$")
+            local n = tostring(f):match("GekkoHub_cfg_(.+)%.json$")
             if n then names[#names + 1] = n end
         end
     end
@@ -179,7 +179,7 @@ end
 return Core
 end)()
 
-genv.__SOLLENE_UI = (function()
+genv.__GECKOHUB_UI = (function()
 -- UI: Flat dark charcoal theme with muted indigo accents.
 -- Tabs/sections carry a sea tag so Sea-2/Sea-3-only features stay hidden in other seas.
 local UIS = game:GetService("UserInputService")
@@ -222,7 +222,7 @@ local C = {
     white    = Color3.fromRGB(255, 255, 255),
 }
 local TOGGLE_KEY = Enum.KeyCode.RightShift
-local ICON_URL = "https://raw.githubusercontent.com/xamamond-dotcom/Sollene/main/assets/icon.jpg"
+local ICON_URL = "https://raw.githubusercontent.com/xamamond-dotcom/GekkoHub/main/assets/icon.jpg"
 local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
 
 -- Load the custom Gecko Hub icon through the executor's local asset bridge.
@@ -230,14 +230,14 @@ local function resolveIcon()
     local url = ICON_URL .. "?v=1"
     if type(writecustomasset) == "function" then
         local ok, res = pcall(function()
-            return writecustomasset("sollene_icon.jpg", game:HttpGet(url))
+            return writecustomasset("gekkohub_icon.jpg", game:HttpGet(url))
         end)
         if ok and type(res) == "string" and res ~= "" then return res end
     end
     if type(writefile) == "function" and type(getcustomasset) == "function" then
         local ok, res = pcall(function()
-            writefile("sollene_icon.jpg", game:HttpGet(url))
-            return getcustomasset("sollene_icon.jpg")
+            writefile("gekkohub_icon.jpg", game:HttpGet(url))
+            return getcustomasset("gekkohub_icon.jpg")
         end)
         if ok and type(res) == "string" and res ~= "" then return res end
     end
@@ -294,7 +294,7 @@ function UI.build(Core)
     pcall(function()
         local Lighting = game:GetService("Lighting")
         for _, d in ipairs(Lighting:GetChildren()) do
-            if d:IsA("BlurEffect") and tostring(d.Name):find("Sollene", 1, true) then
+            if d:IsA("BlurEffect") and tostring(d.Name):find("GekkoHub", 1, true) then
                 d:Destroy()
             end
         end
@@ -302,12 +302,12 @@ function UI.build(Core)
 
     local host = (gethui and gethui()) or game:GetService("CoreGui")
     local gui = new("ScreenGui", {
-        Name = "Sollene", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "GekkoHub", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     UI.gui, UI._core = gui, Core
     local quickGui = new("ScreenGui", {
-        Name = "SolleneToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "GekkoHubToggle", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
 
@@ -363,7 +363,7 @@ function UI.build(Core)
         Size = UDim2.new(1, -28, 0, 1), Position = UDim2.new(0, 14, 1, -1),
     }, header)
     local titleLbl = new("TextLabel", {
-        Text = "Sollene : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text,
+        Text = "GekkoHub : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
         Size = UDim2.new(1, -120, 0, 20), Position = UDim2.fromOffset(16, 8),
     }, header)
@@ -456,7 +456,7 @@ function UI.build(Core)
     -- Illustration-only key gate: shown when the script runs, submit opens the menu.
     gui.Enabled, quickGui.Enabled = false, false
     local keyGui = new("ScreenGui", {
-        Name = "SolleneKey", ResetOnSpawn = false, IgnoreGuiInset = true,
+        Name = "GekkoHubKey", ResetOnSpawn = false, IgnoreGuiInset = true,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
     UI._keyGui = keyGui
@@ -471,7 +471,7 @@ function UI.build(Core)
     stroke(keyCard, C.line, 1.2, 0.3)
 
     local keyTitle = new("TextLabel", {
-        Text = "Sollene : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.text,
+        Text = "GekkoHub : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Center, BackgroundTransparency = 1,
         Size = UDim2.new(1, -36, 0, 24), Position = UDim2.fromOffset(18, 14), ZIndex = 1,
     }, keyCard)
@@ -949,7 +949,7 @@ end
 return UI
 end)()
 
-genv.__SOLLENE_TELEPORT = (function()
+genv.__GECKOHUB_TELEPORT = (function()
 -- Teleport: CFrame-tween fly, island/boss lists per sea, waypoints, auto sea travel.
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
@@ -1226,7 +1226,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_COMBAT = (function()
+genv.__GECKOHUB_COMBAT = (function()
 -- Combat: auto-attack, kill aura, aimbot, bounty hunt.
 -- Hits = RegisterAttack + RegisterHit, both need a server-validated hitId (see installCapture).
 local Players = game:GetService("Players")
@@ -1819,7 +1819,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_FARM = (function()
+genv.__GECKOHUB_FARM = (function()
 -- Farm: level auto-farm. Flies to the quest mob's spawn (not just the nearest enemy) and
 -- attacks through Combat. Mob/quest lists are per-sea (currentList picks by the detected sea).
 local Players = game:GetService("Players")
@@ -2532,7 +2532,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_PLAYER = (function()
+genv.__GECKOHUB_PLAYER = (function()
 -- Player: ESP, mobility (NoClip / Walk on Water / Speed / Jump), Haki keep-on, Anti-AFK.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -2737,7 +2737,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_FRUITS = (function()
+genv.__GECKOHUB_FRUITS = (function()
 -- Fruits: devil-fruit finder/teleport + gacha rolls.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -3151,7 +3151,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_SHOP = (function()
+genv.__GECKOHUB_SHOP = (function()
 -- Shop: per-sea dealers, auto-buy legendary swords (Rengoku/Oroshi/Shizu).
 local RS = game:GetService("ReplicatedStorage")
 
@@ -3348,7 +3348,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_EVENTS = (function()
+genv.__GECKOHUB_EVENTS = (function()
 -- Events: raid automation + sea events (Sea 2 / Sea 3).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -3612,7 +3612,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_EXTRAS = (function()
+genv.__GECKOHUB_EXTRAS = (function()
 -- Extras: Sea 3 misc (Race V4, Cake Prince, Rip Indra).
 local RS = game:GetService("ReplicatedStorage")
 
@@ -3686,7 +3686,7 @@ end
 return M
 end)()
 
-genv.__SOLLENE_INFO = (function()
+genv.__GECKOHUB_INFO = (function()
 -- Info: status tab (executor, sea, player, logs).
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -3787,15 +3787,15 @@ end)()
 -- Entry point: wires Core + modules, builds the UI, restores the last saved config.
 local genv = (getgenv and getgenv()) or _G
 
-if genv.Sollene then genv.Sollene.unload() end
+if genv.GekkoHub then genv.GekkoHub.unload() end
 
-local Core = genv.__SOLLENE_CORE or require(script.Parent.core)
-genv.Sollene = Core
+local Core = genv.__GECKOHUB_CORE or require(script.Parent.core)
+genv.GekkoHub = Core
 
 Core.configure({ verbose = true })
 Core.info("core loaded")
 
-local UI = genv.__SOLLENE_UI or require(script.Parent.ui)
+local UI = genv.__GECKOHUB_UI or require(script.Parent.ui)
 Core.register("ui", UI)
 UI.build(Core)
 local TABS = {
@@ -3818,23 +3818,23 @@ local TABS = {
 }
 for _, t in ipairs(TABS) do UI.addTab(t[1], t[2], t[3]) end
 
-local Teleport = genv.__SOLLENE_TELEPORT or require(script.Parent.teleport)
+local Teleport = genv.__GECKOHUB_TELEPORT or require(script.Parent.teleport)
 Teleport.init(Core, UI)
-local Combat = genv.__SOLLENE_COMBAT or require(script.Parent.combat)
+local Combat = genv.__GECKOHUB_COMBAT or require(script.Parent.combat)
 Combat.init(Core, UI)
-local Farm = genv.__SOLLENE_FARM or require(script.Parent.farm)
+local Farm = genv.__GECKOHUB_FARM or require(script.Parent.farm)
 Farm.init(Core, UI)
-local Player = genv.__SOLLENE_PLAYER or require(script.Parent.player)
+local Player = genv.__GECKOHUB_PLAYER or require(script.Parent.player)
 Player.init(Core, UI)
-local Fruits = genv.__SOLLENE_FRUITS or require(script.Parent.fruits)
+local Fruits = genv.__GECKOHUB_FRUITS or require(script.Parent.fruits)
 Fruits.init(Core, UI)
-local Shop = genv.__SOLLENE_SHOP or require(script.Parent.shop)
+local Shop = genv.__GECKOHUB_SHOP or require(script.Parent.shop)
 Shop.init(Core, UI)
-local Events = genv.__SOLLENE_EVENTS or require(script.Parent.events)
+local Events = genv.__GECKOHUB_EVENTS or require(script.Parent.events)
 Events.init(Core, UI)
-local Extras = genv.__SOLLENE_EXTRAS or require(script.Parent.extras)
+local Extras = genv.__GECKOHUB_EXTRAS or require(script.Parent.extras)
 Extras.init(Core, UI)
-local Info = genv.__SOLLENE_INFO or require(script.Parent.info)
+local Info = genv.__GECKOHUB_INFO or require(script.Parent.info)
 Info.init(Core, UI)
 
 do

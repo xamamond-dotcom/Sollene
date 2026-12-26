@@ -2,7 +2,7 @@
 
 ### ⭐ Before you read on — drop a star at the top of this page. It takes a second and it genuinely helps.
 
-# 🟣 Sollene — Blox Fruits Script
+# 🟣 GekkoHub — Blox Fruits Script
 
 **A full-featured, multi-executor automation & combat suite for Blox Fruits.**
 Clean modular Lua, built to behave like the game's own client traffic.
@@ -40,10 +40,10 @@ bosses, bounty hunting and sea travel.
 ## 🚀 How to use
 
 1. Open your executor and inject into Blox Fruits.
-2. Run the loader (grabs the latest `dist/Sollene.lua`):
+2. Run the loader (grabs the latest `dist/GekkoHub.lua`):
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/xamamond-dotcom/Sollene/main/dist/Sollene.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/xamamond-dotcom/GekkoHub/main/dist/GekkoHub.lua"))()
 ```
 
 > Using the raw loader means you always get the newest version — no need to re-paste anything when
@@ -154,13 +154,13 @@ src/            one Lua module per area (edit here)
   extras.lua      Sea 3 misc (Race V4, Cake Prince, Rip Indra)
   info.lua        status tab
 scripts/
-  build.py        bundles src/ → dist/Sollene.lua (one IIFE per module under getgenv())
+  build.py        bundles src/ → dist/GekkoHub.lua (one IIFE per module under getgenv())
 dist/
-  Sollene.lua     ← the built, ready-to-run script
+  GekkoHub.lua    ← the built, ready-to-run script
 ```
 
 Each module registers itself with `Core`, which handles config persistence and a full cleanup on
-unload. Sea detection drives which tabs are visible. **You run `dist/Sollene.lua`; you edit `src/`.**
+unload. Sea detection drives which tabs are visible. **You run `dist/GekkoHub.lua`; you edit `src/`.**
 
 To rebuild after editing a module:
 
@@ -172,7 +172,7 @@ python scripts/build.py
 
 ## 🔍 `recon.lua` — developer dump tool
 
-`src/recon.lua` is a standalone developer utility (it is **not** bundled into `dist/Sollene.lua`). It
+`src/recon.lua` is a standalone developer utility (it is **not** bundled into `dist/GekkoHub.lua`). It
 dumps a Roblox game's RemoteEvents / RemoteFunctions and instance tree to a log file — it was used to
 map Blox Fruits while building this script.
 
@@ -185,7 +185,7 @@ map Blox Fruits while building this script.
 ## 🔄 Maintenance
 
 This script is **actively maintained and kept up to date** with Blox Fruits. Because the loader
-pulls `dist/Sollene.lua` from raw, every fix and new feature reaches you **instantly** — just re-run the
+pulls `dist/GekkoHub.lua` from raw, every fix and new feature reaches you **instantly** — just re-run the
 loader.
 
 ---
