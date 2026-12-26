@@ -31,6 +31,50 @@ function M.getStock()
     return (ok and type(map) == "table") and map or {}
 end
 
+function M.getMirageStock()
+    local c = commF()
+    if not c then return {} end
+    local ok, map = pcall(function() return c:InvokeServer("GetFruits", true) end)
+    return (ok and type(map) == "table") and map or {}
+end
+
+local function comma(n)
+    if type(n) ~= "number" then return tostring(n) end
+    local out = tostring(math.floor(n)):reverse():gsub("(%d%d%d)", "%1,"):reverse()
+    return (out:gsub("^,", ""))
+end
+
+function M.showMirageStock()
+    local map = M.getMirageStock()
+    local rows = {}
+    for k, v in pairs(map) do
+        if type(v) == "table" and v.OnSale then
+            local name = tostring(v.ColorName or v.Name or k)
+            local price = tonumber(v.Price or v.price)
+            rows[#rows + 1] = { name = name, price = price }
+        end
+    end
+    table.sort(rows, function(a, b)
+        if a.price and b.price and a.price ~= b.price then return a.price < b.price end
+        return a.name < b.name
+    end)
+    local lines = {}
+    for _, r in ipairs(rows) do
+        lines[#lines + 1] = ("%s — $%s"):format(r.name, r.price and comma(r.price) or "?")
+    end
+    if #lines == 0 then
+        if M._ui then M._ui.notify("Mirage stock unavailable (need Sea 2/3?)") end
+        if M._core then M._core.warn("Mirage stock empty or unavailable") end
+        return
+    end
+    if M._core then M._core.info("Mirage stock:", #lines .. " fruit(s)") end
+    if M._ui and M._ui.popup then
+        M._ui.popup("Mirage Stock", table.concat(lines, "\n"), "Advanced Fruit Dealer • restocks every 2h")
+    elseif M._ui then
+        M._ui.notify("Mirage stock: " .. table.concat(lines, ", "))
+    end
+end
+
 function M.fruitNames()
     local names = table.clone(M.FRUITS)
     table.sort(names)
@@ -348,6 +392,7 @@ function M.init(Core, UI)
     UI.toggle(fp, "Fruit snipe", "Buy the selected fruit when on sale", false, function(s) M.setSnipe(s) end)
     UI.toggle(fp, "Auto Random Fruit", "Roll the fruit gacha (Zioles) on cooldown", false, function(s) M.setRandom(s) end)
     UI.button(fp, "Fruit stock", "Open the in-game dealer menu (sea-aware)", function() M.openDealer() end)
+    UI.button(fp, "See Mirage stock", "Show current Mirage Island (Advanced Fruit Dealer) stock", function() M.showMirageStock() end)
     UI.button(fp, "Awaken all abilities", "Buy every awakening for your held fruit (uses fragments)", function() M.awakenAll() end)
     UI.button(fp, "Awaken menu", "Open the awakening menu (full awaken needs a raid)", function() M.openAwakening() end)
     local gStat = UI.section(fp, "Gacha: off")

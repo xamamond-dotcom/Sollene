@@ -671,9 +671,72 @@ function UI.notify(text, duration)
     return t
 end
 
+function UI.popup(title, text, subtitle)
+    if not UI.gui then return end
+    if UI._popup then pcall(function() UI._popup:Destroy() end); UI._popup = nil end
+    if not title then return end
+
+    local pop = new("Frame", {
+        Name = "StockPopup", Size = UDim2.fromOffset(330, 280),
+        Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
+        BackgroundColor3 = C.bg, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 20,
+    }, UI.gui)
+    corner(pop, 12)
+    stroke(pop, C.line, 1.2, 0.3)
+    UI._popup = pop
+
+    new("TextLabel", {
+        Text = title, Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
+        Size = UDim2.new(1, -60, 0, 20), Position = UDim2.fromOffset(16, 10), ZIndex = 1,
+    }, pop)
+    local bodyY = 44
+    if subtitle and subtitle ~= "" then
+        new("TextLabel", {
+            Text = subtitle, Font = Enum.Font.Gotham, TextSize = 10, TextColor3 = C.dim,
+            TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
+            Size = UDim2.new(1, -60, 0, 14), Position = UDim2.fromOffset(16, 28), ZIndex = 1,
+        }, pop)
+        bodyY = 50
+    end
+    local close = new("TextButton", {
+        Text = "×", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.dim,
+        BackgroundTransparency = 1, AutoButtonColor = false,
+        Size = UDim2.fromOffset(28, 28), Position = UDim2.new(1, -38, 0, 8), ZIndex = 3,
+    }, pop)
+    close.MouseEnter:Connect(function() close.TextColor3 = C.white end)
+    close.MouseLeave:Connect(function() close.TextColor3 = C.dim end)
+    close.MouseButton1Click:Connect(function()
+        if UI._popup == pop then UI._popup = nil end
+        pop:Destroy()
+    end)
+
+    local body = new("ScrollingFrame", {
+        Name = "Body", BackgroundColor3 = C.input, BackgroundTransparency = 0, BorderSizePixel = 0,
+        Size = UDim2.new(1, -24, 1, -(bodyY + 12)), Position = UDim2.fromOffset(12, bodyY),
+        CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+        ScrollBarThickness = 3, ScrollBarImageColor3 = C.accent, ScrollBarImageTransparency = 0.3,
+        ZIndex = 1,
+    }, pop)
+    corner(body, 8)
+    stroke(body, C.line, 1.0, 0.6)
+    new("UIPadding", {
+        PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10),
+        PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12),
+    }, body)
+    new("TextLabel", {
+        Text = text or "", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true, BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.Y,
+        Size = UDim2.new(1, -8, 0, 0), ZIndex = 2,
+    }, body)
+    return pop
+end
+
 function UI.stop()
     if UI.gui then UI.gui:Destroy() end
     if UI._keyGui then pcall(function() UI._keyGui:Destroy() end); UI._keyGui = nil end
+    UI._popup = nil
     UI.tabs, UI._current = {}, nil
 end
 

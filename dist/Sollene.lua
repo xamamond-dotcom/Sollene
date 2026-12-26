@@ -853,9 +853,72 @@ function UI.notify(text, duration)
     return t
 end
 
+function UI.popup(title, text, subtitle)
+    if not UI.gui then return end
+    if UI._popup then pcall(function() UI._popup:Destroy() end); UI._popup = nil end
+    if not title then return end
+
+    local pop = new("Frame", {
+        Name = "StockPopup", Size = UDim2.fromOffset(330, 280),
+        Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
+        BackgroundColor3 = C.bg, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 20,
+    }, UI.gui)
+    corner(pop, 12)
+    stroke(pop, C.line, 1.2, 0.3)
+    UI._popup = pop
+
+    new("TextLabel", {
+        Text = title, Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
+        Size = UDim2.new(1, -60, 0, 20), Position = UDim2.fromOffset(16, 10), ZIndex = 1,
+    }, pop)
+    local bodyY = 44
+    if subtitle and subtitle ~= "" then
+        new("TextLabel", {
+            Text = subtitle, Font = Enum.Font.Gotham, TextSize = 10, TextColor3 = C.dim,
+            TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
+            Size = UDim2.new(1, -60, 0, 14), Position = UDim2.fromOffset(16, 28), ZIndex = 1,
+        }, pop)
+        bodyY = 50
+    end
+    local close = new("TextButton", {
+        Text = "×", Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = C.dim,
+        BackgroundTransparency = 1, AutoButtonColor = false,
+        Size = UDim2.fromOffset(28, 28), Position = UDim2.new(1, -38, 0, 8), ZIndex = 3,
+    }, pop)
+    close.MouseEnter:Connect(function() close.TextColor3 = C.white end)
+    close.MouseLeave:Connect(function() close.TextColor3 = C.dim end)
+    close.MouseButton1Click:Connect(function()
+        if UI._popup == pop then UI._popup = nil end
+        pop:Destroy()
+    end)
+
+    local body = new("ScrollingFrame", {
+        Name = "Body", BackgroundColor3 = C.input, BackgroundTransparency = 0, BorderSizePixel = 0,
+        Size = UDim2.new(1, -24, 1, -(bodyY + 12)), Position = UDim2.fromOffset(12, bodyY),
+        CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+        ScrollBarThickness = 3, ScrollBarImageColor3 = C.accent, ScrollBarImageTransparency = 0.3,
+        ZIndex = 1,
+    }, pop)
+    corner(body, 8)
+    stroke(body, C.line, 1.0, 0.6)
+    new("UIPadding", {
+        PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10),
+        PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12),
+    }, body)
+    new("TextLabel", {
+        Text = text or "", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+        TextWrapped = true, BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.Y,
+        Size = UDim2.new(1, -8, 0, 0), ZIndex = 2,
+    }, body)
+    return pop
+end
+
 function UI.stop()
     if UI.gui then UI.gui:Destroy() end
     if UI._keyGui then pcall(function() UI._keyGui:Destroy() end); UI._keyGui = nil end
+    UI._popup = nil
     UI.tabs, UI._current = {}, nil
 end
 
@@ -2684,6 +2747,50 @@ function M.getStock()
     return (ok and type(map) == "table") and map or {}
 end
 
+function M.getMirageStock()
+    local c = commF()
+    if not c then return {} end
+    local ok, map = pcall(function() return c:InvokeServer("GetFruits", true) end)
+    return (ok and type(map) == "table") and map or {}
+end
+
+local function comma(n)
+    if type(n) ~= "number" then return tostring(n) end
+    local out = tostring(math.floor(n)):reverse():gsub("(%d%d%d)", "%1,"):reverse()
+    return (out:gsub("^,", ""))
+end
+
+function M.showMirageStock()
+    local map = M.getMirageStock()
+    local rows = {}
+    for k, v in pairs(map) do
+        if type(v) == "table" and v.OnSale then
+            local name = tostring(v.ColorName or v.Name or k)
+            local price = tonumber(v.Price or v.price)
+            rows[#rows + 1] = { name = name, price = price }
+        end
+    end
+    table.sort(rows, function(a, b)
+        if a.price and b.price and a.price ~= b.price then return a.price < b.price end
+        return a.name < b.name
+    end)
+    local lines = {}
+    for _, r in ipairs(rows) do
+        lines[#lines + 1] = ("%s — $%s"):format(r.name, r.price and comma(r.price) or "?")
+    end
+    if #lines == 0 then
+        if M._ui then M._ui.notify("Mirage stock unavailable (need Sea 2/3?)") end
+        if M._core then M._core.warn("Mirage stock empty or unavailable") end
+        return
+    end
+    if M._core then M._core.info("Mirage stock:", #lines .. " fruit(s)") end
+    if M._ui and M._ui.popup then
+        M._ui.popup("Mirage Stock", table.concat(lines, "\n"), "Advanced Fruit Dealer • restocks every 2h")
+    elseif M._ui then
+        M._ui.notify("Mirage stock: " .. table.concat(lines, ", "))
+    end
+end
+
 function M.fruitNames()
     local names = table.clone(M.FRUITS)
     table.sort(names)
@@ -3001,6 +3108,7 @@ function M.init(Core, UI)
     UI.toggle(fp, "Fruit snipe", "Buy the selected fruit when on sale", false, function(s) M.setSnipe(s) end)
     UI.toggle(fp, "Auto Random Fruit", "Roll the fruit gacha (Zioles) on cooldown", false, function(s) M.setRandom(s) end)
     UI.button(fp, "Fruit stock", "Open the in-game dealer menu (sea-aware)", function() M.openDealer() end)
+    UI.button(fp, "See Mirage stock", "Show current Mirage Island (Advanced Fruit Dealer) stock", function() M.showMirageStock() end)
     UI.button(fp, "Awaken all abilities", "Buy every awakening for your held fruit (uses fragments)", function() M.awakenAll() end)
     UI.button(fp, "Awaken menu", "Open the awakening menu (full awaken needs a raid)", function() M.openAwakening() end)
     local gStat = UI.section(fp, "Gacha: off")
