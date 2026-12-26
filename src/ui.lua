@@ -350,6 +350,110 @@ function UI.build(Core)
         if not gpe and i.KeyCode == TOGGLE_KEY then gui.Enabled = not gui.Enabled end
     end))
 
+    -- Illustration-only key gate: shown when the script runs, submit opens the menu.
+    gui.Enabled, quickGui.Enabled = false, false
+    local keyGui = new("ScreenGui", {
+        Name = "SolleneKey", ResetOnSpawn = false, IgnoreGuiInset = true,
+        ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+    }, host)
+    UI._keyGui = keyGui
+    Core.onCleanup(function() keyGui:Destroy() end)
+
+    local keyHalo = new("Frame", {
+        Size = UDim2.fromOffset(378, 228), Position = UDim2.fromScale(0.5, 0.5),
+        AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0,
+    }, keyGui)
+    corner(keyHalo, 30)
+    stroke(keyHalo, C.glow, 10, 0.74)
+
+    local keyCard = new("Frame", {
+        Name = "KeyCard", Size = UDim2.fromOffset(368, 218), Position = UDim2.fromScale(0.5, 0.5),
+        AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = C.bg, BackgroundTransparency = 1,
+        BorderSizePixel = 0, ZIndex = 1,
+    }, keyGui)
+    corner(keyCard, 24)
+    stroke(keyCard, C.white, 2.2, 0.25)
+    local kback = new("Frame", {
+        Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.bg, BackgroundTransparency = 0.08,
+        BorderSizePixel = 0, ZIndex = 0,
+    }, keyCard)
+    corner(kback, 24)
+    grad(kback, { Color3.fromRGB(253, 248, 255), Color3.fromRGB(230, 219, 255), Color3.fromRGB(255, 226, 247) }, 125)
+    local kgloss = new("Frame", {
+        Size = UDim2.new(1, -8, 0, 84), Position = UDim2.fromOffset(4, 4),
+        BackgroundColor3 = C.white, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 0,
+    }, keyCard)
+    corner(kgloss, 22)
+    new("UIGradient", {
+        Rotation = 90,
+        Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.5),
+            NumberSequenceKeypoint.new(0.55, 0.88),
+            NumberSequenceKeypoint.new(1, 1),
+        }),
+    }, kgloss)
+
+    local keyTitle = new("TextLabel", {
+        Text = "Sollene", Font = Enum.Font.GothamBlack, TextSize = 22, TextColor3 = C.accent,
+        TextXAlignment = Enum.TextXAlignment.Center, BackgroundTransparency = 1,
+        Size = UDim2.new(1, -40, 0, 28), Position = UDim2.fromOffset(20, 18), ZIndex = 1,
+    }, keyCard)
+    grad(keyTitle, { C.accent, C.accent2, C.accent3 }, 35)
+    new("TextLabel", {
+        Text = "กรอกคีย์เพื่อปลดล็อกสคริปต์  •  Enter key (demo)", Font = Enum.Font.GothamBold,
+        TextSize = 11, TextColor3 = C.dim, TextXAlignment = Enum.TextXAlignment.Center,
+        BackgroundTransparency = 1, Size = UDim2.new(1, -40, 0, 16), Position = UDim2.fromOffset(20, 48), ZIndex = 1,
+    }, keyCard)
+
+    local keyBox = new("TextBox", {
+        PlaceholderText = "วางคีย์ที่นี่... / Enter key...", Text = "", ClearTextOnFocus = false,
+        Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text, PlaceholderColor3 = C.dim,
+        BackgroundColor3 = C.white, BackgroundTransparency = 0.1, BorderSizePixel = 0,
+        TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -48, 0, 38),
+        Position = UDim2.fromOffset(24, 82), ZIndex = 1,
+    }, keyCard)
+    corner(keyBox, 19)
+    stroke(keyBox, C.line, 1.4, 0.4)
+    new("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }, keyBox)
+
+    local submit = new("TextButton", {
+        Text = "ปลดล็อก  •  Submit", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = C.white,
+        AutoButtonColor = false, BackgroundColor3 = C.accent, BackgroundTransparency = 0.04,
+        BorderSizePixel = 0, Size = UDim2.new(1, -48, 0, 42), Position = UDim2.fromOffset(24, 138), ZIndex = 1,
+    }, keyCard)
+    corner(submit, 21)
+    stroke(submit, C.white, 1.6, 0.2)
+    local submitGloss = new("Frame", {
+        Size = UDim2.new(1, -8, 0, 16), Position = UDim2.fromOffset(4, 4),
+        BackgroundColor3 = C.white, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 0,
+    }, submit)
+    corner(submitGloss, 14)
+    new("UIGradient", {
+        Rotation = 90,
+        Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.68),
+            NumberSequenceKeypoint.new(1, 1),
+        }),
+    }, submitGloss)
+    jelly(submit, submit, 1.035)
+
+    local unlocked = false
+    local function unlock()
+        if unlocked then return end
+        unlocked = true
+        keyGui.Enabled = false
+        gui.Enabled, quickGui.Enabled = true, true
+        local s = scaleOf(root)
+        s.Scale = 0.92
+        TweenService:Create(s, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+        Core.info("key gate: unlocked (illustration only)")
+    end
+    submit.MouseButton1Click:Connect(unlock)
+    keyBox.FocusLost:Connect(function(enter) if enter then unlock() end end)
+    local ks = scaleOf(keyCard)
+    ks.Scale = 0.85
+    TweenService:Create(ks, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+
     Core.info("UI built — toggle:", TOGGLE_KEY.Name)
     return UI
 end
@@ -707,6 +811,7 @@ end
 
 function UI.stop()
     if UI.gui then UI.gui:Destroy() end
+    if UI._keyGui then pcall(function() UI._keyGui:Destroy() end); UI._keyGui = nil end
     if UI._blur then pcall(function() UI._blur:Destroy() end); UI._blur = nil end
     UI.tabs, UI._current = {}, nil
 end
