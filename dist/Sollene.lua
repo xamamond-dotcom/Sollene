@@ -180,7 +180,7 @@ return Core
 end)()
 
 genv.__SOLLENE_UI = (function()
--- UI: Simple flat pastel theme — deep burgundy background, soft rose-red accents.
+-- UI: Flat dark charcoal theme with muted indigo accents.
 -- Tabs/sections carry a sea tag so Sea-2/Sea-3-only features stay hidden in other seas.
 local UIS = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -206,19 +206,20 @@ local function seaMatches(tag, sea)
 end
 
 local C = {
-    bg       = Color3.fromRGB(62, 28, 40),
-    bg2      = Color3.fromRGB(78, 36, 50),
-    side     = Color3.fromRGB(72, 32, 46),
-    panel    = Color3.fromRGB(84, 40, 55),
-    panel2   = Color3.fromRGB(98, 48, 64),
-    line     = Color3.fromRGB(150, 90, 108),
-    accent   = Color3.fromRGB(214, 82, 108),
-    accent2  = Color3.fromRGB(244, 138, 156),
-    accent3  = Color3.fromRGB(255, 186, 190),
-    glow     = Color3.fromRGB(170, 70, 92),
-    text     = Color3.fromRGB(255, 238, 241),
-    dim      = Color3.fromRGB(216, 174, 184),
-    white    = Color3.fromRGB(255, 248, 249),
+    bg       = Color3.fromRGB(27, 27, 30),
+    bg2      = Color3.fromRGB(33, 33, 37),
+    side     = Color3.fromRGB(27, 27, 30),
+    panel    = Color3.fromRGB(43, 43, 47),
+    panel2   = Color3.fromRGB(55, 55, 60),
+    input    = Color3.fromRGB(34, 34, 38),
+    line     = Color3.fromRGB(60, 60, 67),
+    accent   = Color3.fromRGB(108, 108, 246),
+    accent2  = Color3.fromRGB(150, 150, 255),
+    accent3  = Color3.fromRGB(205, 205, 255),
+    glow     = Color3.fromRGB(108, 108, 246),
+    text     = Color3.fromRGB(242, 242, 246),
+    dim      = Color3.fromRGB(158, 158, 170),
+    white    = Color3.fromRGB(255, 255, 255),
 }
 local TOGGLE_KEY = Enum.KeyCode.RightShift
 local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
@@ -237,7 +238,7 @@ local function new(class, props, parent)
     o.Parent = parent
     return o
 end
-local function corner(o, r) new("UICorner", { CornerRadius = UDim.new(0, r or 12) }, o) end
+local function corner(o, r) new("UICorner", { CornerRadius = UDim.new(0, r or 10) }, o) end
 local function stroke(o, color, thickness, transparency)
     return new("UIStroke", {
         Color = color or C.white,
@@ -298,8 +299,8 @@ function UI.build(Core)
         AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -18, 1, -18),
         Size = UDim2.fromOffset(42, 42), ScaleType = Enum.ScaleType.Fit,
     }, quickGui)
-    corner(quickToggle, 15)
-    stroke(quickToggle, C.accent, 2, 0.2)
+    corner(quickToggle, 12)
+    stroke(quickToggle, C.line, 1.2, 0.35)
     jelly(quickToggle, quickToggle, 1.08)
     local qDragging, qMoved, qStart, qPos = false, false, nil, nil
     Core.track(quickToggle.InputBegan:Connect(function(i)
@@ -329,78 +330,48 @@ function UI.build(Core)
         Position = UDim2.new(0.5, 0, 0.5, -175), AnchorPoint = Vector2.new(0.5, 0),
         BackgroundColor3 = C.bg, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 2,
     }, gui)
-    corner(root, 22)
-    stroke(root, C.line, 1.4, 0.2)
+    corner(root, 12)
+    stroke(root, C.line, 1.2, 0.35)
 
     local header = new("Frame", { Name = "Header", Size = UDim2.new(1, 0, 0, 48), BackgroundTransparency = 1 }, root)
     local hline = new("Frame", {
         Name = "HeaderLine", BackgroundColor3 = C.line, BackgroundTransparency = 0.25, BorderSizePixel = 0,
         Size = UDim2.new(1, -28, 0, 1), Position = UDim2.new(0, 14, 1, -1),
     }, header)
-    local logoWrap = new("Frame", {
-        Name = "Logo", BackgroundColor3 = C.accent, BackgroundTransparency = 0, BorderSizePixel = 0,
-        Size = UDim2.fromOffset(30, 30), Position = UDim2.fromOffset(12, 9),
-    }, header)
-    corner(logoWrap, 11)
-    stroke(logoWrap, C.accent2, 1.2, 0.25)
-    new("ImageLabel", {
-        Name = "LogoImage", Image = TOGGLE_ICON, ImageColor3 = C.white,
-        BackgroundTransparency = 1, Size = UDim2.fromScale(0.78, 0.78),
-        Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
-    }, logoWrap)
-    new("ImageLabel", {
-        Name = "LogoImageDirect", Image = TOGGLE_ICON_DIRECT, ImageColor3 = C.white,
-        BackgroundTransparency = 1, Size = UDim2.fromScale(0.78, 0.78),
-        Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
-    }, logoWrap)
     local titleLbl = new("TextLabel", {
-        Text = "Sollene", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = C.accent2,
+        Text = "Sollene : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -150, 0, 20), Position = UDim2.fromOffset(50, 6),
+        Size = UDim2.new(1, -120, 0, 20), Position = UDim2.fromOffset(16, 8),
     }, header)
     new("TextLabel", {
-        Text = "Created by DKHUB", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = C.dim,
+        Text = "by DKHUB", Font = Enum.Font.Gotham, TextSize = 11, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -150, 0, 14), Position = UDim2.fromOffset(50, 25),
+        Size = UDim2.new(1, -120, 0, 14), Position = UDim2.fromOffset(16, 26),
     }, header)
-
-    local toggleIcon = new("ImageButton", {
-        Name = "ToggleIcon", Image = TOGGLE_ICON, ImageColor3 = C.accent2, AutoButtonColor = false,
-        BackgroundColor3 = C.panel2, BackgroundTransparency = 0, BorderSizePixel = 0,
-        Size = UDim2.fromOffset(26, 26), Position = UDim2.new(1, -96, 0, 11),
-        ScaleType = Enum.ScaleType.Fit,
-    }, header)
-    corner(toggleIcon, 10)
-    stroke(toggleIcon, C.line, 1.2, 0.35)
-    jelly(toggleIcon, toggleIcon, 1.12)
-    toggleIcon.MouseButton1Click:Connect(function() gui.Enabled = not gui.Enabled end)
 
     local function ctrlButton(text, color, x)
         local btn = new("TextButton", {
-            Text = text, Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = color, AutoButtonColor = false,
-            BackgroundColor3 = C.panel2, BackgroundTransparency = 0, BorderSizePixel = 0,
-            Size = UDim2.fromOffset(24, 24), Position = UDim2.new(1, x, 0, 12),
+            Text = text, Font = Enum.Font.GothamBold, TextSize = 18, TextColor3 = color, AutoButtonColor = false,
+            BackgroundColor3 = C.bg, BackgroundTransparency = 1, BorderSizePixel = 0,
+            Size = UDim2.fromOffset(28, 28), Position = UDim2.new(1, x, 0, 10),
         }, header)
-        corner(btn, 12)
-        stroke(btn, C.line, 1.2, 0.35)
         jelly(btn, btn, 1.15)
         return btn
     end
-    local minBtn = ctrlButton("-", C.accent2, -60)
-    local closeBtn = ctrlButton("×", C.accent3, -32)
+    local minBtn = ctrlButton("-", C.text, -66)
+    local closeBtn = ctrlButton("×", C.text, -34)
 
     local side = new("Frame", {
         Name = "Side", Size = UDim2.new(0, 136, 1, -60), Position = UDim2.fromOffset(8, 50),
-        BackgroundColor3 = C.side, BackgroundTransparency = 0, BorderSizePixel = 0,
+        BackgroundColor3 = C.side, BackgroundTransparency = 1, BorderSizePixel = 0,
     }, root)
-    corner(side, 16)
-    stroke(side, C.line, 1.2, 0.45)
+    corner(side, 10)
     local searchWrap = new("Frame", {
-        BackgroundColor3 = C.panel, BackgroundTransparency = 0, BorderSizePixel = 0,
+        BackgroundColor3 = C.input, BackgroundTransparency = 0, BorderSizePixel = 0,
         Size = UDim2.new(1, -14, 0, 28), Position = UDim2.fromOffset(7, 7),
     }, side)
-    corner(searchWrap, 14)
-    stroke(searchWrap, C.line, 1.1, 0.55)
+    corner(searchWrap, 8)
+    stroke(searchWrap, C.line, 1.0, 0.6)
     local search = new("TextBox", {
         PlaceholderText = "Search...", Text = "", ClearTextOnFocus = false,
         Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text, PlaceholderColor3 = C.dim,
@@ -472,11 +443,11 @@ function UI.build(Core)
         AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = C.bg, BackgroundTransparency = 0,
         BorderSizePixel = 0, ZIndex = 1,
     }, keyGui)
-    corner(keyCard, 22)
-    stroke(keyCard, C.line, 1.4, 0.2)
+    corner(keyCard, 14)
+    stroke(keyCard, C.line, 1.2, 0.3)
 
     local keyTitle = new("TextLabel", {
-        Text = "Sollene", Font = Enum.Font.GothamBlack, TextSize = 19, TextColor3 = C.accent2,
+        Text = "Sollene : Blox Fruits", Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Center, BackgroundTransparency = 1,
         Size = UDim2.new(1, -36, 0, 24), Position = UDim2.fromOffset(18, 14), ZIndex = 1,
     }, keyCard)
@@ -493,8 +464,8 @@ function UI.build(Core)
         TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -44, 0, 34),
         Position = UDim2.fromOffset(22, 68), ZIndex = 1,
     }, keyCard)
-    corner(keyBox, 17)
-    stroke(keyBox, C.line, 1.2, 0.4)
+    corner(keyBox, 8)
+    stroke(keyBox, C.line, 1.0, 0.5)
     new("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, keyBox)
 
     local submit = new("TextButton", {
@@ -502,8 +473,8 @@ function UI.build(Core)
         AutoButtonColor = false, BackgroundColor3 = C.accent, BackgroundTransparency = 0,
         BorderSizePixel = 0, Size = UDim2.new(1, -44, 0, 38), Position = UDim2.fromOffset(22, 116), ZIndex = 1,
     }, keyCard)
-    corner(submit, 19)
-    stroke(submit, C.accent2, 1.2, 0.3)
+    corner(submit, 8)
+    stroke(submit, C.accent2, 1.0, 0.4)
     jelly(submit, submit, 1.035)
 
     local unlocked = false
@@ -533,17 +504,22 @@ function UI.addTab(name, desc, sea)
         BackgroundTransparency = 0, BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 38),
         Visible = seaMatches(sea, UI._currentSea),
     }, UI._tabList)
-    corner(btn, 12)
-    stroke(btn, C.line, 1.1, 0.5)
+    corner(btn, 8)
+    stroke(btn, C.line, 1.0, 0.72)
+    local activeBar = new("Frame", {
+        Name = "ActiveBar", Size = UDim2.fromOffset(3, 18), Position = UDim2.new(0, 5, 0.5, -9),
+        BackgroundColor3 = C.accent, BorderSizePixel = 0, Visible = false, ZIndex = 2,
+    }, btn)
+    corner(activeBar, 2)
     new("TextLabel", {
-        Name = "Name", Text = TAB_LABELS[name] or name, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text,
+        Name = "Name", Text = TAB_LABELS[name] or name, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = Color3.fromRGB(224, 224, 230),
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
-        Size = UDim2.new(1, -18, 0, 16), Position = UDim2.fromOffset(10, 2),
+        Size = UDim2.new(1, -24, 0, 16), Position = UDim2.fromOffset(16, 2),
     }, btn)
     new("TextLabel", {
-        Name = "Desc", Text = desc or "", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = C.dim,
+        Name = "Desc", Text = desc or "", Font = Enum.Font.Gotham, TextSize = 10, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
-        Size = UDim2.new(1, -18, 0, 13), Position = UDim2.fromOffset(10, 19),
+        Size = UDim2.new(1, -24, 0, 13), Position = UDim2.fromOffset(16, 20),
     }, btn)
     jelly(btn, btn, 1.012)
 
@@ -594,16 +570,18 @@ function UI.select(name)
         local on = (n == name)
         t.page.Visible = on
         local btn = t.button
-        btn.BackgroundColor3 = on and C.accent or C.panel
+        btn.BackgroundColor3 = on and C.panel2 or C.panel
         btn.BackgroundTransparency = 0
         local nl = btn:FindFirstChild("Name")
-        if nl then nl.TextColor3 = on and C.white or C.text end
+        if nl then nl.TextColor3 = on and C.white or Color3.fromRGB(224, 224, 230) end
         local dl = btn:FindFirstChild("Desc")
-        if dl then dl.TextColor3 = on and C.accent3 or C.dim end
+        if dl then dl.TextColor3 = C.dim end
+        local bar = btn:FindFirstChild("ActiveBar")
+        if bar then bar.Visible = on end
         local st = btn:FindFirstChildOfClass("UIStroke")
         if st then
-            st.Color = on and C.accent2 or C.line
-            st.Transparency = on and 0.1 or 0.5
+            st.Color = on and C.accent or C.line
+            st.Transparency = on and 0.45 or 0.72
         end
     end
     UI._current = name
@@ -614,8 +592,8 @@ local function rowBase(page, h, title, desc)
         BackgroundColor3 = C.panel, BackgroundTransparency = 0, BorderSizePixel = 0,
         Size = UDim2.new(1, 0, 0, h or 46),
     }, page)
-    corner(f, 13)
-    stroke(f, C.line, 1.0, 0.55)
+    corner(f, 9)
+    stroke(f, C.line, 1.0, 0.75)
     new("TextLabel", {
         Name = "Title", Text = title or "", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
@@ -623,7 +601,7 @@ local function rowBase(page, h, title, desc)
     }, f)
     if desc then
         new("TextLabel", {
-            Name = "Desc", Text = desc, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
+            Name = "Desc", Text = desc, Font = Enum.Font.Gotham, TextSize = 11, TextColor3 = C.dim,
             TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
             Size = UDim2.new(1, -150, 0, 14), Position = UDim2.fromOffset(12, 23),
         }, f)
@@ -632,16 +610,11 @@ local function rowBase(page, h, title, desc)
 end
 
 function UI.section(page, title)
-    local f = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 26) }, page)
-    local bar = new("Frame", {
-        BackgroundColor3 = C.accent2, BorderSizePixel = 0,
-        Size = UDim2.fromOffset(3, 13), Position = UDim2.new(0, 3, 0.5, 0), AnchorPoint = Vector2.new(0, 0.5),
-    }, f)
-    corner(bar, 2)
+    local f = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 28) }, page)
     new("TextLabel", {
-        Text = title, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.accent2,
+        Text = title, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Center,
-        BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, 0), Position = UDim2.fromOffset(14, 0),
+        BackgroundTransparency = 1, Size = UDim2.new(1, -8, 1, 0), Position = UDim2.fromOffset(2, 0),
     }, f)
     return f
 end
@@ -649,7 +622,7 @@ end
 function UI.button(page, title, desc, cb)
     local f = rowBase(page, 46, title, desc)
     local arrow = new("TextLabel", {
-        Text = "›", Font = Enum.Font.GothamBold, TextSize = 22, TextColor3 = C.accent2,
+        Text = "›", Font = Enum.Font.GothamBold, TextSize = 22, TextColor3 = C.dim,
         BackgroundTransparency = 1, Size = UDim2.fromOffset(22, 46), Position = UDim2.new(1, -30, 0, 0),
     }, f)
     local hit = new("TextButton", {
@@ -667,28 +640,30 @@ end
 function UI.toggle(page, title, desc, default, cb)
     local f = rowBase(page, 46, title, desc)
     local knob = new("TextButton", {
-        Text = "", AutoButtonColor = false, BackgroundColor3 = C.line, BackgroundTransparency = 0,
-        BorderSizePixel = 0, Size = UDim2.fromOffset(40, 22), Position = UDim2.new(1, -50, 0.5, -11),
+        Text = "", AutoButtonColor = false, BackgroundColor3 = C.input, BackgroundTransparency = 0,
+        BorderSizePixel = 0, Size = UDim2.fromOffset(42, 24), Position = UDim2.new(1, -54, 0.5, -12),
     }, f)
-    corner(knob, 11)
-    stroke(knob, C.line, 1.1, 0.25)
+    corner(knob, 12)
+    stroke(knob, C.line, 1.0, 0.45)
     local dot = new("Frame", {
-        BackgroundColor3 = C.white, BorderSizePixel = 0, Size = UDim2.fromOffset(16, 16),
+        BackgroundColor3 = C.accent, BorderSizePixel = 0, Size = UDim2.fromOffset(18, 18),
         Position = UDim2.fromOffset(3, 3),
     }, knob)
-    corner(dot, 8)
-    stroke(dot, C.glow, 1, 0.35)
+    corner(dot, 9)
     local state = default and true or false
     local api = {}
     function api.Set(v)
         state = v and true or false
         local pos = state and UDim2.fromOffset(21, 3) or UDim2.fromOffset(3, 3)
         TweenService:Create(dot, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = pos }):Play()
-        dot.BackgroundColor3 = C.white
-        knob.BackgroundColor3 = state and C.accent or C.line
+        dot.BackgroundColor3 = state and C.white or C.accent
+        knob.BackgroundColor3 = state and C.accent or C.input
         knob.BackgroundTransparency = 0
         local st = knob:FindFirstChildOfClass("UIStroke")
-        if st then st.Color = state and C.accent2 or C.line end
+        if st then
+            st.Color = state and C.accent2 or C.line
+            st.Transparency = state and 0.35 or 0.45
+        end
         if cb then cb(state) end
     end
     function api.Get() return state end
@@ -702,23 +677,23 @@ end
 function UI.slider(page, title, desc, min, max, default, cb)
     local f = rowBase(page, 58, title, desc)
     local val = new("TextLabel", {
-        Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.accent2,
+        Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Right, BackgroundTransparency = 1,
         Size = UDim2.fromOffset(50, 16), Position = UDim2.new(1, -56, 0, 7),
     }, f)
     local track = new("Frame", {
-        BackgroundColor3 = C.line, BackgroundTransparency = 0.35, BorderSizePixel = 0,
-        Size = UDim2.new(1, -24, 0, 8), Position = UDim2.new(0, 12, 1, -17),
+        BackgroundColor3 = C.input, BackgroundTransparency = 0, BorderSizePixel = 0,
+        Size = UDim2.new(1, -24, 0, 7), Position = UDim2.new(0, 12, 1, -15),
     }, f)
     corner(track, 4)
     local fill = new("Frame", { BackgroundColor3 = C.accent, BorderSizePixel = 0, Size = UDim2.new(0, 0, 1, 0) }, track)
     corner(fill, 4)
     local thumb = new("Frame", {
-        BackgroundColor3 = C.white, BorderSizePixel = 0, Size = UDim2.fromOffset(16, 16),
+        BackgroundColor3 = C.white, BorderSizePixel = 0, Size = UDim2.fromOffset(14, 14),
         Position = UDim2.new(0, 0, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 2,
     }, track)
-    corner(thumb, 8)
-    stroke(thumb, C.accent, 1.6, 0.15)
+    corner(thumb, 7)
+    stroke(thumb, C.accent, 1.4, 0.2)
     local value = math.clamp(default or min, min, max)
     local api = {}
     function api.Set(v)
@@ -757,18 +732,20 @@ function UI.dropdown(page, title, desc, options, cb)
     local f = rowBase(page, ROW, title, desc)
     f.ClipsDescendants = false
     local btn = new("TextButton", {
-        Text = (options[1] or "-") .. "  ▾", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.accent2,
-        TextXAlignment = Enum.TextXAlignment.Right, BackgroundTransparency = 1, AutoButtonColor = false,
-        Size = UDim2.fromOffset(126, ROW), Position = UDim2.new(1, -132, 0, 0), ZIndex = 3,
+        Text = (options[1] or "-") .. "  ▾", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Center, BackgroundColor3 = C.input, BackgroundTransparency = 0,
+        AutoButtonColor = false, Size = UDim2.fromOffset(126, 32), Position = UDim2.new(1, -132, 0, 7), ZIndex = 3,
     }, f)
+    corner(btn, 8)
+    stroke(btn, C.line, 1.0, 0.55)
     local list = new("ScrollingFrame", {
-        Visible = false, BackgroundColor3 = C.panel2, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 6,
+        Visible = false, BackgroundColor3 = C.bg2, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 6,
         Size = UDim2.new(1, -16, 0, listH), Position = UDim2.new(0, 8, 0, ROW - 4),
         CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
-        ScrollBarThickness = 3, ScrollBarImageColor3 = C.glow, ScrollBarImageTransparency = 0.3,
+        ScrollBarThickness = 3, ScrollBarImageColor3 = C.accent, ScrollBarImageTransparency = 0.3,
     }, f)
-    corner(list, 11)
-    stroke(list, C.line, 1.2, 0.4)
+    corner(list, 8)
+    stroke(list, C.line, 1.0, 0.5)
     new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, list)
     new("UIPadding", { PaddingTop = UDim.new(0, 3), PaddingBottom = UDim.new(0, 3), PaddingLeft = UDim.new(0, 3), PaddingRight = UDim.new(0, 3) }, list)
     local current = options[1]
@@ -785,12 +762,12 @@ function UI.dropdown(page, title, desc, options, cb)
     for _, opt in ipairs(options) do
         local o = new("TextButton", {
             Text = "  " .. opt, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.text,
-            TextXAlignment = Enum.TextXAlignment.Left, BackgroundColor3 = C.panel2, BackgroundTransparency = 0,
+            TextXAlignment = Enum.TextXAlignment.Left, BackgroundColor3 = C.bg2, BackgroundTransparency = 0,
             BorderSizePixel = 0, AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 22), ZIndex = 7,
         }, list)
-        corner(o, 8)
-        o.MouseEnter:Connect(function() o.BackgroundColor3 = C.accent; o.BackgroundTransparency = 0; o.TextColor3 = C.white end)
-        o.MouseLeave:Connect(function() o.BackgroundColor3 = C.panel2; o.BackgroundTransparency = 0; o.TextColor3 = C.text end)
+        corner(o, 6)
+        o.MouseEnter:Connect(function() o.BackgroundColor3 = C.panel2; o.BackgroundTransparency = 0; o.TextColor3 = C.white end)
+        o.MouseLeave:Connect(function() o.BackgroundColor3 = C.bg2; o.BackgroundTransparency = 0; o.TextColor3 = C.text end)
         o.MouseButton1Click:Connect(function() api.Set(opt); setOpen(false) end)
     end
     btn.MouseButton1Click:Connect(function() setOpen(not list.Visible) end)
@@ -803,15 +780,15 @@ function UI.stat(page, label)
         BackgroundColor3 = C.panel, BackgroundTransparency = 0, BorderSizePixel = 0,
         Size = UDim2.new(1, 0, 0, 28),
     }, page)
-    corner(f, 12)
-    stroke(f, C.line, 1.0, 0.55)
+    corner(f, 9)
+    stroke(f, C.line, 1.0, 0.75)
     new("TextLabel", {
         Text = label, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
         Size = UDim2.new(0.45, -14, 1, 0), Position = UDim2.fromOffset(12, 0),
     }, f)
     local v = new("TextLabel", {
-        Text = "", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.accent2,
+        Text = "", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Right, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
         Size = UDim2.new(0.55, -14, 1, 0), Position = UDim2.new(0.45, 0, 0, 0),
     }, f)
@@ -824,12 +801,12 @@ function UI.textbox(page, placeholder, cb)
     local box = new("TextBox", {
         PlaceholderText = placeholder or "", Text = "", ClearTextOnFocus = false,
         Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text, PlaceholderColor3 = C.dim,
-        BackgroundColor3 = C.panel2, BackgroundTransparency = 0, BorderSizePixel = 0,
+        BackgroundColor3 = C.input, BackgroundTransparency = 0, BorderSizePixel = 0,
         TextXAlignment = Enum.TextXAlignment.Left,
         Size = UDim2.new(1, -16, 0, 30), Position = UDim2.fromOffset(8, 5),
     }, f)
-    corner(box, 15)
-    stroke(box, C.line, 1.1, 0.45)
+    corner(box, 8)
+    stroke(box, C.line, 1.0, 0.5)
     new("UIPadding", { PaddingLeft = UDim.new(0, 10) }, box)
     box.FocusLost:Connect(function(enter) if cb then cb(box.Text, enter) end end)
     return box
@@ -837,10 +814,10 @@ end
 
 function UI.output(page)
     local f = new("Frame", {
-        Size = UDim2.new(1, 0, 0, 170), BackgroundColor3 = C.panel, BackgroundTransparency = 0, BorderSizePixel = 0,
+        Size = UDim2.new(1, 0, 0, 170), BackgroundColor3 = C.input, BackgroundTransparency = 0, BorderSizePixel = 0,
     }, page)
-    corner(f, 15)
-    stroke(f, C.line, 1.0, 0.55)
+    corner(f, 9)
+    stroke(f, C.line, 1.0, 0.75)
     return new("TextLabel", {
         Text = "", Font = Enum.Font.Code, TextSize = 10, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
@@ -866,8 +843,8 @@ function UI.notify(text, duration)
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundColor3 = C.panel2, BackgroundTransparency = 0,
         BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 32), TextWrapped = true,
     }, holder)
-    corner(t, 14)
-    stroke(t, C.accent2, 1.2, 0.35)
+    corner(t, 9)
+    stroke(t, C.accent, 1.2, 0.3)
     new("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, t)
     local s = scaleOf(t)
     s.Scale = 0.8
