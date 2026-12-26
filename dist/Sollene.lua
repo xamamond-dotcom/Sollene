@@ -322,9 +322,11 @@ function UI.build(Core)
         qMoved = false
     end)
 
+    -- Anchored at top-center so minimizing/expanding keeps the header bar fixed
+    -- and the panel opens downward below it.
     local root = new("Frame", {
         Name = "Root", Size = UDim2.fromOffset(520, 350),
-        Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.new(0.5, 0, 0.5, -175), AnchorPoint = Vector2.new(0.5, 0),
         BackgroundColor3 = C.bg, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 2,
     }, gui)
     corner(root, 22)
