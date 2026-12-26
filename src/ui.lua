@@ -108,6 +108,16 @@ local function jelly(target, trigger, hover)
 end
 
 function UI.build(Core)
+    -- Remove any leftover blur from older builds (it persisted and caused lag).
+    pcall(function()
+        local Lighting = game:GetService("Lighting")
+        for _, d in ipairs(Lighting:GetChildren()) do
+            if d:IsA("BlurEffect") and tostring(d.Name):find("Sollene", 1, true) then
+                d:Destroy()
+            end
+        end
+    end)
+
     local host = (gethui and gethui()) or game:GetService("CoreGui")
     local gui = new("ScreenGui", {
         Name = "Sollene", ResetOnSpawn = false, IgnoreGuiInset = true,
