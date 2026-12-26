@@ -2,7 +2,6 @@
 -- Tabs/sections carry a sea tag so Sea-2/Sea-3-only features stay hidden in other seas.
 local UIS = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
-local Lighting = game:GetService("Lighting")
 
 local UI = {}
 UI.tabs = {}
@@ -120,18 +119,9 @@ function UI.build(Core)
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
     }, host)
 
-    -- Frosted-glass backdrop: blur the 3D scene behind the translucent panels.
-    local blur
-    if UI._blur then pcall(function() UI._blur:Destroy() end) end
-    local ok, b = pcall(function()
-        return new("BlurEffect", { Name = "SolleneGlassBlur", Size = 12 }, Lighting)
-    end)
-    if ok then blur = b; UI._blur = blur end
-
     Core.onCleanup(function()
         gui:Destroy()
         quickGui:Destroy()
-        if blur then pcall(function() blur:Destroy() end) end
     end)
 
     local quickToggle = new("ImageButton", {
@@ -817,7 +807,6 @@ end
 function UI.stop()
     if UI.gui then UI.gui:Destroy() end
     if UI._keyGui then pcall(function() UI._keyGui:Destroy() end); UI._keyGui = nil end
-    if UI._blur then pcall(function() UI._blur:Destroy() end); UI._blur = nil end
     UI.tabs, UI._current = {}, nil
 end
 
