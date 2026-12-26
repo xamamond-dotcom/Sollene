@@ -224,11 +224,11 @@ local TOGGLE_KEY = Enum.KeyCode.RightShift
 local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
 local TOGGLE_ICON_DIRECT = "rbxassetid://137991933013870"
 local TAB_LABELS = {
-    Info = "ข้อมูล", Farm = "ฟาร์ม", ["Farm 2"] = "ฟาร์ม 2", ["Farm 3"] = "ฟาร์ม 3",
-    PVP = "ต่อสู้ (PVP)", Teleport = "วาร์ป", Sea = "เดินทางข้ามทะเล", Fruit = "ผลไม้",
-    Shop = "ร้านค้า", ["Shop 2"] = "ร้านค้า 2", ["Shop 3"] = "ร้านค้า 3",
-    ["Raids/Events"] = "เรด / อีเวนต์", Extras = "พิเศษ", Player = "ผู้เล่น",
-    Config = "ตั้งค่า", Logs = "บันทึก",
+    Info = "Info", Farm = "Farm", ["Farm 2"] = "Farm 2", ["Farm 3"] = "Farm 3",
+    PVP = "PVP", Teleport = "Teleport", Sea = "Sea Travel", Fruit = "Fruit",
+    Shop = "Shop", ["Shop 2"] = "Shop 2", ["Shop 3"] = "Shop 3",
+    ["Raids/Events"] = "Raids / Events", Extras = "Extras", Player = "Player",
+    Config = "Config", Logs = "Logs",
 }
 
 local function new(class, props, parent)
@@ -237,7 +237,7 @@ local function new(class, props, parent)
     o.Parent = parent
     return o
 end
-local function corner(o, r) new("UICorner", { CornerRadius = UDim.new(0, r or 14) }, o) end
+local function corner(o, r) new("UICorner", { CornerRadius = UDim.new(0, r or 12) }, o) end
 local function stroke(o, color, thickness, transparency)
     return new("UIStroke", {
         Color = color or C.white,
@@ -259,7 +259,7 @@ local function sheen(o, radius)
         Name = "Sheen", Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.white,
         BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 0,
     }, o)
-    corner(f, radius or 20)
+    corner(f, radius or 16)
     new("UIGradient", {
         Rotation = 90,
         Transparency = NumberSequence.new({
@@ -320,11 +320,11 @@ function UI.build(Core)
         Name = "OpenCloseIcon", Image = TOGGLE_ICON, ImageColor3 = C.accent, AutoButtonColor = false,
         BackgroundColor3 = C.white, BackgroundTransparency = 0.12, BorderSizePixel = 0,
         AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -18, 1, -18),
-        Size = UDim2.fromOffset(46, 46), ScaleType = Enum.ScaleType.Fit,
+        Size = UDim2.fromOffset(42, 42), ScaleType = Enum.ScaleType.Fit,
     }, quickGui)
-    corner(quickToggle, 16)
+    corner(quickToggle, 15)
     stroke(quickToggle, C.glow, 2, 0.3)
-    sheen(quickToggle, 16)
+    sheen(quickToggle, 15)
     jelly(quickToggle, quickToggle, 1.08)
     local qDragging, qMoved, qStart, qPos = false, false, nil, nil
     Core.track(quickToggle.InputBegan:Connect(function(i)
@@ -348,32 +348,32 @@ function UI.build(Core)
     end)
 
     local halo = new("Frame", {
-        Name = "GlassGlow", Size = UDim2.fromOffset(650, 440),
+        Name = "GlassGlow", Size = UDim2.fromOffset(530, 360),
         Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
         BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0,
     }, gui)
-    corner(halo, 32)
-    stroke(halo, C.glow, 10, 0.74)
+    corner(halo, 28)
+    stroke(halo, C.glow, 8, 0.74)
 
     local root = new("Frame", {
-        Name = "Root", Size = UDim2.fromOffset(640, 430),
+        Name = "Root", Size = UDim2.fromOffset(520, 350),
         Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
         BackgroundColor3 = C.bg, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 2,
     }, gui)
-    corner(root, 26)
-    stroke(root, C.white, 2.4, 0.25)
+    corner(root, 22)
+    stroke(root, C.white, 2.2, 0.25)
 
     local backdrop = new("Frame", {
         Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.bg,
         BackgroundTransparency = 0.1, BorderSizePixel = 0, ZIndex = 0,
     }, root)
-    corner(backdrop, 26)
+    corner(backdrop, 22)
     grad(backdrop, { Color3.fromRGB(253, 248, 255), Color3.fromRGB(230, 219, 255), Color3.fromRGB(255, 226, 247) }, 125)
     local gloss = new("Frame", {
-        Name = "Gloss", Size = UDim2.new(1, -8, 0, 120), Position = UDim2.fromOffset(4, 4),
+        Name = "Gloss", Size = UDim2.new(1, -8, 0, 96), Position = UDim2.fromOffset(4, 4),
         BackgroundColor3 = C.white, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 0,
     }, root)
-    corner(gloss, 24)
+    corner(gloss, 20)
     new("UIGradient", {
         Rotation = 90,
         Transparency = NumberSequence.new({
@@ -383,33 +383,33 @@ function UI.build(Core)
         }),
     }, gloss)
     local blob1 = new("Frame", {
-        Size = UDim2.fromOffset(140, 140), Position = UDim2.fromOffset(440, 280),
+        Size = UDim2.fromOffset(110, 110), Position = UDim2.fromOffset(360, 230),
         BackgroundColor3 = C.accent3, BackgroundTransparency = 0.78, BorderSizePixel = 0, ZIndex = 0,
     }, root)
-    corner(blob1, 70)
+    corner(blob1, 55)
     local blob2 = new("Frame", {
-        Size = UDim2.fromOffset(90, 90), Position = UDim2.fromOffset(25, 330),
+        Size = UDim2.fromOffset(70, 70), Position = UDim2.fromOffset(20, 270),
         BackgroundColor3 = C.accent2, BackgroundTransparency = 0.82, BorderSizePixel = 0, ZIndex = 0,
     }, root)
-    corner(blob2, 45)
+    corner(blob2, 35)
 
-    local header = new("Frame", { Name = "Header", Size = UDim2.new(1, 0, 0, 56), BackgroundTransparency = 1 }, root)
+    local header = new("Frame", { Name = "Header", Size = UDim2.new(1, 0, 0, 48), BackgroundTransparency = 1 }, root)
     local hline = new("Frame", {
         Name = "HeaderLine", BackgroundColor3 = C.white, BackgroundTransparency = 0.25, BorderSizePixel = 0,
-        Size = UDim2.new(1, -36, 0, 1), Position = UDim2.new(0, 18, 1, -1),
+        Size = UDim2.new(1, -28, 0, 1), Position = UDim2.new(0, 14, 1, -1),
     }, header)
     grad(hline, { Color3.fromRGB(255, 255, 255), C.glow, Color3.fromRGB(255, 255, 255) }, 0)
     local logoWrap = new("Frame", {
         Name = "Logo", BackgroundColor3 = C.accent, BackgroundTransparency = 0.06, BorderSizePixel = 0,
-        Size = UDim2.fromOffset(36, 36), Position = UDim2.fromOffset(14, 10),
+        Size = UDim2.fromOffset(30, 30), Position = UDim2.fromOffset(12, 9),
     }, header)
-    corner(logoWrap, 13)
-    stroke(logoWrap, C.white, 1.6, 0.2)
+    corner(logoWrap, 11)
+    stroke(logoWrap, C.white, 1.4, 0.2)
     local logoGloss = new("Frame", {
-        Size = UDim2.new(1, -4, 0, 14), Position = UDim2.fromOffset(2, 2),
+        Size = UDim2.new(1, -4, 0, 11), Position = UDim2.fromOffset(2, 2),
         BackgroundColor3 = C.white, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 1,
     }, logoWrap)
-    corner(logoGloss, 10)
+    corner(logoGloss, 8)
     new("UIGradient", {
         Rotation = 90,
         Transparency = NumberSequence.new({
@@ -428,72 +428,72 @@ function UI.build(Core)
         Position = UDim2.fromScale(0.11, 0.11), ScaleType = Enum.ScaleType.Fit, ZIndex = 2,
     }, logoWrap)
     local titleLbl = new("TextLabel", {
-        Text = "Sollene", Font = Enum.Font.GothamBlack, TextSize = 19, TextColor3 = C.accent,
+        Text = "Sollene", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -160, 0, 22), Position = UDim2.fromOffset(60, 9),
+        Size = UDim2.new(1, -150, 0, 20), Position = UDim2.fromOffset(50, 6),
     }, header)
     grad(titleLbl, { C.accent, C.accent2, C.accent3 }, 40)
     new("TextLabel", {
-        Text = "คนไทย  •  Create By DKHUB", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
+        Text = "Created by DKHUB", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -160, 0, 16), Position = UDim2.fromOffset(60, 32),
+        Size = UDim2.new(1, -150, 0, 14), Position = UDim2.fromOffset(50, 25),
     }, header)
 
     local toggleIcon = new("ImageButton", {
         Name = "ToggleIcon", Image = TOGGLE_ICON, ImageColor3 = C.accent, AutoButtonColor = false,
         BackgroundColor3 = C.white, BackgroundTransparency = 0.2, BorderSizePixel = 0,
-        Size = UDim2.fromOffset(30, 30), Position = UDim2.new(1, -132, 0, 13),
+        Size = UDim2.fromOffset(26, 26), Position = UDim2.new(1, -96, 0, 11),
         ScaleType = Enum.ScaleType.Fit,
     }, header)
-    corner(toggleIcon, 11)
-    stroke(toggleIcon, C.white, 1.4, 0.15)
+    corner(toggleIcon, 10)
+    stroke(toggleIcon, C.white, 1.3, 0.15)
     jelly(toggleIcon, toggleIcon, 1.12)
     toggleIcon.MouseButton1Click:Connect(function() gui.Enabled = not gui.Enabled end)
 
-    local function dot(color, x)
-        local d = new("TextButton", {
-            Text = "", AutoButtonColor = false, BackgroundColor3 = color, BorderSizePixel = 0,
-            Size = UDim2.fromOffset(14, 14), Position = UDim2.new(1, x, 0, 21),
+    local function ctrlButton(text, color, x)
+        local btn = new("TextButton", {
+            Text = text, Font = Enum.Font.GothamBold, TextSize = 17, TextColor3 = color, AutoButtonColor = false,
+            BackgroundColor3 = C.white, BackgroundTransparency = 0.15, BorderSizePixel = 0,
+            Size = UDim2.fromOffset(24, 24), Position = UDim2.new(1, x, 0, 12),
         }, header)
-        corner(d, 7)
-        stroke(d, C.white, 1.2, 0.2)
-        jelly(d, d, 1.18)
-        return d
+        corner(btn, 12)
+        stroke(btn, C.white, 1.3, 0.15)
+        jelly(btn, btn, 1.15)
+        return btn
     end
-    local green = dot(Color3.fromRGB(140, 236, 190), -72)
-    local minBtn = dot(Color3.fromRGB(255, 220, 140), -50)
-    local closeBtn = dot(Color3.fromRGB(255, 150, 175), -28)
+    local minBtn = ctrlButton("-", C.accent, -60)
+    local closeBtn = ctrlButton("×", C.accent2, -32)
 
     local side = new("Frame", {
-        Name = "Side", Size = UDim2.new(0, 166, 1, -72), Position = UDim2.fromOffset(10, 60),
+        Name = "Side", Size = UDim2.new(0, 136, 1, -60), Position = UDim2.fromOffset(8, 50),
         BackgroundColor3 = C.white, BackgroundTransparency = 0.42, BorderSizePixel = 0,
     }, root)
-    corner(side, 20)
-    stroke(side, C.white, 1.5, 0.2)
+    corner(side, 16)
+    stroke(side, C.white, 1.4, 0.2)
     local searchWrap = new("Frame", {
         BackgroundColor3 = C.white, BackgroundTransparency = 0.28, BorderSizePixel = 0,
-        Size = UDim2.new(1, -16, 0, 32), Position = UDim2.fromOffset(8, 8),
+        Size = UDim2.new(1, -14, 0, 28), Position = UDim2.fromOffset(7, 7),
     }, side)
-    corner(searchWrap, 16)
-    stroke(searchWrap, C.line, 1.2, 0.5)
+    corner(searchWrap, 14)
+    stroke(searchWrap, C.line, 1.1, 0.5)
     local search = new("TextBox", {
         PlaceholderText = "Search...", Text = "", ClearTextOnFocus = false,
-        Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text, PlaceholderColor3 = C.dim,
+        Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text, PlaceholderColor3 = C.dim,
         BackgroundTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left,
-        Size = UDim2.new(1, -24, 1, 0), Position = UDim2.fromOffset(12, 0),
+        Size = UDim2.new(1, -20, 1, 0), Position = UDim2.fromOffset(10, 0),
     }, searchWrap)
     local tabList = new("ScrollingFrame", {
         BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
         ScrollBarImageColor3 = C.glow, ScrollBarImageTransparency = 0.35,
-        Size = UDim2.new(1, 0, 1, -48), Position = UDim2.fromOffset(0, 48),
+        Size = UDim2.new(1, 0, 1, -42), Position = UDim2.fromOffset(0, 42),
         CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
     }, side)
-    new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, tabList)
-    new("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 4) }, tabList)
+    new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }, tabList)
+    new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 8), PaddingTop = UDim.new(0, 3) }, tabList)
     UI._tabList = tabList
 
     local content = new("Frame", {
-        Name = "Content", Size = UDim2.new(1, -192, 1, -72), Position = UDim2.fromOffset(184, 60),
+        Name = "Content", Size = UDim2.new(1, -154, 1, -60), Position = UDim2.fromOffset(146, 50),
         BackgroundTransparency = 1,
     }, root)
     UI._pages = content
@@ -521,12 +521,17 @@ function UI.build(Core)
     end))
 
     local minimized = false
-    Core.track(minBtn.MouseButton1Click:Connect(function()
-        minimized = not minimized
-        side.Visible, content.Visible = not minimized, not minimized
-        root.Size = minimized and UDim2.new(0, 640, 0, 56) or UDim2.fromOffset(640, 430)
-        halo.Size = minimized and UDim2.new(0, 650, 0, 66) or UDim2.fromOffset(650, 440)
-    end))
+    local function setMinimized(v)
+        minimized = v
+        side.Visible, content.Visible = not v, not v
+        hline.Visible = not v
+        gloss.Visible = not v
+        blob1.Visible, blob2.Visible = not v, not v
+        root.Size = v and UDim2.new(0, 520, 0, 48) or UDim2.fromOffset(520, 350)
+        halo.Size = v and UDim2.new(0, 530, 0, 58) or UDim2.fromOffset(530, 360)
+        minBtn.Text = v and "+" or "-"
+    end
+    Core.track(minBtn.MouseButton1Click:Connect(function() setMinimized(not minimized) end))
     Core.track(closeBtn.MouseButton1Click:Connect(function() Core.unload() end))
     Core.track(UIS.InputBegan:Connect(function(i, gpe)
         if not gpe and i.KeyCode == TOGGLE_KEY then gui.Enabled = not gui.Enabled end
@@ -542,30 +547,30 @@ function UI.build(Core)
     Core.onCleanup(function() keyGui:Destroy() end)
 
     local keyHalo = new("Frame", {
-        Size = UDim2.fromOffset(378, 228), Position = UDim2.fromScale(0.5, 0.5),
+        Size = UDim2.fromOffset(336, 206), Position = UDim2.fromScale(0.5, 0.5),
         AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 0,
     }, keyGui)
-    corner(keyHalo, 30)
-    stroke(keyHalo, C.glow, 10, 0.74)
+    corner(keyHalo, 26)
+    stroke(keyHalo, C.glow, 8, 0.74)
 
     local keyCard = new("Frame", {
-        Name = "KeyCard", Size = UDim2.fromOffset(368, 218), Position = UDim2.fromScale(0.5, 0.5),
+        Name = "KeyCard", Size = UDim2.fromOffset(326, 196), Position = UDim2.fromScale(0.5, 0.5),
         AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = C.bg, BackgroundTransparency = 1,
         BorderSizePixel = 0, ZIndex = 1,
     }, keyGui)
-    corner(keyCard, 24)
-    stroke(keyCard, C.white, 2.2, 0.25)
+    corner(keyCard, 22)
+    stroke(keyCard, C.white, 2, 0.25)
     local kback = new("Frame", {
         Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.bg, BackgroundTransparency = 0.08,
         BorderSizePixel = 0, ZIndex = 0,
     }, keyCard)
-    corner(kback, 24)
+    corner(kback, 22)
     grad(kback, { Color3.fromRGB(253, 248, 255), Color3.fromRGB(230, 219, 255), Color3.fromRGB(255, 226, 247) }, 125)
     local kgloss = new("Frame", {
-        Size = UDim2.new(1, -8, 0, 84), Position = UDim2.fromOffset(4, 4),
+        Size = UDim2.new(1, -8, 0, 72), Position = UDim2.fromOffset(4, 4),
         BackgroundColor3 = C.white, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 0,
     }, keyCard)
-    corner(kgloss, 22)
+    corner(kgloss, 20)
     new("UIGradient", {
         Rotation = 90,
         Transparency = NumberSequence.new({
@@ -576,40 +581,40 @@ function UI.build(Core)
     }, kgloss)
 
     local keyTitle = new("TextLabel", {
-        Text = "Sollene", Font = Enum.Font.GothamBlack, TextSize = 22, TextColor3 = C.accent,
+        Text = "Sollene", Font = Enum.Font.GothamBlack, TextSize = 19, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Center, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -40, 0, 28), Position = UDim2.fromOffset(20, 18), ZIndex = 1,
+        Size = UDim2.new(1, -36, 0, 24), Position = UDim2.fromOffset(18, 14), ZIndex = 1,
     }, keyCard)
     grad(keyTitle, { C.accent, C.accent2, C.accent3 }, 35)
     new("TextLabel", {
-        Text = "กรอกคีย์เพื่อปลดล็อกสคริปต์  •  Enter key (demo)", Font = Enum.Font.GothamBold,
-        TextSize = 11, TextColor3 = C.dim, TextXAlignment = Enum.TextXAlignment.Center,
-        BackgroundTransparency = 1, Size = UDim2.new(1, -40, 0, 16), Position = UDim2.fromOffset(20, 48), ZIndex = 1,
+        Text = "Enter your key to unlock the script  •  demo", Font = Enum.Font.GothamBold,
+        TextSize = 10, TextColor3 = C.dim, TextXAlignment = Enum.TextXAlignment.Center,
+        BackgroundTransparency = 1, Size = UDim2.new(1, -36, 0, 14), Position = UDim2.fromOffset(18, 40), ZIndex = 1,
     }, keyCard)
 
     local keyBox = new("TextBox", {
-        PlaceholderText = "วางคีย์ที่นี่... / Enter key...", Text = "", ClearTextOnFocus = false,
-        Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text, PlaceholderColor3 = C.dim,
+        PlaceholderText = "Paste your key here... / Enter key...", Text = "", ClearTextOnFocus = false,
+        Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text, PlaceholderColor3 = C.dim,
         BackgroundColor3 = C.white, BackgroundTransparency = 0.1, BorderSizePixel = 0,
-        TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -48, 0, 38),
-        Position = UDim2.fromOffset(24, 82), ZIndex = 1,
+        TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -44, 0, 34),
+        Position = UDim2.fromOffset(22, 68), ZIndex = 1,
     }, keyCard)
-    corner(keyBox, 19)
-    stroke(keyBox, C.line, 1.4, 0.4)
-    new("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }, keyBox)
+    corner(keyBox, 17)
+    stroke(keyBox, C.line, 1.3, 0.4)
+    new("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }, keyBox)
 
     local submit = new("TextButton", {
-        Text = "ปลดล็อก  •  Submit", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = C.white,
+        Text = "Unlock  •  Submit", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.white,
         AutoButtonColor = false, BackgroundColor3 = C.accent, BackgroundTransparency = 0.04,
-        BorderSizePixel = 0, Size = UDim2.new(1, -48, 0, 42), Position = UDim2.fromOffset(24, 138), ZIndex = 1,
+        BorderSizePixel = 0, Size = UDim2.new(1, -44, 0, 38), Position = UDim2.fromOffset(22, 116), ZIndex = 1,
     }, keyCard)
-    corner(submit, 21)
-    stroke(submit, C.white, 1.6, 0.2)
+    corner(submit, 19)
+    stroke(submit, C.white, 1.5, 0.2)
     local submitGloss = new("Frame", {
-        Size = UDim2.new(1, -8, 0, 16), Position = UDim2.fromOffset(4, 4),
+        Size = UDim2.new(1, -8, 0, 14), Position = UDim2.fromOffset(4, 4),
         BackgroundColor3 = C.white, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 0,
     }, submit)
-    corner(submitGloss, 14)
+    corner(submitGloss, 12)
     new("UIGradient", {
         Rotation = 90,
         Transparency = NumberSequence.new({
@@ -643,31 +648,31 @@ end
 function UI.addTab(name, desc, sea)
     local btn = new("TextButton", {
         Name = name, Text = "", AutoButtonColor = false, BackgroundColor3 = C.white,
-        BackgroundTransparency = 0.58, BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 44),
+        BackgroundTransparency = 0.58, BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 38),
         Visible = seaMatches(sea, UI._currentSea),
     }, UI._tabList)
-    corner(btn, 14)
-    stroke(btn, C.white, 1.2, 0.35)
+    corner(btn, 12)
+    stroke(btn, C.white, 1.1, 0.35)
     new("TextLabel", {
-        Name = "Name", Text = TAB_LABELS[name] or name, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
-        TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -20, 0, 18), Position = UDim2.fromOffset(12, 4),
+        Name = "Name", Text = TAB_LABELS[name] or name, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
+        Size = UDim2.new(1, -18, 0, 16), Position = UDim2.fromOffset(10, 2),
     }, btn)
     new("TextLabel", {
-        Name = "Desc", Text = desc or "", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
+        Name = "Desc", Text = desc or "", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
-        Size = UDim2.new(1, -20, 0, 14), Position = UDim2.fromOffset(12, 23),
+        Size = UDim2.new(1, -18, 0, 13), Position = UDim2.fromOffset(10, 19),
     }, btn)
     jelly(btn, btn, 1.012)
 
     local page = new("ScrollingFrame", {
         Name = name, Visible = false, BackgroundTransparency = 1, BorderSizePixel = 0,
         Size = UDim2.new(1, 0, 1, 0), CanvasSize = UDim2.new(),
-        AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4,
+        AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 3,
         ScrollBarImageColor3 = C.glow, ScrollBarImageTransparency = 0.3,
     }, UI._pages)
-    new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, page)
-    new("UIPadding", { PaddingTop = UDim.new(0, 2), PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 10) }, page)
+    new("UIListLayout", { Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, page)
+    new("UIPadding", { PaddingTop = UDim.new(0, 2), PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 8) }, page)
 
     btn.MouseButton1Click:Connect(function() UI.select(name) end)
     UI.tabs[name] = { button = btn, page = page, sea = sea }
@@ -725,46 +730,46 @@ end
 local function rowBase(page, h, title, desc)
     local f = new("Frame", {
         BackgroundColor3 = C.white, BackgroundTransparency = 0.22, BorderSizePixel = 0,
-        Size = UDim2.new(1, 0, 0, h or 50),
+        Size = UDim2.new(1, 0, 0, h or 46),
     }, page)
-    corner(f, 15)
-    stroke(f, C.white, 1.3, 0.15)
+    corner(f, 13)
+    stroke(f, C.white, 1.2, 0.15)
     new("TextLabel", {
-        Name = "Title", Text = title or "", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = C.text,
-        TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -170, 0, 18), Position = UDim2.fromOffset(14, desc and 7 or 15),
+        Name = "Title", Text = title or "", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
+        TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
+        Size = UDim2.new(1, -150, 0, 16), Position = UDim2.fromOffset(12, desc and 6 or 13),
     }, f)
     if desc then
         new("TextLabel", {
-            Name = "Desc", Text = desc, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.dim,
+            Name = "Desc", Text = desc, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.dim,
             TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
-            Size = UDim2.new(1, -170, 0, 15), Position = UDim2.fromOffset(14, 26),
+            Size = UDim2.new(1, -150, 0, 14), Position = UDim2.fromOffset(12, 23),
         }, f)
     end
     return f
 end
 
 function UI.section(page, title)
-    local f = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 30) }, page)
+    local f = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 26) }, page)
     local bar = new("Frame", {
         BackgroundColor3 = C.accent, BorderSizePixel = 0,
-        Size = UDim2.fromOffset(4, 15), Position = UDim2.new(0, 4, 0.5, 0), AnchorPoint = Vector2.new(0, 0.5),
+        Size = UDim2.fromOffset(3, 13), Position = UDim2.new(0, 3, 0.5, 0), AnchorPoint = Vector2.new(0, 0.5),
     }, f)
     corner(bar, 2)
     grad(bar, { C.accent, C.accent2 }, 90)
     new("TextLabel", {
-        Text = title, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.accent,
+        Text = title, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Center,
-        BackgroundTransparency = 1, Size = UDim2.new(1, -18, 1, 0), Position = UDim2.fromOffset(16, 0),
+        BackgroundTransparency = 1, Size = UDim2.new(1, -16, 1, 0), Position = UDim2.fromOffset(14, 0),
     }, f)
     return f
 end
 
 function UI.button(page, title, desc, cb)
-    local f = rowBase(page, 50, title, desc)
+    local f = rowBase(page, 46, title, desc)
     local arrow = new("TextLabel", {
-        Text = "›", Font = Enum.Font.GothamBold, TextSize = 24, TextColor3 = C.accent,
-        BackgroundTransparency = 1, Size = UDim2.fromOffset(26, 50), Position = UDim2.new(1, -34, 0, 0),
+        Text = "›", Font = Enum.Font.GothamBold, TextSize = 22, TextColor3 = C.accent,
+        BackgroundTransparency = 1, Size = UDim2.fromOffset(22, 46), Position = UDim2.new(1, -30, 0, 0),
     }, f)
     local hit = new("TextButton", {
         Text = "", AutoButtonColor = false, BackgroundTransparency = 1,
@@ -779,24 +784,24 @@ function UI.button(page, title, desc, cb)
 end
 
 function UI.toggle(page, title, desc, default, cb)
-    local f = rowBase(page, 50, title, desc)
+    local f = rowBase(page, 46, title, desc)
     local knob = new("TextButton", {
         Text = "", AutoButtonColor = false, BackgroundColor3 = C.line, BackgroundTransparency = 0.35,
-        BorderSizePixel = 0, Size = UDim2.fromOffset(46, 24), Position = UDim2.new(1, -56, 0.5, -12),
+        BorderSizePixel = 0, Size = UDim2.fromOffset(40, 22), Position = UDim2.new(1, -50, 0.5, -11),
     }, f)
-    corner(knob, 12)
-    stroke(knob, C.white, 1.2, 0.25)
+    corner(knob, 11)
+    stroke(knob, C.white, 1.1, 0.25)
     local dot = new("Frame", {
-        BackgroundColor3 = C.white, BorderSizePixel = 0, Size = UDim2.fromOffset(18, 18),
+        BackgroundColor3 = C.white, BorderSizePixel = 0, Size = UDim2.fromOffset(16, 16),
         Position = UDim2.fromOffset(3, 3),
     }, knob)
-    corner(dot, 9)
+    corner(dot, 8)
     stroke(dot, C.glow, 1, 0.35)
     local state = default and true or false
     local api = {}
     function api.Set(v)
         state = v and true or false
-        local pos = state and UDim2.fromOffset(25, 3) or UDim2.fromOffset(3, 3)
+        local pos = state and UDim2.fromOffset(21, 3) or UDim2.fromOffset(3, 3)
         TweenService:Create(dot, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = pos }):Play()
         dot.BackgroundColor3 = C.white
         knob.BackgroundColor3 = state and C.accent or C.line
@@ -814,26 +819,26 @@ function UI.toggle(page, title, desc, default, cb)
 end
 
 function UI.slider(page, title, desc, min, max, default, cb)
-    local f = rowBase(page, 62, title, desc)
+    local f = rowBase(page, 58, title, desc)
     local val = new("TextLabel", {
-        Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.accent,
+        Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Right, BackgroundTransparency = 1,
-        Size = UDim2.fromOffset(60, 18), Position = UDim2.new(1, -64, 0, 8),
+        Size = UDim2.fromOffset(50, 16), Position = UDim2.new(1, -56, 0, 7),
     }, f)
     local track = new("Frame", {
         BackgroundColor3 = C.line, BackgroundTransparency = 0.35, BorderSizePixel = 0,
-        Size = UDim2.new(1, -30, 0, 10), Position = UDim2.new(0, 15, 1, -19),
+        Size = UDim2.new(1, -24, 0, 8), Position = UDim2.new(0, 12, 1, -17),
     }, f)
-    corner(track, 5)
+    corner(track, 4)
     local fill = new("Frame", { BackgroundColor3 = C.accent, BorderSizePixel = 0, Size = UDim2.new(0, 0, 1, 0) }, track)
-    corner(fill, 5)
+    corner(fill, 4)
     grad(fill, { C.accent3, C.accent, C.accent2 }, 0)
     local thumb = new("Frame", {
-        BackgroundColor3 = C.white, BorderSizePixel = 0, Size = UDim2.fromOffset(18, 18),
+        BackgroundColor3 = C.white, BorderSizePixel = 0, Size = UDim2.fromOffset(16, 16),
         Position = UDim2.new(0, 0, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 2,
     }, track)
-    corner(thumb, 9)
-    stroke(thumb, C.accent, 2, 0.15)
+    corner(thumb, 8)
+    stroke(thumb, C.accent, 1.6, 0.15)
     local value = math.clamp(default or min, min, max)
     local api = {}
     function api.Set(v)
@@ -867,25 +872,25 @@ function UI.slider(page, title, desc, min, max, default, cb)
 end
 
 function UI.dropdown(page, title, desc, options, cb)
-    local ROW, ITEM = 50, 26
+    local ROW, ITEM = 46, 24
     local listH = math.min(#options, 6) * ITEM + 6
     local f = rowBase(page, ROW, title, desc)
     f.ClipsDescendants = false
     local btn = new("TextButton", {
-        Text = (options[1] or "-") .. "  ▾", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.accent,
+        Text = (options[1] or "-") .. "  ▾", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Right, BackgroundTransparency = 1, AutoButtonColor = false,
-        Size = UDim2.fromOffset(150, ROW), Position = UDim2.new(1, -158, 0, 0), ZIndex = 3,
+        Size = UDim2.fromOffset(126, ROW), Position = UDim2.new(1, -132, 0, 0), ZIndex = 3,
     }, f)
     local list = new("ScrollingFrame", {
         Visible = false, BackgroundColor3 = C.white, BackgroundTransparency = 0.06, BorderSizePixel = 0, ZIndex = 6,
-        Size = UDim2.new(1, -20, 0, listH), Position = UDim2.new(0, 10, 0, ROW - 4),
+        Size = UDim2.new(1, -16, 0, listH), Position = UDim2.new(0, 8, 0, ROW - 4),
         CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
         ScrollBarThickness = 3, ScrollBarImageColor3 = C.glow, ScrollBarImageTransparency = 0.3,
     }, f)
-    corner(list, 13)
-    stroke(list, C.glow, 1.3, 0.5)
+    corner(list, 11)
+    stroke(list, C.glow, 1.2, 0.5)
     new("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-    new("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 4), PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4) }, list)
+    new("UIPadding", { PaddingTop = UDim.new(0, 3), PaddingBottom = UDim.new(0, 3), PaddingLeft = UDim.new(0, 3), PaddingRight = UDim.new(0, 3) }, list)
     local current = options[1]
     local api = { Get = function() return current end, frame = f }
     local function setOpen(v)
@@ -899,11 +904,11 @@ function UI.dropdown(page, title, desc, options, cb)
     end
     for _, opt in ipairs(options) do
         local o = new("TextButton", {
-            Text = "  " .. opt, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text,
+            Text = "  " .. opt, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = C.text,
             TextXAlignment = Enum.TextXAlignment.Left, BackgroundColor3 = C.white, BackgroundTransparency = 0.75,
-            BorderSizePixel = 0, AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 24), ZIndex = 7,
+            BorderSizePixel = 0, AutoButtonColor = false, Size = UDim2.new(1, 0, 0, 22), ZIndex = 7,
         }, list)
-        corner(o, 10)
+        corner(o, 8)
         o.MouseEnter:Connect(function() o.BackgroundColor3 = C.accent; o.BackgroundTransparency = 0.15; o.TextColor3 = C.white end)
         o.MouseLeave:Connect(function() o.BackgroundColor3 = C.white; o.BackgroundTransparency = 0.75; o.TextColor3 = C.text end)
         o.MouseButton1Click:Connect(function() api.Set(opt); setOpen(false) end)
@@ -916,51 +921,51 @@ end
 function UI.stat(page, label)
     local f = new("Frame", {
         BackgroundColor3 = C.white, BackgroundTransparency = 0.24, BorderSizePixel = 0,
-        Size = UDim2.new(1, 0, 0, 32),
+        Size = UDim2.new(1, 0, 0, 28),
     }, page)
-    corner(f, 14)
-    stroke(f, C.white, 1.2, 0.15)
+    corner(f, 12)
+    stroke(f, C.white, 1.1, 0.15)
     new("TextLabel", {
-        Text = label, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.dim,
+        Text = label, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.dim,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundTransparency = 1,
-        Size = UDim2.new(0.45, -16, 1, 0), Position = UDim2.fromOffset(14, 0),
+        Size = UDim2.new(0.45, -14, 1, 0), Position = UDim2.fromOffset(12, 0),
     }, f)
     local v = new("TextLabel", {
-        Text = "", Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.accent,
+        Text = "", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.accent,
         TextXAlignment = Enum.TextXAlignment.Right, BackgroundTransparency = 1, TextTruncate = Enum.TextTruncate.AtEnd,
-        Size = UDim2.new(0.55, -16, 1, 0), Position = UDim2.new(0.45, 0, 0, 0),
+        Size = UDim2.new(0.55, -14, 1, 0), Position = UDim2.new(0.45, 0, 0, 0),
     }, f)
     new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 2) }, page)
     return v
 end
 
 function UI.textbox(page, placeholder, cb)
-    local f = rowBase(page, 46)
+    local f = rowBase(page, 40)
     local box = new("TextBox", {
         PlaceholderText = placeholder or "", Text = "", ClearTextOnFocus = false,
-        Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text, PlaceholderColor3 = C.dim,
+        Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text, PlaceholderColor3 = C.dim,
         BackgroundColor3 = C.white, BackgroundTransparency = 0.12, BorderSizePixel = 0,
         TextXAlignment = Enum.TextXAlignment.Left,
-        Size = UDim2.new(1, -20, 0, 34), Position = UDim2.fromOffset(10, 6),
+        Size = UDim2.new(1, -16, 0, 30), Position = UDim2.fromOffset(8, 5),
     }, f)
-    corner(box, 17)
-    stroke(box, C.line, 1.2, 0.45)
-    new("UIPadding", { PaddingLeft = UDim.new(0, 12) }, box)
+    corner(box, 15)
+    stroke(box, C.line, 1.1, 0.45)
+    new("UIPadding", { PaddingLeft = UDim.new(0, 10) }, box)
     box.FocusLost:Connect(function(enter) if cb then cb(box.Text, enter) end end)
     return box
 end
 
 function UI.output(page)
     local f = new("Frame", {
-        Size = UDim2.new(1, 0, 0, 220), BackgroundColor3 = C.white, BackgroundTransparency = 0.2, BorderSizePixel = 0,
+        Size = UDim2.new(1, 0, 0, 170), BackgroundColor3 = C.white, BackgroundTransparency = 0.2, BorderSizePixel = 0,
     }, page)
-    corner(f, 18)
-    stroke(f, C.white, 1.4, 0.2)
+    corner(f, 15)
+    stroke(f, C.white, 1.2, 0.2)
     return new("TextLabel", {
-        Text = "", Font = Enum.Font.Code, TextSize = 11, TextColor3 = C.text,
+        Text = "", Font = Enum.Font.Code, TextSize = 10, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
         TextWrapped = true, BackgroundTransparency = 1,
-        Size = UDim2.new(1, -24, 1, -20), Position = UDim2.fromOffset(12, 10),
+        Size = UDim2.new(1, -20, 1, -16), Position = UDim2.fromOffset(10, 8),
     }, f)
 end
 
@@ -970,20 +975,20 @@ function UI.notify(text, duration)
     if not holder then
         holder = new("Frame", {
             Name = "Toasts", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1),
-            Position = UDim2.new(1, -12, 1, -12), Size = UDim2.fromOffset(260, 300),
+            Position = UDim2.new(1, -12, 1, -12), Size = UDim2.fromOffset(220, 260),
         }, UI.gui)
-        local l = new("UIListLayout", { Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Bottom }, holder)
+        local l = new("UIListLayout", { Padding = UDim.new(0, 5), VerticalAlignment = Enum.VerticalAlignment.Bottom }, holder)
         l.HorizontalAlignment = Enum.HorizontalAlignment.Right
         UI._toasts = holder
     end
     local t = new("TextLabel", {
-        Text = "  " .. text, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
+        Text = "  " .. text, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = C.text,
         TextXAlignment = Enum.TextXAlignment.Left, BackgroundColor3 = C.white, BackgroundTransparency = 0.1,
-        BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 36), TextWrapped = true,
+        BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 32), TextWrapped = true,
     }, holder)
-    corner(t, 16)
-    stroke(t, C.glow, 1.6, 0.45)
-    new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, t)
+    corner(t, 14)
+    stroke(t, C.glow, 1.4, 0.45)
+    new("UIPadding", { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8) }, t)
     local s = scaleOf(t)
     s.Scale = 0.8
     TweenService:Create(s, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
@@ -1130,7 +1135,7 @@ function M.setAutoSecondSea(on)
         end
         local lv = playerLevel()
         if lv < M.secondSea.level then
-            finish(("ไปทะเลที่สองอัตโนมัติ: requires level %d (you are %d)"):format(M.secondSea.level, lv))
+            finish(("Auto Second Sea: requires level %d (you are %d)"):format(M.secondSea.level, lv))
             return
         end
         M.go(M.secondSea.captain + Vector3.new(0, 4, 0))
@@ -1143,10 +1148,10 @@ function M.setAutoSecondSea(on)
         local c = commF()
         if c then
             local ok, res = pcall(function() return c:InvokeServer("TravelDressrosa") end)
-            if M._core then M._core.info("ไปทะเลที่สองอัตโนมัติ", "TravelDressrosa", "ok=" .. tostring(ok), tostring(res)) end
+            if M._core then M._core.info("Auto Second Sea", "TravelDressrosa", "ok=" .. tostring(ok), tostring(res)) end
             finish("Traveling to the Second Sea...")
         else
-            finish("ไปทะเลที่สองอัตโนมัติ: remote missing")
+            finish("Auto Second Sea: remote missing")
         end
     end)
 end
@@ -1163,16 +1168,16 @@ function M.setAutoThirdSea(on)
         end
         local lv = playerLevel()
         if lv < M.thirdSea.level then
-            finish(("ไปทะเลที่สามอัตโนมัติ: requires level %d (you are %d)"):format(M.thirdSea.level, lv))
+            finish(("Auto Third Sea: requires level %d (you are %d)"):format(M.thirdSea.level, lv))
             return
         end
         local c = commF()
         if c then
             local ok, res = pcall(function() return c:InvokeServer("TravelZou") end)
-            if M._core then M._core.info("ไปทะเลที่สามอัตโนมัติ", "TravelZou", "ok=" .. tostring(ok), tostring(res)) end
+            if M._core then M._core.info("Auto Third Sea", "TravelZou", "ok=" .. tostring(ok), tostring(res)) end
             finish("Traveling to the Third Sea...")
         else
-            finish("ไปทะเลที่สามอัตโนมัติ: remote missing")
+            finish("Auto Third Sea: remote missing")
         end
     end)
 end
@@ -1198,20 +1203,20 @@ function M.init(Core, UI)
 
     local page = UI.page("Teleport")
 
-    UI.button(page, "แจ้งตำแหน่งปัจจุบัน", "แสดงและบันทึกพิกัดของคุณ", function()
+    UI.button(page, "Notify current position", "Show and log your coordinates", function()
         local hrp = M.hrp()
-        if not hrp then UI.notify("ไม่พบตัวละคร"); return end
+        if not hrp then UI.notify("No character"); return end
         local p = hrp.Position
         UI.notify(("X %.1f   Y %.1f   Z %.1f"):format(p.X, p.Y, p.Z))
         Core.info("pos", ("%.1f, %.1f, %.1f"):format(p.X, p.Y, p.Z))
     end)
 
-    UI.button(page, "ตั้งจุดเกิดที่นี่", "ตั้งจุดเกิดใหม่ที่ตำแหน่งนี้", function()
+    UI.button(page, "Set Spawn Here", "Set your respawn point to this location", function()
         local c = commF()
-        if not c then UI.notify("ไม่พบระบบเกม"); return end
+        if not c then UI.notify("Remote missing"); return end
         local ok, res = pcall(function() return c:InvokeServer("SetSpawnPoint") end)
         local done = ok and res ~= 0 and res ~= nil
-        UI.notify(done and "ตั้งจุดเกิดแล้ว" or "ตั้งจุดเกิดไม่สำเร็จ (ไกลจากจุดเกิดเกินไปหรือไม่)")
+        UI.notify(done and "Spawn point set here" or "Set spawn failed (too far from a spawn?)")
         Core.info("SetSpawnPoint", "ok=" .. tostring(ok), tostring(res))
     end)
 
@@ -1223,18 +1228,18 @@ function M.init(Core, UI)
         for _, e in ipairs(list) do names[#names + 1] = e.name end
         local dd = UI.dropdown(page, label, hint, names, function(_) end)
         g[#g + 1] = dd.frame
-        local btn = UI.button(page, "ไปที่ " .. label, "วาร์ปไปที่นั่น", function()
+        local btn = UI.button(page, "Go to " .. label:lower(), "Fly there", function()
             for _, e in ipairs(list) do if e.name == dd.Get() then M.go(e.pos + Vector3.new(0, 5, 0)); break end end
         end)
         g[#g + 1] = btn.Parent
     end
 
-    goList("Sea1", "เกาะ", "Island", "บินไปยังเกาะ", M.islands)
-    goList("Sea1", "บอส", "Boss", "บินไปยังบอส", M.bosses)
-    goList("Sea2", "เกาะ", "Island 2", "บินไปยังเกาะ", M.islands2)
-    goList("Sea2", "บอส", "Boss 2", "บินไปยังบอส", M.bosses2)
-    goList("Sea3", "เกาะ", "Island 3", "บินไปยังเกาะ", M.islands3)
-    goList("Sea3", "บอส", "Boss 3", "บินไปยังบอส", M.bosses3)
+    goList("Sea1", "ISLANDS", "Island", "Fly to an island", M.islands)
+    goList("Sea1", "BOSSES", "Boss", "Fly to a boss", M.bosses)
+    goList("Sea2", "ISLANDS", "Island 2", "Fly to an island", M.islands2)
+    goList("Sea2", "BOSSES", "Boss 2", "Fly to a boss", M.bosses2)
+    goList("Sea3", "ISLANDS", "Island 3", "Fly to an island", M.islands3)
+    goList("Sea3", "BOSSES", "Boss 3", "Fly to a boss", M.bosses3)
 
     UI.onSea(function(sea)
         for s, g in pairs(groups) do
@@ -1242,31 +1247,31 @@ function M.init(Core, UI)
         end
     end)
 
-    UI.section(page, "จุดบันทึก")
-    local function addBtn(w) UI.button(page, "ไป: " .. w.name, "จุดบันทึกที่บันทึกไว้", function() M.go(w.pos) end) end
+    UI.section(page, "WAYPOINTS")
+    local function addBtn(w) UI.button(page, "Go: " .. w.name, "Saved waypoint", function() M.go(w.pos) end) end
     for _, w in ipairs(M.waypoints) do addBtn(w) end
-    local nameBox = UI.textbox(page, "ชื่อจุดบันทึกใหม่...")
-    UI.button(page, "บันทึกตำแหน่งปัจจุบัน", "บันทึกตำแหน่งเป็นจุดบันทึก", function()
+    local nameBox = UI.textbox(page, "New waypoint name...")
+    UI.button(page, "Save current position", "Store your position as a waypoint", function()
         local hrp = M.hrp()
-        if not hrp then UI.notify("ไม่พบตัวละคร"); return end
+        if not hrp then UI.notify("No character"); return end
         local name = (nameBox.Text ~= "" and nameBox.Text) or ("WP " .. (#M.waypoints + 1))
         local w = { name = name, pos = hrp.Position }
         M.waypoints[#M.waypoints + 1] = w
         addBtn(w); nameBox.Text = ""
-        UI.notify("บันทึกแล้ว: " .. name)
+        UI.notify("Saved: " .. name)
     end)
 
     local seaPage = UI.page("Sea")
     if seaPage then
-        UI.section(seaPage, "ทะเลที่สอง")
-        M._seaToggle = UI.toggle(seaPage, "ไปทะเลที่สองอัตโนมัติ",
+        UI.section(seaPage, "SECOND SEA")
+        M._seaToggle = UI.toggle(seaPage, "Auto Second Sea",
             "Fly to the Experienced Captain and sail to Sea 2 (requires Lv 700)", false,
             function(s) M.setAutoSecondSea(s) end)
-        UI.button(seaPage, "ไปหา Experienced Captain", "บินไปหา NPC เดินทางไป Sea 2", function()
+        UI.button(seaPage, "Go to Experienced Captain", "Fly to the Sea 2 ferry NPC", function()
             M.go(M.secondSea.captain + Vector3.new(0, 4, 0))
         end)
-        UI.section(seaPage, "ทะเลที่สาม")
-        M._sea3Toggle = UI.toggle(seaPage, "ไปทะเลที่สามอัตโนมัติ",
+        UI.section(seaPage, "THIRD SEA")
+        M._sea3Toggle = UI.toggle(seaPage, "Auto Third Sea",
             "Sail from Sea 2 to Sea 3 via Mr. Captain (requires Lv 1500)", false,
             function(s) M.setAutoThirdSea(s) end)
     end
@@ -1518,7 +1523,7 @@ function M.aimWeaponAllowed()
 end
 
 local function playerOptions()
-    local out = { "อัตโนมัติ" }
+    local out = { "Auto" }
     for _, p in ipairs(Players:GetPlayers()) do
         if p ~= LP then out[#out + 1] = p.Name end
     end
@@ -1794,75 +1799,75 @@ function M.init(Core, UI)
     end))
 
     local page = UI.page("PVP")
-    UI.toggle(page, "โจมตีผู้เล่นอัตโนมัติ", "โจมตีผู้เล่นที่อยู่ใกล้", false, function(s) M.setPlayerAuto(s) end)
-    UI.slider(page, "ระยะค้นหาผู้เล่น", "รัศมีตรวจจับผู้เล่น", 10, 200, M.config.playerRange, function(v) M.config.playerRange = v end)
-    UI.toggle(page, "โจมตีเร็ว", "ลดเวลาหน่วงระหว่างการโจมตี", M.config.fast, function(s) M.config.fast = s end)
-    UI.toggle(page, "โจมตีผู้เล่นระหว่างฟาร์ม", "โจมตีผู้เล่นใกล้ตัวขณะฟาร์ม", M.config.targetPlayers, function(s) M.config.targetPlayers = s end)
+    UI.toggle(page, "Auto attack players", "Attack nearby players automatically", false, function(s) M.setPlayerAuto(s) end)
+    UI.slider(page, "Player range", "Player detection radius", 10, 200, M.config.playerRange, function(v) M.config.playerRange = v end)
+    UI.toggle(page, "Fast attack", "Minimum delay between hits", M.config.fast, function(s) M.config.fast = s end)
+    UI.toggle(page, "Attack players while farming", "Hit nearby players during auto-farm too", M.config.targetPlayers, function(s) M.config.targetPlayers = s end)
 
-    UI.section(page, "ออร่าโจมตี")
-    UI.toggle(page, "ออร่าโจมตี", "โจมตีทุกเป้าหมายในระยะ (ม็อบและผู้เล่น)", false, function(s) M.setAura(s) end)
-    UI.slider(page, "ระยะออร่า", "รัศมีโจมตี", 10, 200, M.config.auraRange, function(v) M.config.auraRange = v end)
-    UI.toggle(page, "ตรวจแนวสายตา", "โจมตีเฉพาะเป้าหมายที่มองเห็น", M.config.losCheck, function(s) M.config.losCheck = s end)
+    UI.section(page, "KILL AURA")
+    UI.toggle(page, "Kill aura", "Hit everything in range (mobs + players)", false, function(s) M.setAura(s) end)
+    UI.slider(page, "Aura range", "Radius", 10, 200, M.config.auraRange, function(v) M.config.auraRange = v end)
+    UI.toggle(page, "Line of sight", "Only hit visible targets", M.config.losCheck, function(s) M.config.losCheck = s end)
 
-    UI.section(page, "ระบบเล็งเป้าอัตโนมัติ")
-    UI.toggle(page, "เล็งเป้าอัตโนมัติ", "เปิดแล้วล็อกเป้าเองทันที ไม่ต้องหันกล้องไปก่อน", false, function(s)
+    UI.section(page, "AIMBOT")
+    UI.toggle(page, "Aimbot", "Lock on automatically without moving the camera first", false, function(s)
         M.config.aim = s
         if not s then M._aimLockedTarget = nil end
     end)
-    UI.dropdown(page, "เลือกผู้เล่น", "เลือกผู้เล่นที่ต้องการล็อก หรือใช้อัตโนมัติ", playerOptions(), function(s)
-        if s == "อัตโนมัติ" then
+    UI.dropdown(page, "Select player", "Pick a player to lock onto, or use Auto", playerOptions(), function(s)
+        if s == "Auto" then
             M.config.aimMode, M.config.selectedPlayer = "Auto", ""
         else
             M.config.aimMode, M.config.selectedPlayer = "Selected", s
             M._aimLockedTarget = nil
         end
     end)
-    UI.toggle(page, "ล็อกเป้าหมายค้าง", "ไม่เปลี่ยนเป้าหมายจนกว่าเป้าหมายจะตายหรือออกนอกระยะ", M.config.stickyAim, function(s)
+    UI.toggle(page, "Sticky aim", "Keep the same target until it dies or leaves range", M.config.stickyAim, function(s)
         M.config.stickyAim = s
         if not s then M._aimLockedTarget = nil end
     end)
-    UI.dropdown(page, "เป้าหมายที่เล็ง", "เลือกสิ่งที่กล้องจะติดตาม", { "ผู้เล่น", "ม็อบ", "ใกล้สุด" }, function(s)
-        M.config.aimTarget = ({ ["ผู้เล่น"] = "Players", ["ม็อบ"] = "Mobs", ["ใกล้สุด"] = "Nearest" })[s] or "Players"
+    UI.dropdown(page, "Aimbot target", "Choose what the camera follows", { "Players", "Mobs", "Nearest" }, function(s)
+        M.config.aimTarget = s
     end)
-    UI.slider(page, "ระยะเล็ง", "ระยะไกลสุดของเป้าหมาย", 25, 500, M.config.aimRange, function(v) M.config.aimRange = v end)
-    UI.slider(page, "ความนุ่มนวล", "ค่ายิ่งต่ำ กล้องยิ่งหมุนช้า", 3, 100, math.floor(M.config.aimSmooth * 100), function(v) M.config.aimSmooth = v / 100 end)
-    UI.section(page, "ประเภทอาวุธที่ให้ Aimbot ล็อก")
-    UI.toggle(page, "ล็อกตอนใช้หมัด", "ให้ Aimbot ทำงานเมื่อใช้หมัด", M.config.aimWeapons.Melee, function(s) M.config.aimWeapons.Melee = s end)
-    UI.toggle(page, "ล็อกตอนใช้ปืน", "ให้ Aimbot ทำงานเมื่อใช้ปืน", M.config.aimWeapons.Gun, function(s) M.config.aimWeapons.Gun = s end)
-    UI.toggle(page, "ล็อกตอนใช้ดาบ", "ให้ Aimbot ทำงานเมื่อใช้ดาบ", M.config.aimWeapons.Sword, function(s) M.config.aimWeapons.Sword = s end)
-    UI.toggle(page, "ล็อกตอนใช้ผลไม้", "ให้ Aimbot ทำงานเมื่อใช้ผลไม้", M.config.aimWeapons.Fruit, function(s) M.config.aimWeapons.Fruit = s end)
+    UI.slider(page, "Aimbot range", "Maximum target distance", 25, 500, M.config.aimRange, function(v) M.config.aimRange = v end)
+    UI.slider(page, "Smoothness", "Lower = smoother camera", 3, 100, math.floor(M.config.aimSmooth * 100), function(v) M.config.aimSmooth = v / 100 end)
+    UI.section(page, "Aimbot weapon types")
+    UI.toggle(page, "Lock with Melee", "Let Aimbot work while using Melee", M.config.aimWeapons.Melee, function(s) M.config.aimWeapons.Melee = s end)
+    UI.toggle(page, "Lock with Gun", "Let Aimbot work while using a Gun", M.config.aimWeapons.Gun, function(s) M.config.aimWeapons.Gun = s end)
+    UI.toggle(page, "Lock with Sword", "Let Aimbot work while using a Sword", M.config.aimWeapons.Sword, function(s) M.config.aimWeapons.Sword = s end)
+    UI.toggle(page, "Lock with Fruit", "Let Aimbot work while using a Fruit", M.config.aimWeapons.Fruit, function(s) M.config.aimWeapons.Fruit = s end)
 
-    UI.section(page, "ใช้สกิลอัตโนมัติ")
-    UI.toggle(page, "ใช้สกิลอัตโนมัติ", "กดปุ่มสกิลให้อัตโนมัติ", false, function(s) M.setAutoClick(s) end)
+    UI.section(page, "AUTO SKILLS")
+    UI.toggle(page, "Auto skills", "Auto-press the skill keys", false, function(s) M.setAutoClick(s) end)
     for _, k in ipairs({ "Z", "X", "C", "V", "F" }) do
-        UI.toggle(page, "ใช้ปุ่ม " .. k, "รวมปุ่ม " .. k .. " ในการกดวน", M.config.keys[k], function(s) M.config.keys[k] = s end)
+        UI.toggle(page, "Key " .. k, "Include " .. k .. " in the rotation", M.config.keys[k], function(s) M.config.keys[k] = s end)
     end
-    UI.slider(page, "ช่วงห่างการใช้สกิล (มิลลิวินาที)", "เวลาหน่วงระหว่างการกดแต่ละชุด", 100, 1000, math.floor(M.config.clickInterval * 1000), function(v) M.config.clickInterval = v / 1000 end)
+    UI.slider(page, "Skill interval (ms)", "Delay between key series", 100, 1000, math.floor(M.config.clickInterval * 1000), function(v) M.config.clickInterval = v / 1000 end)
 
-    UI.section(page, "ผู้เล่น")
-    UI.toggle(page, "ติดตามผู้เล่นใกล้สุด", "วาร์ปไปด้านหลังผู้เล่นที่ใกล้ที่สุด", false, function(s) M.setFollow(s) end)
-    UI.toggle(page, "1v1 (โจมตีเป้าหมาย)", "โจมตีผู้เล่นที่กำลังติดตาม", false, function(s) M.config.attack1v1 = s end)
-    UI.toggle(page, "ดูผู้เล่นใกล้สุด", "เปลี่ยนกล้องไปยังผู้เล่นที่ใกล้ที่สุด", false, function(s) M.config.spectate = s end)
-    UI.button(page, "ดูรหัสการโจมตี", "hitId จากการโจมตีจริงครั้งล่าสุด", function()
-        UI.notify(M.lastHitId and ("รหัสการโจมตี: " .. tostring(M.lastHitId)) or "ยังไม่มีรหัส ลองโจมตีจริงก่อน")
+    UI.section(page, "PLAYERS")
+    UI.toggle(page, "Follow nearest", "Teleport onto the nearest player", false, function(s) M.setFollow(s) end)
+    UI.toggle(page, "1v1 (attack target)", "Attack the followed player", false, function(s) M.config.attack1v1 = s end)
+    UI.toggle(page, "Spectate nearest", "Camera on the nearest player", false, function(s) M.config.spectate = s end)
+    UI.button(page, "Show captured hit id", "hitId from your last real M1", function()
+        UI.notify(M.lastHitId and ("hitId: " .. tostring(M.lastHitId)) or "No hitId yet — do one real M1")
     end)
 
-    UI.section(page, "ล่าค่าหัวอัตโนมัติ V4")
-    UI.toggle(page, "ล่าค่าหัวอัตโนมัติ", "ตามล่าผู้เล่น วาร์ปไปโจมตี และมีระบบป้องกัน", false, function(s) M.setBounty(s) end)
-    UI.dropdown(page, "ทีมเป้าหมาย", "เลือกทีมที่จะล่า", { "ทั้งสองทีม", "โจรสลัด", "ทหารเรือ" }, function(s)
-        M.bounty.team = ({ ["ทั้งสองทีม"] = "Both", ["โจรสลัด"] = "Pirates", ["ทหารเรือ"] = "Marines" })[s] or "Both"
+    UI.section(page, "AUTO BOUNTY V4")
+    UI.toggle(page, "Auto Bounty", "Hunt players (fly to target, attack, guards)", false, function(s) M.setBounty(s) end)
+    UI.dropdown(page, "Target team", "Which team to hunt", { "Both", "Pirates", "Marines" }, function(s)
+        M.bounty.team = s
     end)
-    UI.dropdown(page, "วิธีเลือกเป้าหมาย", "วิธีจัดลำดับเป้าหมาย", { "ใกล้สุด", "พลังชีวิตต่ำสุด" }, function(s)
-        M.bounty.method = ({ ["ใกล้สุด"] = "Nearest", ["พลังชีวิตต่ำสุด"] = "Lowest HP" })[s] or "Nearest"
+    UI.dropdown(page, "Farm method", "How to pick the target", { "Nearest", "Lowest HP" }, function(s)
+        M.bounty.method = s
     end)
-    UI.toggle(page, "ไม่โจมตีเพื่อน", "ข้ามเพื่อน Roblox ของคุณ", M.bounty.noFriends, function(s) M.bounty.noFriends = s end)
-    UI.toggle(page, "ไม่โจมตีคนถือถ้วย", "ข้ามผู้เล่นที่ถือ Cup ซึ่งอยู่ในสถานะพักรบ", M.bounty.noCup, function(s) M.bounty.noCup = s end)
-    UI.toggle(page, "ต้านสถานะมึน", "แก้ PlatformStand และ attribute มึน", false, function(s) M.setNoStun(s) end)
-    UI.toggle(page, "หลบ Ken", "พยายามโจมตีจากด้านหลังหรือด้านบน", M.bounty.invisKen, function(s) M.bounty.invisKen = s end)
-    UI.toggle(page, "แชตหลังสังหาร", "ส่งข้อความเมื่อเป้าหมายตาย", M.bounty.chatKill, function(s) M.bounty.chatKill = s end)
-    UI.textbox(page, "ข้อความหลังสังหาร (ค่าเริ่มต้น: gg)", function(t) M.bounty.chatMsg = (t ~= "" and t) or "gg" end)
-    UI.slider(page, "จุดถอยเมื่อ HP ต่ำ (%)", "ถอยเมื่อพลังชีวิตต่ำกว่าค่านี้", 0, 100, M.bounty.safePct, function(v) M.bounty.safePct = v end)
-    UI.slider(page, "เวลาสูงสุดต่อเป้าหมาย (วินาที)", "เปลี่ยนเป้าหมายเมื่อครบเวลานี้", 5, 60, M.bounty.maxTime, function(v) M.bounty.maxTime = v end)
+    UI.toggle(page, "Don't attack friends", "Skip your Roblox friends", M.bounty.noFriends, function(s) M.bounty.noFriends = s end)
+    UI.toggle(page, "Don't attack Cup holders", "Skip players holding a Cup (truce)", M.bounty.noCup, function(s) M.bounty.noCup = s end)
+    UI.toggle(page, "No stun", "Counter stun (PlatformStand / stun attributes)", false, function(s) M.setNoStun(s) end)
+    UI.toggle(page, "Invisible from Ken", "Best-effort: strike from behind/above", M.bounty.invisKen, function(s) M.bounty.invisKen = s end)
+    UI.toggle(page, "Chat after kill", "Send a message when a target dies", M.bounty.chatKill, function(s) M.bounty.chatKill = s end)
+    UI.textbox(page, "Kill message (default: gg)", function(t) M.bounty.chatMsg = (t ~= "" and t) or "gg" end)
+    UI.slider(page, "Safe zone HP %", "Retreat below this health", 0, 100, M.bounty.safePct, function(v) M.bounty.safePct = v end)
+    UI.slider(page, "Max time on target (s)", "Switch after this many seconds", 5, 60, M.bounty.maxTime, function(v) M.bounty.maxTime = v end)
 
     Core.register("combat", M)
     return M
@@ -1895,97 +1900,97 @@ M._decollided = setmetatable({}, { __mode = "k" })
 M.stats = { "Melee", "Defense", "Sword", "Gun", "Blox Fruit" }
 
 M.sea1 = {
-    { id = "Banditเควสต์1",  tier = 1, level = 1,   mob = "Bandit",              label = "Bandit (Lv 1)" },
-    { id = "Jungleเควสต์",   tier = 1, level = 10,  mob = "Monkey",              label = "Monkey (Lv 10)" },
-    { id = "Jungleเควสต์",   tier = 2, level = 15,  mob = "Gorilla",             label = "Gorilla (Lv 15)" },
-    { id = "Buggyเควสต์1",   tier = 1, level = 30,  mob = "Pirate",              label = "Pirate (Lv 30)" },
-    { id = "Buggyเควสต์1",   tier = 2, level = 40,  mob = "Brute",               label = "Brute (Lv 40)" },
-    { id = "Desertเควสต์",   tier = 1, level = 60,  mob = "Desert Bandit",       label = "Desert Bandit (Lv 60)" },
-    { id = "Desertเควสต์",   tier = 2, level = 75,  mob = "Desert Officer",      label = "Desert Officer (Lv 75)" },
-    { id = "Snowเควสต์",     tier = 1, level = 90,  mob = "Snow Bandit",         label = "Snow Bandit (Lv 90)" },
-    { id = "Snowเควสต์",     tier = 2, level = 100, mob = "Snowman",             label = "Snowman (Lv 100)" },
-    { id = "Marineเควสต์2",  tier = 1, level = 120, mob = "Chief Petty Officer", label = "Chief Petty Officer (Lv 120)" },
-    { id = "Marineเควสต์2",  tier = 2, level = 130, mob = "Vice Admiral",        label = "Vice Admiral (Lv 130)" },
-    { id = "Skyเควสต์",      tier = 1, level = 150, mob = "Sky Bandit",          label = "Sky Bandit (Lv 150)" },
-    { id = "Skyเควสต์",      tier = 2, level = 175, mob = "Dark Master",         label = "Dark Master (Lv 175)" },
-    { id = "Prisonerเควสต์", tier = 1, level = 190, mob = "Prisoner",            label = "Prisoner (Lv 190)" },
-    { id = "Prisonerเควสต์", tier = 2, level = 210, mob = "Dangerous Prisoner",  label = "Dangerous Prisoner (Lv 210)" },
-    { id = "Colosseumเควสต์",tier = 1, level = 250, mob = "Toga Warrior",        label = "Toga Warrior (Lv 250)" },
-    { id = "Colosseumเควสต์",tier = 2, level = 275, mob = "Gladiator",           label = "Gladiator (Lv 275)" },
-    { id = "Magmaเควสต์",    tier = 1, level = 300, mob = "Military Soldier",    label = "Military Soldier (Lv 300)" },
-    { id = "Magmaเควสต์",    tier = 2, level = 325, mob = "Military Spy",        label = "Military Spy (Lv 325)" },
-    { id = "Fishmanเควสต์",  tier = 1, level = 375, mob = "Fishman Warrior",     label = "Fishman Warrior (Lv 375)" },
-    { id = "Fishmanเควสต์",  tier = 2, level = 400, mob = "Fishman Commando",    label = "Fishman Commando (Lv 400)" },
-    { id = "SkyExp1เควสต์",  tier = 1, level = 450, mob = "God's Guard",         label = "God's Guard (Lv 450)" },
-    { id = "SkyExp1เควสต์",  tier = 2, level = 475, mob = "Shanda",             label = "Shanda (Lv 475)" },
-    { id = "SkyExp2เควสต์",  tier = 1, level = 525, mob = "Royal Squad",        label = "Royal Squad (Lv 525)" },
-    { id = "SkyExp2เควสต์",  tier = 2, level = 550, mob = "Royal Soldier",      label = "Royal Soldier (Lv 550)" },
-    { id = "Fountainเควสต์", tier = 1, level = 625, mob = "Galley Pirate",      label = "Galley Pirate (Lv 625)" },
-    { id = "Fountainเควสต์", tier = 2, level = 650, mob = "Galley Captain",     label = "Galley Captain (Lv 650)" },
+    { id = "BanditQuest1",  tier = 1, level = 1,   mob = "Bandit",              label = "Bandit (Lv 1)" },
+    { id = "JungleQuest",   tier = 1, level = 10,  mob = "Monkey",              label = "Monkey (Lv 10)" },
+    { id = "JungleQuest",   tier = 2, level = 15,  mob = "Gorilla",             label = "Gorilla (Lv 15)" },
+    { id = "BuggyQuest1",   tier = 1, level = 30,  mob = "Pirate",              label = "Pirate (Lv 30)" },
+    { id = "BuggyQuest1",   tier = 2, level = 40,  mob = "Brute",               label = "Brute (Lv 40)" },
+    { id = "DesertQuest",   tier = 1, level = 60,  mob = "Desert Bandit",       label = "Desert Bandit (Lv 60)" },
+    { id = "DesertQuest",   tier = 2, level = 75,  mob = "Desert Officer",      label = "Desert Officer (Lv 75)" },
+    { id = "SnowQuest",     tier = 1, level = 90,  mob = "Snow Bandit",         label = "Snow Bandit (Lv 90)" },
+    { id = "SnowQuest",     tier = 2, level = 100, mob = "Snowman",             label = "Snowman (Lv 100)" },
+    { id = "MarineQuest2",  tier = 1, level = 120, mob = "Chief Petty Officer", label = "Chief Petty Officer (Lv 120)" },
+    { id = "MarineQuest2",  tier = 2, level = 130, mob = "Vice Admiral",        label = "Vice Admiral (Lv 130)" },
+    { id = "SkyQuest",      tier = 1, level = 150, mob = "Sky Bandit",          label = "Sky Bandit (Lv 150)" },
+    { id = "SkyQuest",      tier = 2, level = 175, mob = "Dark Master",         label = "Dark Master (Lv 175)" },
+    { id = "PrisonerQuest", tier = 1, level = 190, mob = "Prisoner",            label = "Prisoner (Lv 190)" },
+    { id = "PrisonerQuest", tier = 2, level = 210, mob = "Dangerous Prisoner",  label = "Dangerous Prisoner (Lv 210)" },
+    { id = "ColosseumQuest",tier = 1, level = 250, mob = "Toga Warrior",        label = "Toga Warrior (Lv 250)" },
+    { id = "ColosseumQuest",tier = 2, level = 275, mob = "Gladiator",           label = "Gladiator (Lv 275)" },
+    { id = "MagmaQuest",    tier = 1, level = 300, mob = "Military Soldier",    label = "Military Soldier (Lv 300)" },
+    { id = "MagmaQuest",    tier = 2, level = 325, mob = "Military Spy",        label = "Military Spy (Lv 325)" },
+    { id = "FishmanQuest",  tier = 1, level = 375, mob = "Fishman Warrior",     label = "Fishman Warrior (Lv 375)" },
+    { id = "FishmanQuest",  tier = 2, level = 400, mob = "Fishman Commando",    label = "Fishman Commando (Lv 400)" },
+    { id = "SkyExp1Quest",  tier = 1, level = 450, mob = "God's Guard",         label = "God's Guard (Lv 450)" },
+    { id = "SkyExp1Quest",  tier = 2, level = 475, mob = "Shanda",             label = "Shanda (Lv 475)" },
+    { id = "SkyExp2Quest",  tier = 1, level = 525, mob = "Royal Squad",        label = "Royal Squad (Lv 525)" },
+    { id = "SkyExp2Quest",  tier = 2, level = 550, mob = "Royal Soldier",      label = "Royal Soldier (Lv 550)" },
+    { id = "FountainQuest", tier = 1, level = 625, mob = "Galley Pirate",      label = "Galley Pirate (Lv 625)" },
+    { id = "FountainQuest", tier = 2, level = 650, mob = "Galley Captain",     label = "Galley Captain (Lv 650)" },
 }
 M.sea2 = {
-    { id = "Area1เควสต์",       tier = 1, level = 700,  mob = "Raider",             label = "Raider (Lv 700)" },
-    { id = "Area1เควสต์",       tier = 2, level = 725,  mob = "Mercenary",          label = "Mercenary (Lv 725)" },
-    { id = "Area2เควสต์",       tier = 1, level = 775,  mob = "Swan Pirate",        label = "Swan Pirate (Lv 775)" },
-    { id = "Area2เควสต์",       tier = 2, level = 800,  mob = "Factory Staff",      label = "Factory Staff (Lv 800)" },
-    { id = "Marineเควสต์3",     tier = 1, level = 875,  mob = "Marine Lieutenant",  label = "Marine Lieutenant (Lv 875)" },
-    { id = "Marineเควสต์3",     tier = 2, level = 900,  mob = "Marine Captain",     label = "Marine Captain (Lv 900)" },
-    { id = "Zombieเควสต์",      tier = 1, level = 950,  mob = "Zombie",             label = "Zombie (Lv 950)" },
-    { id = "Zombieเควสต์",      tier = 2, level = 975,  mob = "Vampire",            label = "Vampire (Lv 975)" },
-    { id = "SnowMountainเควสต์",tier = 1, level = 1000, mob = "Snow Trooper",       label = "Snow Trooper (Lv 1000)" },
-    { id = "SnowMountainเควสต์",tier = 2, level = 1050, mob = "Winter Warrior",     label = "Winter Warrior (Lv 1050)" },
-    { id = "IceSideเควสต์",     tier = 1, level = 1100, mob = "Lab Subordinate",    label = "Lab Subordinate (Lv 1100)" },
-    { id = "IceSideเควสต์",     tier = 2, level = 1125, mob = "Horned Warrior",     label = "Horned Warrior (Lv 1125)" },
-    { id = "FireSideเควสต์",    tier = 1, level = 1175, mob = "Magma Ninja",        label = "Magma Ninja (Lv 1175)" },
-    { id = "FireSideเควสต์",    tier = 2, level = 1200, mob = "Lava Pirate",        label = "Lava Pirate (Lv 1200)" },
-    { id = "Shipเควสต์1",       tier = 1, level = 1250, mob = "Ship Deckhand",      label = "Ship Deckhand (Lv 1250)" },
-    { id = "Shipเควสต์1",       tier = 2, level = 1275, mob = "Ship Engineer",      label = "Ship Engineer (Lv 1275)" },
-    { id = "Shipเควสต์2",       tier = 1, level = 1300, mob = "Ship Steward",       label = "Ship Steward (Lv 1300)" },
-    { id = "Shipเควสต์2",       tier = 2, level = 1325, mob = "Ship Officer",       label = "Ship Officer (Lv 1325)" },
-    { id = "Frostเควสต์",       tier = 1, level = 1350, mob = "Arctic Warrior",     label = "Arctic Warrior (Lv 1350)" },
-    { id = "Frostเควสต์",       tier = 2, level = 1375, mob = "Snow Lurker",        label = "Snow Lurker (Lv 1375)" },
-    { id = "Forgottenเควสต์",   tier = 1, level = 1425, mob = "Sea Soldier",        label = "Sea Soldier (Lv 1425)" },
-    { id = "Forgottenเควสต์",   tier = 2, level = 1450, mob = "Water Fighter",      label = "Water Fighter (Lv 1450)" },
-    { id = "Bartiloเควสต์",     tier = 1, level = 775,  mob = "Swan Pirate",        kills = 50, label = "Bartilo เควสต์ (50 Swan Pirates)" },
+    { id = "Area1Quest",       tier = 1, level = 700,  mob = "Raider",             label = "Raider (Lv 700)" },
+    { id = "Area1Quest",       tier = 2, level = 725,  mob = "Mercenary",          label = "Mercenary (Lv 725)" },
+    { id = "Area2Quest",       tier = 1, level = 775,  mob = "Swan Pirate",        label = "Swan Pirate (Lv 775)" },
+    { id = "Area2Quest",       tier = 2, level = 800,  mob = "Factory Staff",      label = "Factory Staff (Lv 800)" },
+    { id = "MarineQuest3",     tier = 1, level = 875,  mob = "Marine Lieutenant",  label = "Marine Lieutenant (Lv 875)" },
+    { id = "MarineQuest3",     tier = 2, level = 900,  mob = "Marine Captain",     label = "Marine Captain (Lv 900)" },
+    { id = "ZombieQuest",      tier = 1, level = 950,  mob = "Zombie",             label = "Zombie (Lv 950)" },
+    { id = "ZombieQuest",      tier = 2, level = 975,  mob = "Vampire",            label = "Vampire (Lv 975)" },
+    { id = "SnowMountainQuest",tier = 1, level = 1000, mob = "Snow Trooper",       label = "Snow Trooper (Lv 1000)" },
+    { id = "SnowMountainQuest",tier = 2, level = 1050, mob = "Winter Warrior",     label = "Winter Warrior (Lv 1050)" },
+    { id = "IceSideQuest",     tier = 1, level = 1100, mob = "Lab Subordinate",    label = "Lab Subordinate (Lv 1100)" },
+    { id = "IceSideQuest",     tier = 2, level = 1125, mob = "Horned Warrior",     label = "Horned Warrior (Lv 1125)" },
+    { id = "FireSideQuest",    tier = 1, level = 1175, mob = "Magma Ninja",        label = "Magma Ninja (Lv 1175)" },
+    { id = "FireSideQuest",    tier = 2, level = 1200, mob = "Lava Pirate",        label = "Lava Pirate (Lv 1200)" },
+    { id = "ShipQuest1",       tier = 1, level = 1250, mob = "Ship Deckhand",      label = "Ship Deckhand (Lv 1250)" },
+    { id = "ShipQuest1",       tier = 2, level = 1275, mob = "Ship Engineer",      label = "Ship Engineer (Lv 1275)" },
+    { id = "ShipQuest2",       tier = 1, level = 1300, mob = "Ship Steward",       label = "Ship Steward (Lv 1300)" },
+    { id = "ShipQuest2",       tier = 2, level = 1325, mob = "Ship Officer",       label = "Ship Officer (Lv 1325)" },
+    { id = "FrostQuest",       tier = 1, level = 1350, mob = "Arctic Warrior",     label = "Arctic Warrior (Lv 1350)" },
+    { id = "FrostQuest",       tier = 2, level = 1375, mob = "Snow Lurker",        label = "Snow Lurker (Lv 1375)" },
+    { id = "ForgottenQuest",   tier = 1, level = 1425, mob = "Sea Soldier",        label = "Sea Soldier (Lv 1425)" },
+    { id = "ForgottenQuest",   tier = 2, level = 1450, mob = "Water Fighter",      label = "Water Fighter (Lv 1450)" },
+    { id = "BartiloQuest",     tier = 1, level = 775,  mob = "Swan Pirate",        kills = 50, label = "Bartilo Quest (50 Swan Pirates)" },
 }
 M.sea3 = {
-    { id = "PiratePortเควสต์",    tier = 1, level = 1500, mob = "Pirate Millionaire",    label = "Pirate Millionaire (Lv 1500)" },
-    { id = "PiratePortเควสต์",    tier = 2, level = 1525, mob = "Pistol Billionaire",    label = "Pistol Billionaire (Lv 1525)" },
-    { id = "DragonCrewเควสต์",    tier = 1, level = 1575, mob = "Dragon Crew Warrior",   label = "Dragon Crew Warrior (Lv 1575)" },
-    { id = "VenomCrewเควสต์",     tier = 4, level = 1700, mob = "Marine Commodore",      label = "Marine Commodore (Lv 1700)" },
-    { id = "VenomCrewเควสต์",     tier = 5, level = 1725, mob = "Marine Rear Admiral",   label = "Marine Rear Admiral (Lv 1725)" },
-    { id = "VenomCrewเควสต์",     tier = 7, level = 1775, mob = "Fishman Raider",        label = "Fishman Raider (Lv 1775)" },
-    { id = "VenomCrewเควสต์",     tier = 8, level = 1800, mob = "Fishman Captain",       label = "Fishman Captain (Lv 1800)" },
-    { id = "VenomCrewเควสต์",     tier = 9, level = 1825, mob = "Forest Pirate",         label = "Forest Pirate (Lv 1825)" },
-    { id = "VenomCrewเควสต์",     tier = 10, level = 1850, mob = "Mythological Pirate",  label = "Mythological Pirate (Lv 1850)" },
-    { id = "VenomCrewเควสต์",     tier = 12, level = 1900, mob = "Jungle Pirate",        label = "Jungle Pirate (Lv 1900)" },
-    { id = "VenomCrewเควสต์",     tier = 13, level = 1925, mob = "Musketeer Pirate",     label = "Musketeer Pirate (Lv 1925)" },
-    { id = "Hauntedเควสต์1",      tier = 1, level = 1975, mob = "Reborn Skeleton",       label = "Reborn Skeleton (Lv 1975)" },
-    { id = "Hauntedเควสต์1",      tier = 2, level = 2000, mob = "Living Zombie",         label = "Living Zombie (Lv 2000)" },
-    { id = "Hauntedเควสต์2",      tier = 2, level = 2050, mob = "Posessed Mummy",        label = "Posessed Mummy (Lv 2050)" },
-    { id = "NutsIslandเควสต์",    tier = 1, level = 2075, mob = "Peanut Scout",          label = "Peanut Scout (Lv 2075)" },
-    { id = "NutsIslandเควสต์",    tier = 2, level = 2100, mob = "Peanut President",      label = "Peanut President (Lv 2100)" },
-    { id = "IceCreamIslandเควสต์",tier = 1, level = 2125, mob = "Ice Cream Chef",        label = "Ice Cream Chef (Lv 2125)" },
-    { id = "IceCreamIslandเควสต์",tier = 2, level = 2150, mob = "Ice Cream Commander",   label = "Ice Cream Commander (Lv 2150)" },
-    { id = "Cakeเควสต์2",         tier = 1, level = 2250, mob = "Baking Staff",          label = "Baking Staff (Lv 2250)" },
-    { id = "Cakeเควสต์2",         tier = 2, level = 2275, mob = "Head Baker",            label = "Head Baker (Lv 2275)" },
-    { id = "Chocเควสต์1",         tier = 1, level = 2300, mob = "Cocoa Warrior",         label = "Cocoa Warrior (Lv 2300)" },
-    { id = "Chocเควสต์1",         tier = 2, level = 2325, mob = "Chocolate Bar Battler", label = "Chocolate Bar Battler (Lv 2325)" },
-    { id = "Chocเควสต์2",         tier = 1, level = 2350, mob = "Sweet Thief",           label = "Sweet Thief (Lv 2350)" },
-    { id = "Chocเควสต์2",         tier = 2, level = 2375, mob = "Candy Rebel",           label = "Candy Rebel (Lv 2375)" },
-    { id = "Candyเควสต์1",        tier = 1, level = 2400, mob = "Candy Pirate",          label = "Candy Pirate (Lv 2400)" },
-    { id = "Candyเควสต์1",        tier = 2, level = 2425, mob = "Snow Demon",            label = "Snow Demon (Lv 2425)" },
-    { id = "Tikiเควสต์1",         tier = 1, level = 2450, mob = "Isle Outlaw",           label = "Isle Outlaw (Lv 2450)" },
-    { id = "Tikiเควสต์1",         tier = 2, level = 2475, mob = "Island Boy",            label = "Island Boy (Lv 2475)" },
-    { id = "Tikiเควสต์2",         tier = 1, level = 2500, mob = "Sun-kissed Warrior",    label = "Sun-kissed Warrior (Lv 2500)" },
-    { id = "Tikiเควสต์2",         tier = 2, level = 2525, mob = "Isle Champion",         label = "Isle Champion (Lv 2525)" },
-    { id = "Tikiเควสต์3",         tier = 1, level = 2550, mob = "Serpent Hunter",        label = "Serpent Hunter (Lv 2550)" },
-    { id = "Tikiเควสต์3",         tier = 2, level = 2575, mob = "Skull Slayer",          label = "Skull Slayer (Lv 2575)" },
-    { id = "Submergedเควสต์1",    tier = 1, level = 2600, mob = "Reef Bandit",           label = "Reef Bandit (Lv 2600)" },
-    { id = "Submergedเควสต์1",    tier = 2, level = 2625, mob = "Coral Pirate",          label = "Coral Pirate (Lv 2625)" },
-    { id = "Submergedเควสต์2",    tier = 1, level = 2650, mob = "Sea Chanter",           label = "Sea Chanter (Lv 2650)" },
-    { id = "Submergedเควสต์2",    tier = 2, level = 2675, mob = "Ocean Prophet",         label = "Ocean Prophet (Lv 2675)" },
-    { id = "Submergedเควสต์3",    tier = 2, level = 2700, mob = "Grand Devotee",         label = "Grand Devotee (Lv 2700)" },
+    { id = "PiratePortQuest",    tier = 1, level = 1500, mob = "Pirate Millionaire",    label = "Pirate Millionaire (Lv 1500)" },
+    { id = "PiratePortQuest",    tier = 2, level = 1525, mob = "Pistol Billionaire",    label = "Pistol Billionaire (Lv 1525)" },
+    { id = "DragonCrewQuest",    tier = 1, level = 1575, mob = "Dragon Crew Warrior",   label = "Dragon Crew Warrior (Lv 1575)" },
+    { id = "VenomCrewQuest",     tier = 4, level = 1700, mob = "Marine Commodore",      label = "Marine Commodore (Lv 1700)" },
+    { id = "VenomCrewQuest",     tier = 5, level = 1725, mob = "Marine Rear Admiral",   label = "Marine Rear Admiral (Lv 1725)" },
+    { id = "VenomCrewQuest",     tier = 7, level = 1775, mob = "Fishman Raider",        label = "Fishman Raider (Lv 1775)" },
+    { id = "VenomCrewQuest",     tier = 8, level = 1800, mob = "Fishman Captain",       label = "Fishman Captain (Lv 1800)" },
+    { id = "VenomCrewQuest",     tier = 9, level = 1825, mob = "Forest Pirate",         label = "Forest Pirate (Lv 1825)" },
+    { id = "VenomCrewQuest",     tier = 10, level = 1850, mob = "Mythological Pirate",  label = "Mythological Pirate (Lv 1850)" },
+    { id = "VenomCrewQuest",     tier = 12, level = 1900, mob = "Jungle Pirate",        label = "Jungle Pirate (Lv 1900)" },
+    { id = "VenomCrewQuest",     tier = 13, level = 1925, mob = "Musketeer Pirate",     label = "Musketeer Pirate (Lv 1925)" },
+    { id = "HauntedQuest1",      tier = 1, level = 1975, mob = "Reborn Skeleton",       label = "Reborn Skeleton (Lv 1975)" },
+    { id = "HauntedQuest1",      tier = 2, level = 2000, mob = "Living Zombie",         label = "Living Zombie (Lv 2000)" },
+    { id = "HauntedQuest2",      tier = 2, level = 2050, mob = "Posessed Mummy",        label = "Posessed Mummy (Lv 2050)" },
+    { id = "NutsIslandQuest",    tier = 1, level = 2075, mob = "Peanut Scout",          label = "Peanut Scout (Lv 2075)" },
+    { id = "NutsIslandQuest",    tier = 2, level = 2100, mob = "Peanut President",      label = "Peanut President (Lv 2100)" },
+    { id = "IceCreamIslandQuest",tier = 1, level = 2125, mob = "Ice Cream Chef",        label = "Ice Cream Chef (Lv 2125)" },
+    { id = "IceCreamIslandQuest",tier = 2, level = 2150, mob = "Ice Cream Commander",   label = "Ice Cream Commander (Lv 2150)" },
+    { id = "CakeQuest2",         tier = 1, level = 2250, mob = "Baking Staff",          label = "Baking Staff (Lv 2250)" },
+    { id = "CakeQuest2",         tier = 2, level = 2275, mob = "Head Baker",            label = "Head Baker (Lv 2275)" },
+    { id = "ChocQuest1",         tier = 1, level = 2300, mob = "Cocoa Warrior",         label = "Cocoa Warrior (Lv 2300)" },
+    { id = "ChocQuest1",         tier = 2, level = 2325, mob = "Chocolate Bar Battler", label = "Chocolate Bar Battler (Lv 2325)" },
+    { id = "ChocQuest2",         tier = 1, level = 2350, mob = "Sweet Thief",           label = "Sweet Thief (Lv 2350)" },
+    { id = "ChocQuest2",         tier = 2, level = 2375, mob = "Candy Rebel",           label = "Candy Rebel (Lv 2375)" },
+    { id = "CandyQuest1",        tier = 1, level = 2400, mob = "Candy Pirate",          label = "Candy Pirate (Lv 2400)" },
+    { id = "CandyQuest1",        tier = 2, level = 2425, mob = "Snow Demon",            label = "Snow Demon (Lv 2425)" },
+    { id = "TikiQuest1",         tier = 1, level = 2450, mob = "Isle Outlaw",           label = "Isle Outlaw (Lv 2450)" },
+    { id = "TikiQuest1",         tier = 2, level = 2475, mob = "Island Boy",            label = "Island Boy (Lv 2475)" },
+    { id = "TikiQuest2",         tier = 1, level = 2500, mob = "Sun-kissed Warrior",    label = "Sun-kissed Warrior (Lv 2500)" },
+    { id = "TikiQuest2",         tier = 2, level = 2525, mob = "Isle Champion",         label = "Isle Champion (Lv 2525)" },
+    { id = "TikiQuest3",         tier = 1, level = 2550, mob = "Serpent Hunter",        label = "Serpent Hunter (Lv 2550)" },
+    { id = "TikiQuest3",         tier = 2, level = 2575, mob = "Skull Slayer",          label = "Skull Slayer (Lv 2575)" },
+    { id = "SubmergedQuest1",    tier = 1, level = 2600, mob = "Reef Bandit",           label = "Reef Bandit (Lv 2600)" },
+    { id = "SubmergedQuest1",    tier = 2, level = 2625, mob = "Coral Pirate",          label = "Coral Pirate (Lv 2625)" },
+    { id = "SubmergedQuest2",    tier = 1, level = 2650, mob = "Sea Chanter",           label = "Sea Chanter (Lv 2650)" },
+    { id = "SubmergedQuest2",    tier = 2, level = 2675, mob = "Ocean Prophet",         label = "Ocean Prophet (Lv 2675)" },
+    { id = "SubmergedQuest3",    tier = 2, level = 2700, mob = "Grand Devotee",         label = "Grand Devotee (Lv 2700)" },
 }
 M.spawns = {
     ["Monkey"] = Vector3.new(-1866.3, 29.9, 21.6),
@@ -2100,7 +2105,7 @@ M.kills = {
 M.bosses = {
     { name = "Chef", level = 55, pos = Vector3.new(-1120.5, 54.7, 4121.2) },
     { name = "Yeti", level = 110, pos = Vector3.new(1181.7, 104.0, -1616.9) },
-    { name = "Mob บอสเป้าหมาย", level = 120, pos = Vector3.new(-2880.7, 6.7, 5430.9) },
+    { name = "Mob Boss", level = 120, pos = Vector3.new(-2880.7, 6.7, 5430.9) },
     { name = "Saber Expert", level = 200, pos = Vector3.new(-1527.2, 34.1, -33.2) },
     { name = "Warden", level = 230, pos = Vector3.new(5623.2, 1.4, 733.8) },
     { name = "Magma General", level = 350, pos = Vector3.new(-5625.7, 55.4, 8623.0) },
@@ -2230,8 +2235,8 @@ function M.startQuest()
     local c = commF()
     if not c then return end
     local q = M.selected or M.bestForLevel()
-    pcall(function() return c:InvokeServer("Startเควสต์", q.id, q.tier) end)
-    if M._core then M._core.info("Startเควสต์", q.id, q.tier, q.label) end
+    pcall(function() return c:InvokeServer("StartQuest", q.id, q.tier) end)
+    if M._core then M._core.info("StartQuest", q.id, q.tier, q.label) end
 end
 
 function M.addPoint(stat, amount)
@@ -2368,7 +2373,7 @@ function M.setFarm(on)
     M._fruitSkip = setmetatable({}, { __mode = "k" })
     M._fruitTries = setmetatable({}, { __mode = "k" })
     M._decollided = setmetatable({}, { __mode = "k" })
-    if on and not M.selected and M._ui then M._ui.notify("เควสต์อัตโนมัติ: " .. M.bestForLevel().label) end
+    if on and not M.selected and M._ui then M._ui.notify("Auto quest: " .. M.bestForLevel().label) end
     if on then
         M._farmGen = (M._farmGen or 0) + 1
         M._lastTick = os.clock()
@@ -2452,9 +2457,9 @@ function M.setMaterialFarm(on)
         local list = M.currentList()
         local src = M._matMob or (list[1] and list[1].mob)
         local q = src and entryByMob(list, src)
-        if not q then if M._ui then M._ui.notify("เลือกวัสดุก่อน") end return end
+        if not q then if M._ui then M._ui.notify("Pick a material first") end return end
         M.selected, M._curKey = q, nil
-        if M._ui then M._ui.notify("ฟาร์มวัสดุ: " .. src) end
+        if M._ui then M._ui.notify("Material farm: " .. src) end
     end
     M.setFarm(on)
 end
@@ -2518,59 +2523,59 @@ function M.init(Core, UI)
     local combat = Core.modules.combat
 
     local function buildFarm(page, mobs, bosses, saber, materials)
-        UI.toggle(page, "ฟาร์มเลเวลอัตโนมัติ", "รับเควสต์ ไปหาม็อบ และโจมตี", false, function(s) M.setFarm(s) end)
-        UI.toggle(page, "ฟาร์มม็อบใกล้สุด", "ฟาร์มม็อบที่ใกล้ที่สุดโดยไม่รับเควสต์", false, function(s) M.setNearestFarm(s) end)
+        UI.toggle(page, "Auto level farm", "Quest + move to quest mob + attack", false, function(s) M.setFarm(s) end)
+        UI.toggle(page, "Farm Nearest", "Farm the nearest mob (any type, no quest)", false, function(s) M.setNearestFarm(s) end)
         if materials then
-            UI.toggle(page, "ไปเกาะถัดไปอัตโนมัติ", "ฟาร์มม็อบตามเลเวลและไปเกาะถัดไป", false, function(s) M.setAutoNextIsland(s) end)
+            UI.toggle(page, "Auto Next Island", "Auto-progress: farm the mob matching your level", false, function(s) M.setAutoNextIsland(s) end)
         end
         local labels = { "Auto (by level)" }
         for _, q in ipairs(mobs) do labels[#labels + 1] = q.label end
-        UI.dropdown(page, "เควสต์", "ม็อบเป้าหมาย (อัตโนมัติตามเลเวล)", labels, function(sel)
+        UI.dropdown(page, "Quest", "Target mob (Auto = by your level)", labels, function(sel)
             if sel == "Auto (by level)" then M.selected = nil
             else for _, q in ipairs(mobs) do if q.label == sel then M.selected = q; break end end end
             M._curKey = nil
         end)
-        UI.slider(page, "ระยะยกตัว", "จำนวน Studs เหนือม็อบ", 0, 40, M.config.heightOffset, function(v) M.config.heightOffset = v end)
-        UI.toggle(page, "รวมม็อบ", "รวมม็อบไว้จุดเดียวใต้ตัวคุณ", false, function(s) M.config.bring = s end)
+        UI.slider(page, "Height offset", "Studs above the mob", 0, 40, M.config.heightOffset, function(v) M.config.heightOffset = v end)
+        UI.toggle(page, "Bring mob", "Stack mobs on one spot under you", false, function(s) M.config.bring = s end)
 
-        UI.toggle(page, "โจมตีม็อบอัตโนมัติ", "โจมตีม็อบใกล้สุดโดยไม่ต้องเปิดฟาร์ม", false, function(s)
+        UI.toggle(page, "Auto attack (mobs)", "Attack the nearest mob (standalone)", false, function(s)
             if combat then combat.setMobAuto(s) end
         end)
-        UI.slider(page, "ระยะโจมตี", "รัศมีตรวจจับม็อบ", 1, 300, combat and combat.config.range or 120, function(v)
+        UI.slider(page, "Attack range", "Mob detection radius", 1, 300, combat and combat.config.range or 120, function(v)
             if combat then combat.config.range = v end
         end)
 
-        UI.dropdown(page, "ถืออาวุธอัตโนมัติ", "อาวุธที่ใช้ระหว่างฟาร์ม", { "Melee", "Sword", "Gun", "Fruit" }, function(s) M.config.equipType = s end)
-        UI.toggle(page, "ถืออาวุธอัตโนมัติ on", "ถืออาวุธที่เลือกเพื่อฟาร์ม", false, function(s) M.config.equip = s end)
+        UI.dropdown(page, "Auto equip", "Weapon to equip while farming", { "Melee", "Sword", "Gun", "Fruit" }, function(s) M.config.equipType = s end)
+        UI.toggle(page, "Auto equip on", "Equip the chosen weapon to farm with", false, function(s) M.config.equip = s end)
 
-        UI.section(page, "บอส")
+        UI.section(page, "BOSS")
         local bl = {}
         for _, b in ipairs(bosses) do bl[#bl + 1] = ("%s (Lv %d)"):format(b.name, b.level) end
-        UI.dropdown(page, "บอสเป้าหมาย", "บอสเป้าหมาย to farm (long respawn)", bl, function(sel)
+        UI.dropdown(page, "Boss", "Boss to farm (long respawn)", bl, function(sel)
             for _, b in ipairs(bosses) do if ("%s (Lv %d)"):format(b.name, b.level) == sel then M.selectedBoss = b; break end end
         end)
-        UI.toggle(page, "Farm บอสเป้าหมาย", "ไปหาบอสและกำจัดเมื่อเกิดใหม่", false, function(s) M.setBossFarm(s) end)
+        UI.toggle(page, "Farm Boss", "Go to the boss and kill it on respawn", false, function(s) M.setBossFarm(s) end)
         if saber then
-            UI.toggle(page, "Saber อัตโนมัติ", "ฟาร์ม Saber Expert เพื่อปลดล็อก Saber", false, function(s)
+            UI.toggle(page, "Auto Saber", "Farm the Saber Expert to unlock the Saber", false, function(s)
                 if s then for _, b in ipairs(bosses) do if b.name == "Saber Expert" then M.selectedBoss = b; break end end end
                 M.setBossFarm(s)
             end)
         end
 
         if materials then
-            UI.section(page, "วัสดุ")
+            UI.section(page, "MATERIALS")
             local mlabels = {}
             for _, m in ipairs(materials) do mlabels[#mlabels + 1] = m.mat .. "  (" .. m.mob .. ")" end
-            UI.dropdown(page, "วัสดุ", "วัสดุ to farm (its source mob)", mlabels, function(sel)
+            UI.dropdown(page, "Material", "Material to farm (its source mob)", mlabels, function(sel)
                 for _, m in ipairs(materials) do if (m.mat .. "  (" .. m.mob .. ")") == sel then M._matMob = m.mob; break end end
             end)
-            UI.toggle(page, "ฟาร์มวัสดุ", "ฟาร์มม็อบต้นทางของวัสดุที่เลือก", false, function(s) M.setMaterialFarm(s) end)
+            UI.toggle(page, "Material Farm", "Farm the source mob of the selected material", false, function(s) M.setMaterialFarm(s) end)
         end
 
-        UI.section(page, "ค่าสถานะ")
-        UI.dropdown(page, "ค่าสถานะ", "ค่าสถานะ to level up", M.stats, function(s) M.config.stat = s end)
-        UI.slider(page, "จำนวน", "แต้มต่อครั้ง", 1, 100, M.config.statAmount, function(v) M.config.statAmount = v end)
-        UI.toggle(page, "เพิ่มแต้มอัตโนมัติ", "ใช้แต้มอย่างต่อเนื่อง", false, function(s) M.setStatAuto(s) end)
+        UI.section(page, "STATS")
+        UI.dropdown(page, "Stat", "Stat to level up", M.stats, function(s) M.config.stat = s end)
+        UI.slider(page, "Amount", "Points per add", 1, 100, M.config.statAmount, function(v) M.config.statAmount = v end)
+        UI.toggle(page, "Auto add points", "Spend points continuously", false, function(s) M.setStatAuto(s) end)
     end
 
     buildFarm(UI.page("Farm"), M.sea1, M.bosses, true, nil)
@@ -2585,7 +2590,7 @@ return M
 end)()
 
 genv.__SOLLENE_PLAYER = (function()
--- Player: ESP, mobility (ทะลุกำแพง / เดินบนน้ำ / Speed / Jump), Haki keep-on, ป้องกัน AFK.
+-- Player: ESP, mobility (NoClip / Walk on Water / Speed / Jump), Haki keep-on, Anti-AFK.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local RS = game:GetService("ReplicatedStorage")
@@ -2704,22 +2709,22 @@ function M.init(Core, UI)
 
     local page = UI.page("Player")
 
-    UI.toggle(page, "ESP ผู้เล่น", "แสดงตำแหน่งและระยะผู้เล่น", true, function(s) M.setESP(s) end)
+    UI.toggle(page, "Player ESP", "Highlight players and show distance", true, function(s) M.setESP(s) end)
 
-    UI.section(page, "การเคลื่อนที่")
-    UI.toggle(page, "ทะลุกำแพง", "เดินทะลุกำแพง", false, function(s) M.config.noclip = s end)
-    UI.toggle(page, "เดินบนน้ำ", "สร้างพื้นล่องหนเหนือน้ำ", true, function(s) M.config.walkWater = s end)
-    UI.toggle(page, "เพิ่มความเร็ว", "เดินเร็วขึ้น", false, function(s) M.config.speedOn = s end)
-    UI.slider(page, "ความเร็วเดิน", "ค่าความเร็ว", 16, 300, M.config.walkSpeed, function(v) M.config.walkSpeed = v end)
-    UI.toggle(page, "กระโดดสูง", "กระโดดได้สูงขึ้น", false, function(s) M.config.jumpOn = s end)
-    UI.slider(page, "พลังการกระโดด", "ค่าการกระโดด", 50, 500, M.config.jumpPower, function(v) M.config.jumpPower = v end)
+    UI.section(page, "MOBILITY")
+    UI.toggle(page, "NoClip", "Walk through walls", false, function(s) M.config.noclip = s end)
+    UI.toggle(page, "Walk on Water", "Invisible platform over water", true, function(s) M.config.walkWater = s end)
+    UI.toggle(page, "Speed boost", "Faster walk speed", false, function(s) M.config.speedOn = s end)
+    UI.slider(page, "Walk speed", "Speed value", 16, 300, M.config.walkSpeed, function(v) M.config.walkSpeed = v end)
+    UI.toggle(page, "Super jump", "Higher jump", false, function(s) M.config.jumpOn = s end)
+    UI.slider(page, "Jump power", "Jump value", 50, 500, M.config.jumpPower, function(v) M.config.jumpPower = v end)
 
-    UI.section(page, "ฮาคิ")
-    UI.toggle(page, "เปิด Ken อัตโนมัติ", "เปิดฮาคิสังเกตตลอด (ต้องปลดล็อกแล้ว)", true, function(s) M.setKen(s) end)
-    UI.toggle(page, "เปิด Buso อัตโนมัติ", "เปิดฮาคิเกราะตลอด (ต้องปลดล็อกแล้ว)", true, function(s) M.setBuso(s) end)
+    UI.section(page, "HAKI")
+    UI.toggle(page, "Auto Ken", "Keep Observation Haki on (must be unlocked)", true, function(s) M.setKen(s) end)
+    UI.toggle(page, "Auto Buso", "Keep Armament Haki on (must be unlocked)", true, function(s) M.setBuso(s) end)
 
-    UI.section(page, "เครื่องมือ")
-    UI.toggle(page, "ป้องกัน AFK", "ป้องกันการเตะเมื่ออยู่นิ่ง 20 นาที (เปิดไว้)", true, function(s) M.setAntiAfk(s) end)
+    UI.section(page, "UTILITY")
+    UI.toggle(page, "Anti-AFK", "Prevent the 20-min idle kick (on by default)", true, function(s) M.setAntiAfk(s) end)
 
     Core.track(RunService.Heartbeat:Connect(function()
         if not M._espOn then return end
@@ -2790,7 +2795,7 @@ return M
 end)()
 
 genv.__SOLLENE_FRUITS = (function()
--- ผลไม้s: devil-fruit finder/teleport + gacha rolls.
+-- Fruits: devil-fruit finder/teleport + gacha rolls.
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local LP = Players.LocalPlayer
@@ -2819,7 +2824,7 @@ local function commF() local r = RS:FindFirstChild("Remotes"); return r and r:Fi
 function M.getStock()
     local c = commF()
     if not c then return {} end
-    local ok, map = pcall(function() return c:InvokeServer("Getผลไม้s", false) end)
+    local ok, map = pcall(function() return c:InvokeServer("GetFruits", false) end)
     return (ok and type(map) == "table") and map or {}
 end
 
@@ -2832,8 +2837,8 @@ end
 function M.buy(name)
     local c = commF()
     if not (c and name) then return end
-    local ok, res = pcall(function() return c:InvokeServer("PurchaseRawผลไม้", name, false) end)
-    if M._core then M._core.info("PurchaseRawผลไม้", name, "ok=" .. tostring(ok), "res=" .. tostring(res)) end
+    local ok, res = pcall(function() return c:InvokeServer("PurchaseRawFruit", name, false) end)
+    if M._core then M._core.info("PurchaseRawFruit", name, "ok=" .. tostring(ok), "res=" .. tostring(res)) end
     return res
 end
 
@@ -2846,7 +2851,7 @@ function M.setSnipe(on)
                 for _, v in pairs(M.getStock()) do
                     if type(v) == "table" and v.OnSale and v.ColorName == M.selectedFruit then
                         M.buy(v.ColorName)
-                        if M._ui then M._ui.notify("ซื้อสำเร็จ: " .. v.ColorName) end
+                        if M._ui then M._ui.notify("Sniped: " .. v.ColorName) end
                     end
                 end
             end
@@ -2867,8 +2872,8 @@ function M.storeHeld()
             if t:IsA("Tool") then
                 local orig = t:GetAttribute("OriginalName")
                 if orig and tostring(orig):find("-") then
-                    pcall(function() c:InvokeServer("Storeผลไม้", orig, t) end)
-                    if M._core then M._core.info("Storeผลไม้", orig) end
+                    pcall(function() c:InvokeServer("StoreFruit", orig, t) end)
+                    if M._core then M._core.info("StoreFruit", orig) end
                 end
             end
         end
@@ -2885,7 +2890,7 @@ end
 
 local function dealerName()
     local info = M._core and M._core.modules.info
-    return (info and info.sea == "Sea2") and "Advancedผลไม้Dealer" or "ผลไม้Dealer"
+    return (info and info.sea == "Sea2") and "AdvancedFruitDealer" or "FruitDealer"
 end
 
 function M.openDealer()
@@ -2893,7 +2898,7 @@ function M.openDealer()
         require(RS.Controllers.UI.FruitShop):Open(dealerName())
     end)
     if not ok and M._core then M._core.warn("openDealer failed:", tostring(err)) end
-    if not ok and M._ui then M._ui.notify("ไม่สามารถเปิดเมนูร้านค้าได้") end
+    if not ok and M._ui then M._ui.notify("Dealer menu unavailable") end
 end
 
 function M.awakenAll()
@@ -2905,7 +2910,7 @@ function M.awakenAll()
         if ok and v == 1 then bought = bought + 1 else break end
         task.wait(0.25)
     end
-    if M._ui then M._ui.notify(bought > 0 and ("ปลุกพลังแล้ว " .. bought .. " สกิล") or "ไม่มีสิ่งให้ปลุกพลัง (ต้องมี Fragments และผลไม้ที่ถือ)") end
+    if M._ui then M._ui.notify(bought > 0 and ("Awakened " .. bought .. " ability(ies)") or "Nothing to awaken (need fragments / equipped fruit)") end
     if M._core then M._core.info("Awaken all", "count=" .. bought) end
 end
 
@@ -2913,7 +2918,7 @@ function M.openAwakening()
     local c = commF()
     if c then pcall(function() c:InvokeServer("AwakeningChanger", "Check") end) end
     local ok = pcall(function() require(RS.Controllers.UI.Awakening):Open() end)
-    if M._ui then M._ui.notify(ok and "เปิดเมนูปลุกพลังแล้ว" or "การปลุกพลังต้องทำเรดก่อน (ดูบันทึก)") end
+    if M._ui then M._ui.notify(ok and "Awakening menu opened" or "Awaken needs a raid (see logs)") end
     if M._core then M._core.info("Awakening", "open ok=" .. tostring(ok)) end
 end
 
@@ -2941,7 +2946,7 @@ function M.setRandom(on)
     M._core.spawn(function()
         while M._random do
             local ok, p = pcall(M.rollGacha)
-            if M._ui then M._ui.notify("กำลังสุ่มกาชาผลไม้") end
+            if M._ui then M._ui.notify("Fruit gacha roll") end
             local cd = M.config.randomCooldown
             if ok and p then
                 for i = 2, p.n do
@@ -2949,11 +2954,11 @@ function M.setRandom(on)
                 end
             end
             while M._random and cd > 0 do
-                M._setStatus(("กาชา: สุ่มครั้งถัดไปใน %d วินาที"):format(cd))
+                M._setStatus(("Gacha: next roll in %ds"):format(cd))
                 task.wait(1); cd = cd - 1
             end
         end
-        M._setStatus("กาชา: ปิด")
+        M._setStatus("Gacha: off")
     end)
 end
 
@@ -3076,7 +3081,7 @@ function M.setChestFarm(on)
                 local pending = {}
                 for _, ch in ipairs(M.chests()) do if not M._collected[ch.model] then pending[#pending + 1] = ch end end
                 if #pending == 0 then
-                    if M._ui then M._ui.notify("ไม่มีหีบให้เก็บ") end
+                    if M._ui then M._ui.notify("No chest to collect") end
                     M._collected = {}; task.wait(3)
                 else
                     table.sort(pending, function(a, b) return (a.pos - h.Position).Magnitude < (b.pos - h.Position).Magnitude end)
@@ -3128,28 +3133,28 @@ end
 function M.init(Core, UI)
     M._core, M._ui = Core, UI
 
-    local fp = UI.page("ผลไม้")
-    UI.toggle(fp, "ESP ผลไม้", "แสดงผลไม้ที่อยู่บนพื้น", false, function(s) M.setFruitESP(s) end)
-    UI.toggle(fp, "เก็บผลไม้", "เก็บผลไม้บนพื้นที่ใกล้ที่สุด", false, function(s) M.setCollect(s) end)
-    UI.toggle(fp, "เก็บผลไม้อัตโนมัติ", "เก็บผลไม้เข้ากระเป๋าอัตโนมัติ", false, function(s) M.setStore(s) end)
+    local fp = UI.page("Fruit")
+    UI.toggle(fp, "Fruit ESP", "Highlight fruits on the ground", false, function(s) M.setFruitESP(s) end)
+    UI.toggle(fp, "Grab Fruit", "Pick up the nearest ground fruit", false, function(s) M.setCollect(s) end)
+    UI.toggle(fp, "Fruit Store", "Auto-store fruits in your bar", false, function(s) M.setStore(s) end)
 
-    UI.section(fp, "ร้านขายผลไม้")
+    UI.section(fp, "DEALER")
     local names = M.fruitNames()
     if #names == 0 then names = { "(open dealer / retry)" } end
-    UI.dropdown(fp, "ผลไม้", "ผลไม้ที่ต้องการซื้อเมื่อมีขาย", names, function(sel) M.selectedFruit = sel end)
-    UI.toggle(fp, "ซื้อผลไม้เป้าหมายอัตโนมัติ", "ซื้อผลไม้ที่เลือกเมื่อมีขาย", false, function(s) M.setSnipe(s) end)
-    UI.toggle(fp, "สุ่มผลไม้อัตโนมัติ", "สุ่มกาชาผลไม้กับ Zioles ตามคูลดาวน์", false, function(s) M.setRandom(s) end)
-    UI.button(fp, "สต็อกผลไม้", "เปิดเมนูร้านขายผลไม้ตามทะเล", function() M.openDealer() end)
-    UI.button(fp, "ปลุกพลังทุกสกิล", "ซื้อการปลุกพลังทั้งหมดของผลไม้ที่ถือ (ใช้ Fragments)", function() M.awakenAll() end)
-    UI.button(fp, "เมนูปลุกพลัง", "เปิดเมนูปลุกพลัง (การปลุกเต็มต้องทำเรด)", function() M.openAwakening() end)
-    local gStat = UI.section(fp, "กาชา: ปิด")
+    UI.dropdown(fp, "Fruit", "Fruit to snipe in the store", names, function(sel) M.selectedFruit = sel end)
+    UI.toggle(fp, "Fruit snipe", "Buy the selected fruit when on sale", false, function(s) M.setSnipe(s) end)
+    UI.toggle(fp, "Auto Random Fruit", "Roll the fruit gacha (Zioles) on cooldown", false, function(s) M.setRandom(s) end)
+    UI.button(fp, "Fruit stock", "Open the in-game dealer menu (sea-aware)", function() M.openDealer() end)
+    UI.button(fp, "Awaken all abilities", "Buy every awakening for your held fruit (uses fragments)", function() M.awakenAll() end)
+    UI.button(fp, "Awaken menu", "Open the awakening menu (full awaken needs a raid)", function() M.openAwakening() end)
+    local gStat = UI.section(fp, "Gacha: off")
     local gLbl = gStat and gStat:FindFirstChildWhichIsA("TextLabel")
     function M._setStatus(t) if gLbl then gLbl.Text = t end end
 
     local mp = UI.page("Farm")
-    UI.section(mp, "หีบสมบัติ")
-    UI.toggle(mp, "ESP หีบสมบัติ", "แสดงหีบสมบัติบนแผนที่", false, function(s) M.setChestESP(s) end)
-    UI.toggle(mp, "เก็บหีบอัตโนมัติ", "วาร์ปเก็บหีบทีละใบ โดยเริ่มจากใบที่ใกล้สุด", false, function(s) M.setChestFarm(s) end)
+    UI.section(mp, "CHESTS")
+    UI.toggle(mp, "Chest ESP", "Highlight chests on the map", false, function(s) M.setChestESP(s) end)
+    UI.toggle(mp, "Auto collect chests", "Teleport chest to chest (nearest first)", false, function(s) M.setChestFarm(s) end)
 
     Core.register("fruits", M)
     return M
@@ -3173,7 +3178,7 @@ function M.buy(action, arg)
     end)
     if M._core then M._core.info("Shop", action, tostring(arg), "ok=" .. tostring(ok), "res=" .. tostring(res)) end
     if M._ui then
-        M._ui.notify(ok and ("ซื้อ " .. tostring(arg or action) .. " (res " .. tostring(res) .. ")") or "ร้านค้าผิดพลาด")
+        M._ui.notify(ok and ("Buy " .. tostring(arg or action) .. " (res " .. tostring(res) .. ")") or "Shop error")
     end
 end
 
@@ -3235,9 +3240,9 @@ function M.setAutoLegendary(on)
                 local res = M.buyLegendary()
                 if M._core then M._core.info("LegendarySword", name, "res=" .. tostring(res)) end
                 if res == 1 then
-                    if M._ui then M._ui.notify("ซื้อดาบตำนานแล้ว: " .. name) end
+                    if M._ui then M._ui.notify("Bought legendary: " .. name) end
                 elseif res == 2 then
-                    if M._ui then M._ui.notify("มีอยู่แล้ว: " .. name) end
+                    if M._ui then M._ui.notify("Already own: " .. name) end
                     M._legendaryOn = false
                     if M._legendaryToggle then M._legendaryToggle.Set(false) end
                 end
@@ -3266,7 +3271,7 @@ function M.setRengoku(on)
     M._rengokuOn = on and true or false
     if not (M._rengokuOn and M._core) then return end
     local c = commF()
-    if not c then if M._ui then M._ui.notify("ไม่พบระบบร้านค้า") end return end
+    if not c then if M._ui then M._ui.notify("Remote missing") end return end
     M._core.spawn(function()
         local tp = M._core.modules.teleport
         while M._rengokuOn do
@@ -3277,14 +3282,14 @@ function M.setRengoku(on)
                 local ok, res = pcall(function() return c:InvokeServer("OpenRengoku") end)
                 if M._core then M._core.info("OpenRengoku", "ok=" .. tostring(ok), tostring(res)) end
                 if ok and res then
-                    if M._ui then M._ui.notify("เปิดหีบ Rengoku แล้ว") end
+                    if M._ui then M._ui.notify("Rengoku chest opened") end
                     M._rengokuOn = false
                     if M._rengokuToggle then M._rengokuToggle.Set(false) end
                     return
                 end
             else
                 if tp then tp.go(M.iceCastle + Vector3.new(0, 40, 0)) end
-                if M._ui then M._ui.notify("กำลังค้นหาหีบ Rengoku...") end
+                if M._ui then M._ui.notify("Locating Rengoku chest...") end
             end
             task.wait(1.5)
         end
@@ -3296,40 +3301,40 @@ function M.init(Core, UI)
 
     local function buildShop(page, d)
         if #d.swords > 0 then
-            UI.section(page, "ดาบ")
-            for _, s in ipairs(d.swords) do UI.button(page, s, "ซื้อดาบนี้", function() M.buy("BuyItem", s) end) end
+            UI.section(page, "SWORDS")
+            for _, s in ipairs(d.swords) do UI.button(page, s, "Buy this sword", function() M.buy("BuyItem", s) end) end
         end
         if #d.guns > 0 then
-            UI.section(page, "ปืน")
-            for _, g in ipairs(d.guns) do UI.button(page, g, "ซื้อปืนนี้", function() M.buy("BuyItem", g) end) end
+            UI.section(page, "GUNS")
+            for _, g in ipairs(d.guns) do UI.button(page, g, "Buy this gun", function() M.buy("BuyItem", g) end) end
         end
         if #d.styles > 0 then
-            UI.section(page, "วิชาต่อสู้")
-            for _, st in ipairs(d.styles) do UI.button(page, st[1], "ซื้อวิชานี้", function() M.buy(st[2], true) end) end
+            UI.section(page, "FIGHTING STYLES")
+            for _, st in ipairs(d.styles) do UI.button(page, st[1], "Buy this style", function() M.buy(st[2], true) end) end
         end
         if #d.haki > 0 then
-            UI.section(page, "ฮาคิและการเคลื่อนที่")
-            for _, h in ipairs(d.haki) do UI.button(page, h, "ซื้อ " .. h, function() M.buy("BuyHaki", h) end) end
+            UI.section(page, "HAKI & MOVEMENT")
+            for _, h in ipairs(d.haki) do UI.button(page, h, "Buy " .. h, function() M.buy("BuyHaki", h) end) end
         end
         if #d.items > 0 then
-            UI.section(page, "เครื่องประดับ")
-            for _, it in ipairs(d.items) do UI.button(page, it, "ซื้อไอเท็มนี้", function() M.buy("BuyItem", it) end) end
+            UI.section(page, "ACCESSORIES")
+            for _, it in ipairs(d.items) do UI.button(page, it, "Buy this item", function() M.buy("BuyItem", it) end) end
         end
     end
 
     local function buildLegendary(page)
-        UI.section(page, "ดาบระดับตำนาน (ร้านสุ่ม)")
+        UI.section(page, "LEGENDARY SWORD (random dealer)")
         local want = { "Any" }
         for _, s in ipairs(M.legendary) do want[#want + 1] = s end
-        UI.dropdown(page, "ดาบเป้าหมาย", "เลือกดาบที่จะซื้อ (อะไรก็ได้ = ซื้อที่มีขาย)", want, function(sel) M._legendaryWant = sel end)
-        UI.button(page, "ซื้อ now (if present)", "ซื้อ the sword on sale right now", function()
+        UI.dropdown(page, "Legendary target", "Which sword to buy (Any = whatever is on sale)", want, function(sel) M._legendaryWant = sel end)
+        UI.button(page, "Buy now (if present)", "Buy the sword on sale right now", function()
             local name = M.legendaryOnSale()
-            if not name then UI.notify("ไม่พบร้านขายดาบตำนาน"); return end
-            if M._legendaryWant ~= "Any" and name ~= M._legendaryWant then UI.notify("กำลังขาย: " .. name .. " (ไม่ใช่เป้าหมาย)"); return end
+            if not name then UI.notify("Legendary dealer not available"); return end
+            if M._legendaryWant ~= "Any" and name ~= M._legendaryWant then UI.notify("On sale: " .. name .. " (not your target)"); return end
             local res = M.buyLegendary()
-            UI.notify(res == 1 and ("ซื้อแล้ว: " .. name) or res == 0 and "เงินไม่พอ" or res == 2 and "มีอยู่แล้ว" or "ของหมด")
+            UI.notify(res == 1 and ("Bought: " .. name) or res == 0 and "Not enough money" or res == 2 and "Already owned" or "Gone")
         end)
-        M._legendaryToggle = UI.toggle(page, "ซื้อดาบตำนานอัตโนมัติ", "ตรวจร้านสุ่มและซื้อเมื่อดาบปรากฏ", false, function(s) M.setAutoLegendary(s) end)
+        M._legendaryToggle = UI.toggle(page, "Auto Buy Legendary Sword", "Poll the random dealer and buy when it appears", false, function(s) M.setAutoLegendary(s) end)
     end
 
     buildShop(UI.page("Shop"), { swords = M.swords, guns = M.guns, styles = M.styles, haki = M.haki, items = M.items })
@@ -3338,8 +3343,8 @@ function M.init(Core, UI)
     if shop2 then
         buildShop(shop2, M.sea2)
         buildLegendary(shop2)
-        UI.section(shop2, "ดาบพิเศษ")
-        M._rengokuToggle = UI.toggle(shop2, "Rengoku อัตโนมัติ", "ไปหีบ Ice Castle แล้วเปิดอัตโนมัติ (ปิดเองเมื่อสำเร็จ)", false, function(s) M.setRengoku(s) end)
+        UI.section(shop2, "SPECIAL SWORDS")
+        M._rengokuToggle = UI.toggle(shop2, "Auto Rengoku", "Go to the Ice Castle chest and open it (auto-off when done)", false, function(s) M.setRengoku(s) end)
     end
 
     local shop3 = UI.page("Shop 3")
@@ -3504,9 +3509,9 @@ function M.setAutoRaid(on)
                         tp.go(part.Position + Vector3.new(0, 12, 0))
                     end
                     combat.attackOnce(target)
-                    M._status("เรด: กำลังกำจัดศัตรู")
+                    M._status("Raid: clearing")
                 else
-                    M._status("เรด: รอเวฟถัดไป")
+                    M._status("Raid: waiting for next wave")
                 end
                 task.wait(0.35)
             else
@@ -3514,7 +3519,7 @@ function M.setAutoRaid(on)
                 if not chipTool() then M.buyChip(); task.wait(0.8) end
                 local eq = equipChip()
                 if not eq then
-                    M._status("เรด: ไม่มี Microchip — ซื้อหรือถือไว้ก่อน")
+                    M._status("Raid: no Microchip — buy/hold one")
                     if M._core then M._core.warn("auto raid: chip not equipped (found=" .. tostring(chipTool() ~= nil) .. ")") end
                     task.wait(1.5)
                 else
@@ -3523,7 +3528,7 @@ function M.setAutoRaid(on)
                     task.wait(1.6)
                     equipChip()
                     local n = triggerAround(loc.button, 60)
-                    M._status(("เรด: กำลังกดปุ่ม... ชิป=%s กดแล้ว=%d"):format(tostring(chipEquipped()), n))
+                    M._status(("Raid: pressing button... chip=%s fired=%d"):format(tostring(chipEquipped()), n))
                     if M._core then M._core.info("auto raid", "tube button", "chip=" .. tostring(chipEquipped()), "n=" .. n) end
                     task.wait(2.5)
                 end
@@ -3535,35 +3540,35 @@ end
 
 function M.teleportEvent()
     local st = spiritTree()
-    if not st then if M._ui then M._ui.notify("ไม่พบระบบอีเวนต์") end return end
+    if not st then if M._ui then M._ui.notify("Event remote missing") end return end
     local ok = pcall(function() return st:InvokeServer("TeleportToEvent") end)
-    if M._ui then M._ui.notify(ok and "กำลังวาร์ปไปอีเวนต์..." or "ไม่มีอีเวนต์ที่กำลังทำงาน") end
+    if M._ui then M._ui.notify(ok and "Teleporting to event..." or "No active event") end
 end
 function M.eliteHunter()
     local c = commF(); if not c then return end
     local ok, v = pcall(function() return c:InvokeServer("EliteHunter") end)
     if M._core then M._core.info("EliteHunter", "ok=" .. tostring(ok), tostring(v)) end
-    if M._ui then M._ui.notify(ok and "รับภารกิจ Elite Hunter แล้ว" or "Elite Hunter ผิดพลาด") end
+    if M._ui then M._ui.notify(ok and "Elite Hunter claimed" or "Elite Hunter error") end
 end
 function M.eliteProgress()
     local c = commF(); if not c then return end
     local ok, v = pcall(function() return c:InvokeServer("EliteHunter", "Progress") end)
-    if M._ui then M._ui.notify(ok and ("ความคืบหน้า Elite: " .. tostring(v)) or "Elite Hunter ผิดพลาด") end
+    if M._ui then M._ui.notify(ok and ("Elite progress: " .. tostring(v)) or "Elite Hunter error") end
 end
 function M.leviathanGate()
     local c = commF(); if not c then return end
     local ok, v = pcall(function() return c:InvokeServer("OpenLeviathanGate") end)
     if M._core then M._core.info("OpenLeviathanGate", "ok=" .. tostring(ok), tostring(v)) end
-    if M._ui then M._ui.notify(ok and v and "เปิดประตู Leviathan แล้ว" or "Leviathan ยังไม่พร้อมใช้งาน") end
+    if M._ui then M._ui.notify(ok and v and "Leviathan gate opened" or "Leviathan unavailable") end
 end
 function M.serverHop()
-    if M._ui then M._ui.notify("กำลังเปลี่ยนเซิร์ฟเวอร์...") end
+    if M._ui then M._ui.notify("Server hopping...") end
     pcall(function() TPS:Teleport(game.PlaceId, LP) end)
 end
 function M.pullLevers()
     local h = hrp(); if not h then return end
     local n = firePromptsNear(h.Position, 60)
-    if M._ui then M._ui.notify(n .. " พรอมต์ถูกกดใกล้ตัว") end
+    if M._ui then M._ui.notify(n .. " prompt(s) fired nearby") end
 end
 
 function M.stop()
@@ -3592,25 +3597,25 @@ function M.init(Core, UI)
     local page = UI.page("Raids/Events")
     if not page then return M end
 
-    UI.section(page, "เรดอัตโนมัติ")
-    UI.dropdown(page, "ธาตุเรด", "ธาตุของ Microchip สำหรับปลุกพลังผลไม้", M.elements, function(s) M.config.element = s end)
-    UI.toggle(page, "เรดอัตโนมัติ", "ซื้อชิป เริ่มเรด และกำจัดศัตรูทุกเวฟ", false, function(s) M.setAutoRaid(s) end)
-    UI.button(page, "ตรวจสถานะเรด", "ตรวจสอบ NPC ของเรด", function() local v = M.raidCheck(); if M._ui then M._ui.notify("สถานะเรด: " .. tostring(v)) end end)
-    local statFrame = UI.section(page, "เรด: ยังไม่เริ่ม")
+    UI.section(page, "AUTO RAID")
+    UI.dropdown(page, "Raid element", "Microchip element (your fruit to awaken)", M.elements, function(s) M.config.element = s end)
+    UI.toggle(page, "Auto Raid", "Buy chip, start the raid, then clear all waves", false, function(s) M.setAutoRaid(s) end)
+    UI.button(page, "Check raid status", "Query the raid NPC", function() local v = M.raidCheck(); if M._ui then M._ui.notify("Raid check: " .. tostring(v)) end end)
+    local statFrame = UI.section(page, "Raid: idle")
     M._statusLbl = statFrame and statFrame:FindFirstChildWhichIsA("TextLabel")
     function M._status(t) if M._statusLbl then M._statusLbl.Text = t end end
 
-    UI.section(page, "อีเวนต์ทะเล")
-    UI.button(page, "วาร์ปไปอีเวนต์", "ไปยังอีเวนต์ทะเลที่กำลังทำงาน", function() M.teleportEvent() end)
-    UI.button(page, "กดคันโยก / พรอมต์ใกล้ตัว", "กด ProximityPrompt ในระยะ 60 studs", function() M.pullLevers() end)
-    UI.button(page, "เปลี่ยนเซิร์ฟเวอร์", "เข้าเกมเดิมใหม่เพื่อหาเซิร์ฟเวอร์อื่น", function() M.serverHop() end)
+    UI.section(page, "SEA EVENTS")
+    UI.button(page, "Teleport to event", "Go to the active sea event", function() M.teleportEvent() end)
+    UI.button(page, "Pull nearby levers / prompts", "Fire ProximityPrompts within 60 studs", function() M.pullLevers() end)
+    UI.button(page, "Server hop", "Rejoin the game (find another server)", function() M.serverHop() end)
 
-    UI.section(page, "Elite Hunter")
-    UI.button(page, "รับภารกิจ Elite Hunter", "เรียกภารกิจหรือรางวัล Elite Hunter", function() M.eliteHunter() end)
-    UI.button(page, "ความคืบหน้า Elite", "แสดงความคืบหน้าของ Elite Hunter", function() M.eliteProgress() end)
+    UI.section(page, "ELITE HUNTER")
+    UI.button(page, "Claim Elite Hunter", "Trigger the elite hunter reward/quest", function() M.eliteHunter() end)
+    UI.button(page, "Elite progress", "Show elite hunter progress", function() M.eliteProgress() end)
 
-    UI.section(page, "Leviathan")
-    UI.button(page, "เปิดประตู Leviathan", "เปิดประตู Leviathan หากอีเวนต์กำลังทำงาน", function() M.leviathanGate() end)
+    UI.section(page, "LEVIATHAN")
+    UI.button(page, "Open Leviathan gate", "Open the leviathan gate (if active)", function() M.leviathanGate() end)
 
     Core.register("events", M)
     return M
@@ -3649,40 +3654,40 @@ function M.init(Core, UI)
     local page = UI.page("Extras")
     if not page then return M end
 
-    UI.section(page, "ทั่วไป (Misc)")
+    UI.section(page, "MISC")
     local tp = Core.modules.teleport
-    UI.slider(page, "ความเร็วการบิน (Tween Speed)", "เพิ่มความเร็วการบิน/วาร์ป (studs/วินาที) — สูงเกินอาจโดนแอนตี้ชีท",
+    UI.slider(page, "Tween Speed", "Fly / teleport speed (studs/sec) — too high may trigger anti-cheat",
         50, 1500, (tp and tp.config.speed) or 200, function(v)
             if tp then tp.config.speed = v end
         end)
 
-    UI.section(page, "เผ่า V4")
-    UI.button(page, "ตรวจความคืบหน้า V4", "แสดงความคืบหน้าเผ่า V4", function()
+    UI.section(page, "RACE V4")
+    UI.button(page, "Check V4 progress", "Show your Race V4 progress", function()
         local ok, v = call("RaceV4Progress", "Check")
-        UI.notify(ok and ("ความคืบหน้า V4: " .. tostring(v)) or "ระบบเผ่าผิดพลาด")
+        UI.notify(ok and ("V4 progress: " .. tostring(v)) or "Race remote error")
     end)
-    UI.button(page, "วาร์ปไปบททดสอบ V4", "วาร์ปไปบททดสอบเผ่า V4", function() call("RaceV4Progress", "Teleport") end)
-    UI.button(page, "อัปเกรด / ปลุกพลังเผ่า", "ซื้อการอัปเกรดเผาถัดไป (V2/V3)", function()
-        call("UpgradeRace", "Buy", 2); UI.notify("ส่งคำขออัปเกรดเผ่าแล้ว")
+    UI.button(page, "V4 trial teleport", "Teleport to your Race V4 trial", function() call("RaceV4Progress", "Teleport") end)
+    UI.button(page, "Upgrade / Awaken race", "Buy the next race upgrade (V2/V3)", function()
+        call("UpgradeRace", "Buy", 2); UI.notify("Race upgrade requested")
     end)
-    UI.button(page, "สุ่มเผ่าใหม่", "สุ่มเผ่าใหม่ (ต้องมีไอเท็มสุ่ม)", function()
-        call("RerollRace"); UI.notify("ส่งคำขอสุ่มเผ่าแล้ว")
+    UI.button(page, "Reroll race", "Reroll your race (needs a reroll item)", function()
+        call("RerollRace"); UI.notify("Race reroll requested")
     end)
 
-    UI.section(page, "บอสพิเศษ")
-    UI.button(page, "เรียก Cake Prince", "เรียกบอส Cake Prince", function()
+    UI.section(page, "SPECIAL BOSSES")
+    UI.button(page, "Spawn Cake Prince", "Summon the Cake Prince boss", function()
         local ok = call("CakePrinceSpawner", true)
-        UI.notify(ok and "เรียก Cake Prince แล้ว" or "เรียก Cake Prince ไม่สำเร็จ")
+        UI.notify(ok and "Cake Prince summoned" or "Cake Prince error")
     end)
-    UI.toggle(page, "Cake Prince อัตโนมัติ", "เรียก Cake Prince แล้วฟาร์มต่อ", false, function(s)
-        if s then call("CakePrinceSpawner", true); task.wait(0.5); if not farmBoss("Cake Prince") then UI.notify("ไม่พบ Cake Prince ในรายชื่อบอส") end
+    UI.toggle(page, "Auto Cake Prince", "Summon Cake Prince then farm it", false, function(s)
+        if s then call("CakePrinceSpawner", true); task.wait(0.5); if not farmBoss("Cake Prince") then UI.notify("Cake Prince not in boss list") end
         else local farm = Core.modules.farm; if farm then farm.setBossFarm(false) end end
     end)
-    UI.button(page, "คุยกับ Indra", "เรียก rip_indra (บอสเรด)", function()
-        call("IndraTalk"); UI.notify("เรียก Indra แล้ว")
+    UI.button(page, "Talk to Indra", "Trigger rip_indra (raid boss)", function()
+        call("IndraTalk"); UI.notify("Indra triggered")
     end)
-    UI.toggle(page, "Rip Indra อัตโนมัติ", "คุยกับ Indra แล้วฟาร์ม rip_indra", false, function(s)
-        if s then call("IndraTalk"); task.wait(0.5); if not farmBoss("rip_indra") then UI.notify("ไม่พบ rip_indra ในรายชื่อบอส") end
+    UI.toggle(page, "Auto Rip Indra", "Talk to Indra then farm rip_indra", false, function(s)
+        if s then call("IndraTalk"); task.wait(0.5); if not farmBoss("rip_indra") then UI.notify("rip_indra not in boss list") end
         else local farm = Core.modules.farm; if farm then farm.setBossFarm(false) end end
     end)
 
@@ -3702,7 +3707,7 @@ local LP = Players.LocalPlayer
 local M = {}
 M.VERSION = "1.0.0"
 M._start = os.clock()
-M.sea = "ทะเล1"
+M.sea = "Sea1"
 
 local function dataVal(name)
     local ok, v = pcall(function() return LP.Data[name].Value end)
@@ -3745,23 +3750,23 @@ function M.init(Core, UI)
     local page = UI.page("Info")
     local v = {}
 
-    UI.section(page, "สคริปต์")
-    v.sea = UI.stat(page, "ทะเล")
-    v.version = UI.stat(page, "เวอร์ชัน")
-    v.executor = UI.stat(page, "ตัวรัน")
-    v.uptime = UI.stat(page, "เวลาใช้งาน")
+    UI.section(page, "SCRIPT")
+    v.sea = UI.stat(page, "Sea")
+    v.version = UI.stat(page, "Version")
+    v.executor = UI.stat(page, "Executor")
+    v.uptime = UI.stat(page, "Uptime")
 
-    UI.section(page, "ผู้เล่น")
-    v.level = UI.stat(page, "เลเวล")
-    v.beli = UI.stat(page, "เบลี่")
+    UI.section(page, "PLAYER")
+    v.level = UI.stat(page, "Level")
+    v.beli = UI.stat(page, "Beli")
     v.frag = UI.stat(page, "Fragments")
-    v.race = UI.stat(page, "เผ่า")
+    v.race = UI.stat(page, "Race")
 
-    UI.section(page, "อุปกรณ์")
-    v.fruit = UI.stat(page, "ผลไม้")
-    v.sword = UI.stat(page, "ดาบ")
-    v.gun = UI.stat(page, "ปืน")
-    v.melee = UI.stat(page, "ต่อสู้ประชิด")
+    UI.section(page, "LOADOUT")
+    v.fruit = UI.stat(page, "Fruit")
+    v.sword = UI.stat(page, "Sword")
+    v.gun = UI.stat(page, "Gun")
+    v.melee = UI.stat(page, "Melee")
 
     v.version.Text = M.VERSION
     v.executor.Text = executorName()
@@ -3772,14 +3777,14 @@ function M.init(Core, UI)
             if ok and sea then M.sea = sea; UI.setSea(sea) end
             v.sea.Text = M.sea
             v.uptime.Text = uptime()
-            v.level.Text = tostring(dataVal("เลเวล") or "?")
-            v.beli.Text = comma(dataVal("เบลี่") or 0)
+            v.level.Text = tostring(dataVal("Level") or "?")
+            v.beli.Text = comma(dataVal("Beli") or 0)
             v.frag.Text = comma(dataVal("Fragments") or 0)
-            v.race.Text = tostring(dataVal("เผ่า") or "?")
-            v.fruit.Text = tostring(dataVal("Devilผลไม้") or "None")
-            v.sword.Text = equipped("ดาบ")
-            v.gun.Text = equipped("ปืน")
-            v.melee.Text = equipped("ต่อสู้ประชิด")
+            v.race.Text = tostring(dataVal("Race") or "?")
+            v.fruit.Text = tostring(dataVal("DevilFruit") or "None")
+            v.sword.Text = equipped("Sword")
+            v.gun.Text = equipped("Gun")
+            v.melee.Text = equipped("Melee")
             task.wait(2)
         end
     end)
@@ -3806,22 +3811,22 @@ local UI = genv.__SOLLENE_UI or require(script.Parent.ui)
 Core.register("ui", UI)
 UI.build(Core)
 local TABS = {
-    { "Info",     "ข้อมูลผู้เล่นและสคริปต์" },
-    { "Farm",     "ฟาร์มเลเวลและทำเควสต์", "Sea1" },
-    { "Farm 2",   "ฟาร์มเลเวลและทำเควสต์", "Sea2" },
-    { "Farm 3",   "ฟาร์มเลเวลและทำเควสต์", "Sea3" },
-    { "PVP",      "ต่อสู้ ออร่า เล็งเป้า และผู้เล่น", "" },
-    { "Teleport", "เดินทาง เกาะ และจุดบันทึก" },
-    { "Sea",      "เดินทางข้ามทะเล", "Sea1,Sea2" },
-    { "Fruit",    "ค้นหา เก็บ และซื้อผลไม้" },
-    { "Shop",     "ซื้อของใน Sea 1", "Sea1" },
-    { "Shop 2",   "ซื้อของใน Sea 2", "Sea2" },
-    { "Shop 3",   "ซื้อของใน Sea 3", "Sea3" },
-    { "Raids/Events", "เรด อีเวนต์ทะเล และ Leviathan", "Sea2,Sea3" },
-    { "Extras",   "Race V4 การปลุกพลัง และบอสพิเศษ", "Sea3" },
-    { "Player",   "ESP ผู้เล่นและการเคลื่อนที่" },
-    { "Config",   "บันทึกและโหลดการตั้งค่า" },
-    { "Logs",     "ประวัติการทำงาน" },
+    { "Info",     "Player and script info" },
+    { "Farm",     "Level farm and quests", "Sea1" },
+    { "Farm 2",   "Level farm and quests", "Sea2" },
+    { "Farm 3",   "Level farm and quests", "Sea3" },
+    { "PVP",      "Combat, aura, aimbot, players" },
+    { "Teleport", "Move, islands and waypoints" },
+    { "Sea",      "Sea travel and transitions", "Sea1,Sea2" },
+    { "Fruit",    "Fruit ESP, collect and dealer" },
+    { "Shop",     "Buy Sea 1 items", "Sea1" },
+    { "Shop 2",   "Buy Sea 2 items", "Sea2" },
+    { "Shop 3",   "Buy Sea 3 items", "Sea3" },
+    { "Raids/Events", "Raids, sea events, leviathan", "Sea2,Sea3" },
+    { "Extras",   "Race V4, awakening, special bosses", "Sea3" },
+    { "Player",   "Player ESP and mobility" },
+    { "Config",   "Save and restore settings" },
+    { "Logs",     "Actions and proofs" },
 }
 for _, t in ipairs(TABS) do UI.addTab(t[1], t[2], t[3]) end
 
@@ -3846,27 +3851,27 @@ Info.init(Core, UI)
 
 do
     local page = UI.page("Config")
-    local nameBox = UI.textbox(page, "ชื่อการตั้งค่า...")
-    UI.button(page, "บันทึกการตั้งค่า", "บันทึกค่าปัจจุบันด้วยชื่อนี้", function()
+    local nameBox = UI.textbox(page, "Config name...")
+    UI.button(page, "Save config", "Save current settings under this name", function()
         local n = (nameBox.Text ~= "" and nameBox.Text) or "default"
-        UI.notify(Core.saveNamedConfig(n) and ("บันทึกแล้ว: " .. n) or "บันทึกไม่สำเร็จ (executor ไม่รองรับ)")
+        UI.notify(Core.saveNamedConfig(n) and ("Saved: " .. n) or "Save failed (executor?)")
     end)
-    UI.section(page, "โหลด (พิมพ์ชื่อด้านบนหรือเลือกด้านล่าง)")
+    UI.section(page, "LOAD (type the name above, or pick below)")
     local saved = Core.listConfigs()
-    if #saved == 0 then saved = { "(พิมพ์ชื่อด้านบน)" } end
-    local dd = UI.dropdown(page, "รายการที่บันทึก", "การตั้งค่าที่พบตอนเริ่มสคริปต์", saved, function(_) end)
-    UI.button(page, "โหลดการตั้งค่า", "ใช้ชื่อในช่องข้อความ หรือเลือกจากรายการ", function()
+    if #saved == 0 then saved = { "(type name above)" } end
+    local dd = UI.dropdown(page, "Saved", "Existing configs (at launch)", saved, function(_) end)
+    UI.button(page, "Load config", "Load the name in the box, else the dropdown", function()
         local n = (nameBox.Text ~= "" and nameBox.Text) or dd.Get()
-        UI.notify(Core.loadNamedConfig(n) and ("โหลดแล้ว: " .. n) or "ไม่พบการตั้งค่า: " .. tostring(n))
+        UI.notify(Core.loadNamedConfig(n) and ("Loaded: " .. n) or "Not found: " .. tostring(n))
     end)
-    UI.section(page, "โหลดการตั้งค่าล่าสุดอัตโนมัติเมื่อเริ่ม")
+    UI.section(page, "Last config auto-loads on start")
 end
 
 do
     local page = UI.page("Logs")
     local out
-    UI.button(page, "รีเฟรช", "โหลดประวัติการทำงานใหม่", function() out.Text = Core.dumpLogs() end)
-    UI.button(page, "ล้างประวัติ", "ลบประวัติการทำงานทั้งหมด", function() Core.logs = {}; out.Text = "" end)
+    UI.button(page, "Refresh", "Reload the log buffer", function() out.Text = Core.dumpLogs() end)
+    UI.button(page, "Clear", "Empty the log buffer", function() Core.logs = {}; out.Text = "" end)
     out = UI.output(page)
     out.Text = Core.dumpLogs()
 end

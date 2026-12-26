@@ -237,7 +237,7 @@ function M.aimWeaponAllowed()
 end
 
 local function playerOptions()
-    local out = { "อัตโนมัติ" }
+    local out = { "Auto" }
     for _, p in ipairs(Players:GetPlayers()) do
         if p ~= LP then out[#out + 1] = p.Name end
     end
@@ -513,75 +513,75 @@ function M.init(Core, UI)
     end))
 
     local page = UI.page("PVP")
-    UI.toggle(page, "โจมตีผู้เล่นอัตโนมัติ", "โจมตีผู้เล่นที่อยู่ใกล้", false, function(s) M.setPlayerAuto(s) end)
-    UI.slider(page, "ระยะค้นหาผู้เล่น", "รัศมีตรวจจับผู้เล่น", 10, 200, M.config.playerRange, function(v) M.config.playerRange = v end)
-    UI.toggle(page, "โจมตีเร็ว", "ลดเวลาหน่วงระหว่างการโจมตี", M.config.fast, function(s) M.config.fast = s end)
-    UI.toggle(page, "โจมตีผู้เล่นระหว่างฟาร์ม", "โจมตีผู้เล่นใกล้ตัวขณะฟาร์ม", M.config.targetPlayers, function(s) M.config.targetPlayers = s end)
+    UI.toggle(page, "Auto attack players", "Attack nearby players automatically", false, function(s) M.setPlayerAuto(s) end)
+    UI.slider(page, "Player range", "Player detection radius", 10, 200, M.config.playerRange, function(v) M.config.playerRange = v end)
+    UI.toggle(page, "Fast attack", "Minimum delay between hits", M.config.fast, function(s) M.config.fast = s end)
+    UI.toggle(page, "Attack players while farming", "Hit nearby players during auto-farm too", M.config.targetPlayers, function(s) M.config.targetPlayers = s end)
 
-    UI.section(page, "ออร่าโจมตี")
-    UI.toggle(page, "ออร่าโจมตี", "โจมตีทุกเป้าหมายในระยะ (ม็อบและผู้เล่น)", false, function(s) M.setAura(s) end)
-    UI.slider(page, "ระยะออร่า", "รัศมีโจมตี", 10, 200, M.config.auraRange, function(v) M.config.auraRange = v end)
-    UI.toggle(page, "ตรวจแนวสายตา", "โจมตีเฉพาะเป้าหมายที่มองเห็น", M.config.losCheck, function(s) M.config.losCheck = s end)
+    UI.section(page, "KILL AURA")
+    UI.toggle(page, "Kill aura", "Hit everything in range (mobs + players)", false, function(s) M.setAura(s) end)
+    UI.slider(page, "Aura range", "Radius", 10, 200, M.config.auraRange, function(v) M.config.auraRange = v end)
+    UI.toggle(page, "Line of sight", "Only hit visible targets", M.config.losCheck, function(s) M.config.losCheck = s end)
 
-    UI.section(page, "ระบบเล็งเป้าอัตโนมัติ")
-    UI.toggle(page, "เล็งเป้าอัตโนมัติ", "เปิดแล้วล็อกเป้าเองทันที ไม่ต้องหันกล้องไปก่อน", false, function(s)
+    UI.section(page, "AIMBOT")
+    UI.toggle(page, "Aimbot", "Lock on automatically without moving the camera first", false, function(s)
         M.config.aim = s
         if not s then M._aimLockedTarget = nil end
     end)
-    UI.dropdown(page, "เลือกผู้เล่น", "เลือกผู้เล่นที่ต้องการล็อก หรือใช้อัตโนมัติ", playerOptions(), function(s)
-        if s == "อัตโนมัติ" then
+    UI.dropdown(page, "Select player", "Pick a player to lock onto, or use Auto", playerOptions(), function(s)
+        if s == "Auto" then
             M.config.aimMode, M.config.selectedPlayer = "Auto", ""
         else
             M.config.aimMode, M.config.selectedPlayer = "Selected", s
             M._aimLockedTarget = nil
         end
     end)
-    UI.toggle(page, "ล็อกเป้าหมายค้าง", "ไม่เปลี่ยนเป้าหมายจนกว่าเป้าหมายจะตายหรือออกนอกระยะ", M.config.stickyAim, function(s)
+    UI.toggle(page, "Sticky aim", "Keep the same target until it dies or leaves range", M.config.stickyAim, function(s)
         M.config.stickyAim = s
         if not s then M._aimLockedTarget = nil end
     end)
-    UI.dropdown(page, "เป้าหมายที่เล็ง", "เลือกสิ่งที่กล้องจะติดตาม", { "ผู้เล่น", "ม็อบ", "ใกล้สุด" }, function(s)
-        M.config.aimTarget = ({ ["ผู้เล่น"] = "Players", ["ม็อบ"] = "Mobs", ["ใกล้สุด"] = "Nearest" })[s] or "Players"
+    UI.dropdown(page, "Aimbot target", "Choose what the camera follows", { "Players", "Mobs", "Nearest" }, function(s)
+        M.config.aimTarget = s
     end)
-    UI.slider(page, "ระยะเล็ง", "ระยะไกลสุดของเป้าหมาย", 25, 500, M.config.aimRange, function(v) M.config.aimRange = v end)
-    UI.slider(page, "ความนุ่มนวล", "ค่ายิ่งต่ำ กล้องยิ่งหมุนช้า", 3, 100, math.floor(M.config.aimSmooth * 100), function(v) M.config.aimSmooth = v / 100 end)
-    UI.section(page, "ประเภทอาวุธที่ให้ Aimbot ล็อก")
-    UI.toggle(page, "ล็อกตอนใช้หมัด", "ให้ Aimbot ทำงานเมื่อใช้หมัด", M.config.aimWeapons.Melee, function(s) M.config.aimWeapons.Melee = s end)
-    UI.toggle(page, "ล็อกตอนใช้ปืน", "ให้ Aimbot ทำงานเมื่อใช้ปืน", M.config.aimWeapons.Gun, function(s) M.config.aimWeapons.Gun = s end)
-    UI.toggle(page, "ล็อกตอนใช้ดาบ", "ให้ Aimbot ทำงานเมื่อใช้ดาบ", M.config.aimWeapons.Sword, function(s) M.config.aimWeapons.Sword = s end)
-    UI.toggle(page, "ล็อกตอนใช้ผลไม้", "ให้ Aimbot ทำงานเมื่อใช้ผลไม้", M.config.aimWeapons.Fruit, function(s) M.config.aimWeapons.Fruit = s end)
+    UI.slider(page, "Aimbot range", "Maximum target distance", 25, 500, M.config.aimRange, function(v) M.config.aimRange = v end)
+    UI.slider(page, "Smoothness", "Lower = smoother camera", 3, 100, math.floor(M.config.aimSmooth * 100), function(v) M.config.aimSmooth = v / 100 end)
+    UI.section(page, "Aimbot weapon types")
+    UI.toggle(page, "Lock with Melee", "Let Aimbot work while using Melee", M.config.aimWeapons.Melee, function(s) M.config.aimWeapons.Melee = s end)
+    UI.toggle(page, "Lock with Gun", "Let Aimbot work while using a Gun", M.config.aimWeapons.Gun, function(s) M.config.aimWeapons.Gun = s end)
+    UI.toggle(page, "Lock with Sword", "Let Aimbot work while using a Sword", M.config.aimWeapons.Sword, function(s) M.config.aimWeapons.Sword = s end)
+    UI.toggle(page, "Lock with Fruit", "Let Aimbot work while using a Fruit", M.config.aimWeapons.Fruit, function(s) M.config.aimWeapons.Fruit = s end)
 
-    UI.section(page, "ใช้สกิลอัตโนมัติ")
-    UI.toggle(page, "ใช้สกิลอัตโนมัติ", "กดปุ่มสกิลให้อัตโนมัติ", false, function(s) M.setAutoClick(s) end)
+    UI.section(page, "AUTO SKILLS")
+    UI.toggle(page, "Auto skills", "Auto-press the skill keys", false, function(s) M.setAutoClick(s) end)
     for _, k in ipairs({ "Z", "X", "C", "V", "F" }) do
-        UI.toggle(page, "ใช้ปุ่ม " .. k, "รวมปุ่ม " .. k .. " ในการกดวน", M.config.keys[k], function(s) M.config.keys[k] = s end)
+        UI.toggle(page, "Key " .. k, "Include " .. k .. " in the rotation", M.config.keys[k], function(s) M.config.keys[k] = s end)
     end
-    UI.slider(page, "ช่วงห่างการใช้สกิล (มิลลิวินาที)", "เวลาหน่วงระหว่างการกดแต่ละชุด", 100, 1000, math.floor(M.config.clickInterval * 1000), function(v) M.config.clickInterval = v / 1000 end)
+    UI.slider(page, "Skill interval (ms)", "Delay between key series", 100, 1000, math.floor(M.config.clickInterval * 1000), function(v) M.config.clickInterval = v / 1000 end)
 
-    UI.section(page, "ผู้เล่น")
-    UI.toggle(page, "ติดตามผู้เล่นใกล้สุด", "วาร์ปไปด้านหลังผู้เล่นที่ใกล้ที่สุด", false, function(s) M.setFollow(s) end)
-    UI.toggle(page, "1v1 (โจมตีเป้าหมาย)", "โจมตีผู้เล่นที่กำลังติดตาม", false, function(s) M.config.attack1v1 = s end)
-    UI.toggle(page, "ดูผู้เล่นใกล้สุด", "เปลี่ยนกล้องไปยังผู้เล่นที่ใกล้ที่สุด", false, function(s) M.config.spectate = s end)
-    UI.button(page, "ดูรหัสการโจมตี", "hitId จากการโจมตีจริงครั้งล่าสุด", function()
-        UI.notify(M.lastHitId and ("รหัสการโจมตี: " .. tostring(M.lastHitId)) or "ยังไม่มีรหัส ลองโจมตีจริงก่อน")
+    UI.section(page, "PLAYERS")
+    UI.toggle(page, "Follow nearest", "Teleport onto the nearest player", false, function(s) M.setFollow(s) end)
+    UI.toggle(page, "1v1 (attack target)", "Attack the followed player", false, function(s) M.config.attack1v1 = s end)
+    UI.toggle(page, "Spectate nearest", "Camera on the nearest player", false, function(s) M.config.spectate = s end)
+    UI.button(page, "Show captured hit id", "hitId from your last real M1", function()
+        UI.notify(M.lastHitId and ("hitId: " .. tostring(M.lastHitId)) or "No hitId yet — do one real M1")
     end)
 
-    UI.section(page, "ล่าค่าหัวอัตโนมัติ V4")
-    UI.toggle(page, "ล่าค่าหัวอัตโนมัติ", "ตามล่าผู้เล่น วาร์ปไปโจมตี และมีระบบป้องกัน", false, function(s) M.setBounty(s) end)
-    UI.dropdown(page, "ทีมเป้าหมาย", "เลือกทีมที่จะล่า", { "ทั้งสองทีม", "โจรสลัด", "ทหารเรือ" }, function(s)
-        M.bounty.team = ({ ["ทั้งสองทีม"] = "Both", ["โจรสลัด"] = "Pirates", ["ทหารเรือ"] = "Marines" })[s] or "Both"
+    UI.section(page, "AUTO BOUNTY V4")
+    UI.toggle(page, "Auto Bounty", "Hunt players (fly to target, attack, guards)", false, function(s) M.setBounty(s) end)
+    UI.dropdown(page, "Target team", "Which team to hunt", { "Both", "Pirates", "Marines" }, function(s)
+        M.bounty.team = s
     end)
-    UI.dropdown(page, "วิธีเลือกเป้าหมาย", "วิธีจัดลำดับเป้าหมาย", { "ใกล้สุด", "พลังชีวิตต่ำสุด" }, function(s)
-        M.bounty.method = ({ ["ใกล้สุด"] = "Nearest", ["พลังชีวิตต่ำสุด"] = "Lowest HP" })[s] or "Nearest"
+    UI.dropdown(page, "Farm method", "How to pick the target", { "Nearest", "Lowest HP" }, function(s)
+        M.bounty.method = s
     end)
-    UI.toggle(page, "ไม่โจมตีเพื่อน", "ข้ามเพื่อน Roblox ของคุณ", M.bounty.noFriends, function(s) M.bounty.noFriends = s end)
-    UI.toggle(page, "ไม่โจมตีคนถือถ้วย", "ข้ามผู้เล่นที่ถือ Cup ซึ่งอยู่ในสถานะพักรบ", M.bounty.noCup, function(s) M.bounty.noCup = s end)
-    UI.toggle(page, "ต้านสถานะมึน", "แก้ PlatformStand และ attribute มึน", false, function(s) M.setNoStun(s) end)
-    UI.toggle(page, "หลบ Ken", "พยายามโจมตีจากด้านหลังหรือด้านบน", M.bounty.invisKen, function(s) M.bounty.invisKen = s end)
-    UI.toggle(page, "แชตหลังสังหาร", "ส่งข้อความเมื่อเป้าหมายตาย", M.bounty.chatKill, function(s) M.bounty.chatKill = s end)
-    UI.textbox(page, "ข้อความหลังสังหาร (ค่าเริ่มต้น: gg)", function(t) M.bounty.chatMsg = (t ~= "" and t) or "gg" end)
-    UI.slider(page, "จุดถอยเมื่อ HP ต่ำ (%)", "ถอยเมื่อพลังชีวิตต่ำกว่าค่านี้", 0, 100, M.bounty.safePct, function(v) M.bounty.safePct = v end)
-    UI.slider(page, "เวลาสูงสุดต่อเป้าหมาย (วินาที)", "เปลี่ยนเป้าหมายเมื่อครบเวลานี้", 5, 60, M.bounty.maxTime, function(v) M.bounty.maxTime = v end)
+    UI.toggle(page, "Don't attack friends", "Skip your Roblox friends", M.bounty.noFriends, function(s) M.bounty.noFriends = s end)
+    UI.toggle(page, "Don't attack Cup holders", "Skip players holding a Cup (truce)", M.bounty.noCup, function(s) M.bounty.noCup = s end)
+    UI.toggle(page, "No stun", "Counter stun (PlatformStand / stun attributes)", false, function(s) M.setNoStun(s) end)
+    UI.toggle(page, "Invisible from Ken", "Best-effort: strike from behind/above", M.bounty.invisKen, function(s) M.bounty.invisKen = s end)
+    UI.toggle(page, "Chat after kill", "Send a message when a target dies", M.bounty.chatKill, function(s) M.bounty.chatKill = s end)
+    UI.textbox(page, "Kill message (default: gg)", function(t) M.bounty.chatMsg = (t ~= "" and t) or "gg" end)
+    UI.slider(page, "Safe zone HP %", "Retreat below this health", 0, 100, M.bounty.safePct, function(v) M.bounty.safePct = v end)
+    UI.slider(page, "Max time on target (s)", "Switch after this many seconds", 5, 60, M.bounty.maxTime, function(v) M.bounty.maxTime = v end)
 
     Core.register("combat", M)
     return M
