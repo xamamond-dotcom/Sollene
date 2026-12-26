@@ -40,8 +40,31 @@ local C = {
     white    = Color3.fromRGB(255, 255, 255),
 }
 local TOGGLE_KEY = Enum.KeyCode.RightShift
+local ICON_URL = "https://raw.githubusercontent.com/xamamond-dotcom/Sollene/main/assets/icon.jpg"
 local TOGGLE_ICON = "rbxthumb://type=Asset&id=137991933013870&w=420&h=420"
-local TOGGLE_ICON_DIRECT = "rbxassetid://137991933013870"
+
+-- Load the custom Gecko Hub icon through the executor's local asset bridge.
+local function resolveIcon()
+    local url = ICON_URL .. "?v=1"
+    if type(writecustomasset) == "function" then
+        local ok, res = pcall(function()
+            return writecustomasset("sollene_icon.jpg", game:HttpGet(url))
+        end)
+        if ok and type(res) == "string" and res ~= "" then return res end
+    end
+    if type(writefile) == "function" and type(getcustomasset) == "function" then
+        local ok, res = pcall(function()
+            writefile("sollene_icon.jpg", game:HttpGet(url))
+            return getcustomasset("sollene_icon.jpg")
+        end)
+        if ok and type(res) == "string" and res ~= "" then return res end
+    end
+    if type(getcustomasset) == "function" then
+        local ok, res = pcall(function() return getcustomasset(url) end)
+        if ok and type(res) == "string" and res ~= "" then return res end
+    end
+    return nil
+end
 local TAB_LABELS = {
     Info = "Info", Farm = "Farm", ["Farm 2"] = "Farm 2", ["Farm 3"] = "Farm 3",
     PVP = "PVP", Teleport = "Teleport", Sea = "Sea Travel", Fruit = "Fruit",
@@ -112,8 +135,9 @@ function UI.build(Core)
     end)
 
     local quickToggle = new("ImageButton", {
-        Name = "OpenCloseIcon", Image = TOGGLE_ICON, ImageColor3 = C.accent2, AutoButtonColor = false,
-        BackgroundColor3 = C.panel, BackgroundTransparency = 0, BorderSizePixel = 0,
+        Name = "OpenCloseIcon", Image = resolveIcon() or TOGGLE_ICON,
+        ImageColor3 = Color3.fromRGB(255, 255, 255), AutoButtonColor = false,
+        BackgroundColor3 = C.bg, BackgroundTransparency = 0, BorderSizePixel = 0,
         AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -18, 1, -18),
         Size = UDim2.fromOffset(42, 42), ScaleType = Enum.ScaleType.Fit,
     }, quickGui)
